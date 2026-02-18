@@ -31,7 +31,7 @@
     }
     .card-media img {
       width: 100%;
-      height: 320px;             /* fixed visual height for uniformity */
+      height: 400px;             /* fixed visual height for uniformity */
       object-fit: cover;         /* crop extra parts */
       display: block;
       border-radius: 12px;
@@ -144,11 +144,6 @@
   </style>
 </head>
 <body>
-  <!-- single back button (top-left) -->
-  <a href="index.html" class="back-btn" aria-label="Back to Home" style="position:fixed;top:20px;left:20px;width:40px;height:40px;background:#111;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:background .2s;">
-    ←
-  </a>
-
   <!-- Header (keeps existing layout) -->
   <header class="site-header" id="siteHeader">
     <div class="header-top">
@@ -161,17 +156,17 @@
         </label>
         <a class="icon-btn" href="wishlist.html" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
         <a class="icon-btn" href="account.html" title="Account"><i class="fa-regular fa-user"></i></a>
-        <a class="icon-btn" href="cart.html" title="Shopping Bag"><i class="fa-solid fa-bag-shopping"></i></a>
+        <a class="icon-btn" href="bag.html" title="Shopping Bag"><i class="fa-solid fa-bag-shopping"></i></a>
       </div>
     </div>
 
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="index.html#home">Home</a>
-      <a href="explore.html#explore" class="active">Explore Designs</a>
-      <a href="index.html#newin">New In</a>
-      <a href="signature_designs.html#signature_designs">Signature Designs</a>
-      <a href="index.html#book">Book Now</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="explore.html" class="active">Explore Designs</a>
+      <a href="new_in.html">New In</a>
+      <a href="signature_designs.html">Signature Designs</a>
+      <a href="book_now.html">Book Now</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
@@ -242,7 +237,7 @@
         <p class="price">₹12000</p>
       </a>
 
-      <a class="design-card" href="product.html?name=Indo%20Western%20Ensemble&price=9500&desc=Pink%20Slik%20Zari%20Collared%20Embroidered%20Coat%20And%20Pant.&img=assets/explore%206.jpg">
+      <a class="design-card" href="product.html?name=Indo%20Western%20Ensemble&price=9500&desc=Pink%20Silk%20Zari%20Collared%20Embroidered%20Coat%20And%20Pant.&img=assets/explore%206.jpg">
         <div class="card-media">
           <img src="assets/explore 6.jpg" alt="Indo Western Ensemble">
           <div class="card-actions">
@@ -303,15 +298,15 @@
         <p class="price">₹7000</p>
       </a>
 
-      <a class="design-card" href="product.html?name=Plazzo%20Suit%20Set&price=8500&desc=Festive%20Special%20Chinon%20Silk%20Partywear%20Designer%20Gown%20With%20Palazzo%20&%20Dupatta%20Set.&img=assets/explore%2011.jpg">
+      <a class="design-card" href="product.html?name=Palazzo%20Suit%20Set&price=8500&desc=Festive%20Special%20Chinon%20Silk%20Partywear%20Designer%20Gown%20With%20Palazzo%20&%20Dupatta%20Set.&img=assets/explore%2011.jpg">
         <div class="card-media">
-          <img src="assets/explore 11.jpg" alt="Plazzo Suit Set">
+          <img src="assets/explore 11.jpg" alt="Palazzo Suit Set">
           <div class="card-actions">
             <button class="action-btn wishlist" data-id="royal-lehenga" title="Add to wishlist">♡</button>
             <button class="action-btn bag" data-id="royal-lehenga" title="Add to bag">👜</button>
           </div>
         </div>
-        <h3>Plazzo Suit Set</h3>
+        <h3>Palazzo Suit Set</h3>
         <p class="price">₹8500</p>
       </a>
 
@@ -339,15 +334,15 @@
         <p class="price">₹28000</p>
       </a>
 
-      <a class="design-card" href="product.html?name=Plazzo%20Suit%20Anarkali%20Style&price=40000&desc=Soft%20coral%20pishwas%20with%20gold%20florals,%20embellished%20sharara,%20and%20ornate%20dupatta.&img=assets/explore%2014.jpg">
+      <a class="design-card" href="product.html?name=Palazzo%20Suit%20Anarkali%20Style&price=40000&desc=Soft%20coral%20pishwas%20with%20gold%20florals,%20embellished%20sharara,%20and%20ornate%20dupatta.&img=assets/explore%2014.jpg">
         <div class="card-media">
-          <img src="assets/explore 14.jpg" alt="Plazzo Suit Anarkali Style">
+          <img src="assets/explore 14.jpg" alt="Palazzo Suit Anarkali Style">
           <div class="card-actions">
             <button class="action-btn wishlist" data-id="royal-lehenga" title="Add to wishlist">♡</button>
             <button class="action-btn bag" data-id="royal-lehenga" title="Add to bag">👜</button>
           </div>
         </div>
-        <h3>Plazzo Suit Anarkali Style</h3>
+        <h3>Palazzo Suit Anarkali Style</h3>
         <p class="price">₹40000</p>
       </a>
 
@@ -425,37 +420,39 @@
     </div>
   </section>
 
-  <!-- Footer remains unchanged -->
+  <!-- Footer (shared signature style) -->
   <footer class="luxury-footer">
     <div class="footer-container">
-      <!-- existing footer content -->
       <div class="footer-column">
         <h3>The Company</h3>
         <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Sustainability</a></li>
-          <li><a href="#">Couture Process</a></li>
-          <li><a href="#">Career</a></li>
+          <li><a href="about_us.html">About Us</a></li>
+          <li><a href="sustainability.html">Sustainability</a></li>
+          <li><a href="couture_process.html">Couture Process</a></li>
+          <li><a href="career.html">Career</a></li>
         </ul>
       </div>
+
       <div class="footer-column">
         <h3>Need Help</h3>
         <ul>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Book an Appointment</a></li>
-          <li><a href="#">Shipping</a></li>
-          <li><a href="#">FAQ's</a></li>
-          <li><a href="#">Stockist</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="book_now.html">Book an Appointment</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="FAQ.html">FAQ's</a></li>
+          <li><a href="stockist.html">Stockist</a></li>
         </ul>
       </div>
+
       <div class="footer-column">
         <h3>Legal</h3>
         <ul>
-          <li><a href="#">Privacy & Cookies</a></li>
-          <li><a href="#">Fees and Payment</a></li>
-          <li><a href="#">Terms and Conditions</a></li>
+          <li><a href="privacy.html">Privacy & Cookies</a></li>
+          <li><a href="fees_pay.html">Fees and Payment</a></li>
+          <li><a href="terms.html">Terms and Conditions</a></li>
         </ul>
       </div>
+
       <div class="footer-column">
         <h3>Newsletter</h3>
         <div class="newsletter">
@@ -463,6 +460,7 @@
           <button>→</button>
         </div>
       </div>
+
       <div class="footer-column">
         <h3>Store Locator</h3>
         <div class="newsletter">
@@ -472,7 +470,7 @@
       </div>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin-top:20px;">
+    <div class="footer-bottom">
       <select>
         <option>INR India</option>
         <option>USD United States</option>
@@ -488,7 +486,7 @@
       </div>
     </div>
 
-    <p class="copyright" style="text-align:center;margin-top:18px;color:#bbb;">© Your Brand. All Rights Reserved.</p>
+    <p class="copyright">© House of Rekha. All Rights Reserved.</p>
   </footer>
 
 <script>

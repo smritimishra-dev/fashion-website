@@ -6,6 +6,482 @@
   <title>Signature Designs - House of Rekha</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Import Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #fafafa;
+      color: #1a1a1a;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Color Variables */
+    :root {
+      --primary-black: #1a1a1a;
+      --secondary-black: #2d2d2d;
+      --accent-gold: #d4af37;
+      --light-gold: #f4e4bc;
+      --pure-white: #ffffff;
+      --light-gray: #f8f8f8;
+      --medium-gray: #e5e5e5;
+      --text-gray: #666666;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --shadow-hover: rgba(0, 0, 0, 0.15);
+    }
+
+    /* Header Styles */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--pure-white);
+      border-bottom: 1px solid var(--medium-gray);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-black);
+      letter-spacing: 2px;
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search input {
+      padding: 8px 35px 8px 12px;
+      border: 1px solid var(--medium-gray);
+      border-radius: 25px;
+      font-size: 0.9rem;
+      width: 200px;
+      transition: all 0.3s ease;
+    }
+
+    .search input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+    }
+
+    .search i {
+      position: absolute;
+      right: 12px;
+      color: var(--text-gray);
+    }
+
+    .icon-btn {
+      color: var(--primary-black);
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--accent-gold);
+    }
+
+    .header-nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 15px 0;
+      border-top: 1px solid var(--medium-gray);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .header-nav a {
+      color: var(--primary-black);
+      text-decoration: none;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      color: var(--accent-gold);
+    }
+
+     /* HERO SLIDER - This is the main focus */
+     .hero-slider {
+       position: relative !important;
+       width: calc(100vw - 60px) !important;
+       height: calc(100vh - 120px) !important;
+       overflow: hidden !important;
+       background: #000 !important;
+       display: block !important;
+       margin: 60px auto !important;
+       padding: 0 !important;
+       z-index: 1 !important;
+       border-radius: 24px !important;
+       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+     }
+
+    .slider-container {
+      position: relative !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .slide {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      opacity: 0 !important;
+      transition: opacity 1.5s ease-in-out !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .slide.active {
+      opacity: 1 !important;
+    }
+
+     .slide-bg {
+       position: absolute !important;
+       top: 0 !important;
+       left: 0 !important;
+       width: 100% !important;
+       height: 100% !important;
+       background-size: cover !important;
+       background-position: center !important;
+       background-repeat: no-repeat !important;
+       filter: brightness(0.6) !important;
+       border-radius: 24px !important;
+     }
+
+    .slide-content {
+      position: relative !important;
+      z-index: 2 !important;
+      text-align: center !important;
+      color: white !important;
+      max-width: 900px !important;
+      padding: 0 30px !important;
+    }
+
+    .slide-title {
+      font-size: clamp(2.5rem, 6vw, 5rem) !important;
+      font-weight: 700 !important;
+      margin-bottom: 1.5rem !important;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.8) !important;
+      font-family: 'Playfair Display', serif !important;
+      letter-spacing: 2px !important;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.8rem) !important;
+      margin-bottom: 2.5rem !important;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8) !important;
+      line-height: 1.4 !important;
+      max-width: 700px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+     .slide-btn {
+       background: rgba(255, 255, 255, 0.95) !important;
+       color: #1a1a1a !important;
+       border: 1px solid rgba(255, 255, 255, 0.3) !important;
+       padding: 14px 32px !important;
+       font-size: 1rem !important;
+       font-weight: 500 !important;
+       border-radius: 8px !important;
+       cursor: pointer !important;
+       transition: all 0.3s ease !important;
+       text-transform: none !important;
+       letter-spacing: 0.5px !important;
+       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+       font-family: 'Montserrat', sans-serif !important;
+       backdrop-filter: blur(10px) !important;
+     }
+
+     .slide-btn:hover {
+       transform: translateY(-2px) !important;
+       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2) !important;
+       background: rgba(255, 255, 255, 1) !important;
+       border-color: rgba(255, 255, 255, 0.5) !important;
+     }
+
+     /* Navigation Dots */
+     .slider-dots {
+       position: absolute !important;
+       bottom: 24px !important;
+       left: 50% !important;
+       transform: translateX(-50%) !important;
+       display: flex !important;
+       gap: 12px !important;
+       z-index: 10 !important;
+       background: rgba(0, 0, 0, 0.3) !important;
+       padding: 8px 16px !important;
+       border-radius: 20px !important;
+       backdrop-filter: blur(10px) !important;
+     }
+
+     .dot {
+       width: 8px !important;
+       height: 8px !important;
+       border-radius: 50% !important;
+       background: rgba(255, 255, 255, 0.5) !important;
+       cursor: pointer !important;
+       transition: all 0.3s ease !important;
+       border: none !important;
+     }
+
+     .dot.active {
+       background: rgba(255, 255, 255, 1) !important;
+       transform: scale(1.2) !important;
+     }
+
+     .dot:hover {
+       background: rgba(255, 255, 255, 0.8) !important;
+       transform: scale(1.1) !important;
+     }
+
+     /* Navigation Arrows */
+     .slider-nav {
+       position: absolute !important;
+       top: 50% !important;
+       transform: translateY(-50%) !important;
+       background: rgba(0, 0, 0, 0.2) !important;
+       color: rgba(255, 255, 255, 0.8) !important;
+       border: 1px solid rgba(255, 255, 255, 0.2) !important;
+       width: 48px !important;
+       height: 48px !important;
+       border-radius: 12px !important;
+       font-size: 1.5rem !important;
+       cursor: pointer !important;
+       transition: all 0.3s ease !important;
+       z-index: 10 !important;
+       display: flex !important;
+       align-items: center !important;
+       justify-content: center !important;
+       backdrop-filter: blur(10px) !important;
+       font-weight: 300 !important;
+     }
+
+     .slider-nav:hover {
+       background: rgba(0, 0, 0, 0.4) !important;
+       color: rgba(255, 255, 255, 1) !important;
+       border-color: rgba(255, 255, 255, 0.4) !important;
+       transform: translateY(-50%) scale(1.05) !important;
+     }
+
+     .slider-nav.prev {
+       left: 24px !important;
+     }
+
+     .slider-nav.next {
+       right: 24px !important;
+     }
+
+    /* Product Grid Styles */
+    .luxury-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .luxury-product-card {
+      background: var(--pure-white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .luxury-product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px var(--shadow-hover);
+    }
+
+    .product-image-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .luxury-product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    .product-actions {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .luxury-product-card:hover .product-actions {
+      opacity: 1;
+    }
+
+    .action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pure-white);
+      color: var(--primary-black);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    .action-btn:hover {
+      background: var(--accent-gold);
+      color: var(--pure-white);
+      transform: scale(1.1);
+    }
+
+    .product-info {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary-black);
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 20px;
+    }
+
+    .add-to-bag-btn {
+      background: var(--primary-black);
+      color: var(--pure-white);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    .add-to-bag-btn:hover {
+      background: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+     /* Responsive Design */
+     @media (max-width: 768px) {
+       .header-top {
+         padding: 15px 20px;
+       }
+
+       .header-nav {
+         gap: 20px;
+         padding: 10px 0;
+       }
+
+       .hero-slider {
+         width: calc(100vw - 40px) !important;
+         height: calc(100vh - 100px) !important;
+         margin: 50px auto !important;
+         border-radius: 16px !important;
+       }
+
+       .slide-bg {
+         border-radius: 16px !important;
+       }
+
+       .slider-nav {
+         width: 40px !important;
+         height: 40px !important;
+         font-size: 1.2rem !important;
+       }
+       
+       .slider-nav.prev {
+         left: 16px !important;
+       }
+       
+       .slider-nav.next {
+         right: 16px !important;
+       }
+       
+       .slider-dots {
+         bottom: 20px !important;
+         padding: 6px 12px !important;
+         border-radius: 16px !important;
+       }
+
+       .dot {
+         width: 6px !important;
+         height: 6px !important;
+       }
+       
+       .slide-content {
+         padding: 0 20px !important;
+       }
+
+       .slide-btn {
+         padding: 12px 24px !important;
+         font-size: 0.9rem !important;
+       }
+     }
+  </style>
 </head>
 <body>
   <!-- Header -->
@@ -40,46 +516,62 @@
     </nav>
   </header>
 
-  <!-- Full Screen Photo Slider -->
-  <!-- Full Screen Photo Slider -->
-<section class="fullscreen-slider">
-  <div class="slider-container">
-
-    <div class="slider-slide active" style="background-image: url('assets/explore-1.jpg');">
-      <div class="slider-overlay"></div>
-      <div class="slider-content">
-        <h2>Signature Anarkali</h2>
-        <p>Our most iconic design, crafted with intricate embroidery and luxurious fabrics</p>
+  <!-- Hero Slider -->
+  <section class="hero-slider">
+    <div class="slider-container">
+      <!-- Slide 1 -->
+      <div class="slide active">
+        <div class="slide-bg" style="background-image: url('assets/sig-21.jpg');"></div>
+        <div class="slide-content">
+          <h1 class="slide-title">Signature Anarkali</h1>
+          <p class="slide-subtitle">Our most iconic design, crafted with intricate embroidery and luxurious fabrics that define timeless elegance</p>
+          <button class="slide-btn">Explore Collection</button>
+        </div>
+      </div>
+      
+      <!-- Slide 2 -->
+      <div class="slide">
+        <div class="slide-bg" style="background-image: url('assets/sig-22.jpg');"></div>
+        <div class="slide-content">
+          <h1 class="slide-title">Royal Lehenga</h1>
+          <p class="slide-subtitle">Exquisite bridal wear that defines elegance and sophistication for your most special moments</p>
+          <button class="slide-btn">View Collection</button>
+        </div>
+      </div>
+      
+      <!-- Slide 3 -->
+      <div class="slide">
+        <div class="slide-bg" style="background-image: url('assets/sig-23.jpg');"></div>
+        <div class="slide-content">
+          <h1 class="slide-title">Designer Sarees</h1>
+          <p class="slide-subtitle">Handwoven masterpieces that celebrate the timeless beauty of Indian tradition and craftsmanship</p>
+          <button class="slide-btn">Discover More</button>
+        </div>
+      </div>
+      
+      <!-- Slide 4 -->
+      <div class="slide">
+        <div class="slide-bg" style="background-image: url('assets/sig-23.jpg');"></div>
+        <div class="slide-content">
+          <h1 class="slide-title">Indo-Western Fusion</h1>
+          <p class="slide-subtitle">Contemporary designs that blend traditional craftsmanship with modern aesthetics for the global woman</p>
+          <button class="slide-btn">Shop Now</button>
+        </div>
       </div>
     </div>
-
-    <div class="slider-slide" style="background-image: url('assets/sig 23.jpg');">
-      <div class="slider-overlay"></div>
-      <div class="slider-content">
-        <h2>Royal Lehenga</h2>
-        <p>Exquisite bridal wear that defines elegance and sophistication</p>
-      </div>
+    
+    <!-- Navigation Dots -->
+    <div class="slider-dots">
+      <span class="dot active" data-slide="0"></span>
+      <span class="dot" data-slide="1"></span>
+      <span class="dot" data-slide="2"></span>
+      <span class="dot" data-slide="3"></span>
     </div>
-
-    <div class="slider-slide" style="background-image: url('assets/sig 24.jpg');">
-      <div class="slider-overlay"></div>
-      <div class="slider-content">
-        <h2>Designer Sarees</h2>
-        <p>Handwoven masterpieces that celebrate the timeless beauty of Indian tradition</p>
-      </div>
-    </div>
-
-    <div class="slider-slide" style="background-image: url('assets/sig 24.jpg');">
-      <div class="slider-overlay"></div>
-      <div class="slider-content">
-        <h2>Indo-Western Fusion</h2>
-        <p>Contemporary designs that blend traditional craftsmanship with modern aesthetics</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
+    
+    <!-- Navigation Arrows -->
+    <button class="slider-nav prev" id="prevBtn">‹</button>
+    <button class="slider-nav next" id="nextBtn">›</button>
+  </section>
 
   <!-- Signature Collection Grid -->
   <section style="padding: 80px 20px; background: var(--light-gray);">
@@ -220,29 +712,97 @@
     <p class="copyright">© House of Rekha. All Rights Reserved.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Slider JavaScript -->
   <script>
-    // Auto-slider functionality
     document.addEventListener('DOMContentLoaded', function() {
-      const slides = document.querySelectorAll('.slider-slide');
+      console.log('Initializing slider...');
+      
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.dot');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
       let currentSlide = 0;
-      
+      let slideInterval;
+
+      console.log('Found slides:', slides.length);
+      console.log('Found dots:', dots.length);
+
       function showSlide(index) {
-        slides.forEach((slide, i) => {
-          slide.classList.toggle('active', i === index);
-        });
+        console.log('Showing slide:', index);
+        
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        if (slides[index]) slides[index].classList.add('active');
+        if (dots[index]) dots[index].classList.add('active');
+        
+        currentSlide = index;
       }
-      
+
       function nextSlide() {
         currentSlide = (currentSlide + 1) % slides.length;
         showSlide(currentSlide);
       }
-      
-      // Auto-advance slides every 4 seconds
-      setInterval(nextSlide, 4000);
-      
-      // Initialize first slide
+
+      function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      function startAutoPlay() {
+        slideInterval = setInterval(nextSlide, 6000);
+      }
+
+      function stopAutoPlay() {
+        clearInterval(slideInterval);
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          nextSlide();
+          stopAutoPlay();
+          startAutoPlay();
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          prevSlide();
+          stopAutoPlay();
+          startAutoPlay();
+        });
+      }
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          showSlide(index);
+          stopAutoPlay();
+          startAutoPlay();
+        });
+      });
+
+      const heroSlider = document.querySelector('.hero-slider');
+      if (heroSlider) {
+        heroSlider.addEventListener('mouseenter', stopAutoPlay);
+        heroSlider.addEventListener('mouseleave', startAutoPlay);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          prevSlide();
+          stopAutoPlay();
+          startAutoPlay();
+        } else if (e.key === 'ArrowRight') {
+          nextSlide();
+          stopAutoPlay();
+          startAutoPlay();
+        }
+      });
+
       showSlide(0);
+      startAutoPlay();
+
+      console.log('Slider initialized successfully!');
     });
   </script>
 </body>
