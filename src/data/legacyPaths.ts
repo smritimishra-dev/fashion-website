@@ -6,6 +6,8 @@ const LEGACY_PATHS: Readonly<Record<string, string>> = {
   '/explore.html': '/explore',
   '/new_in.html': '/new-in',
   '/signature_designs.html': '/signature',
+  '/bag.html': '/bag',
+  '/wishlist.html': '/wishlist',
   '/about_us.html': '/about',
   '/sustainability.html': '/sustainability',
   '/couture_process.html': '/couture-process',

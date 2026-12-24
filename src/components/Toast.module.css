@@ -1,0 +1,25 @@
+.region {
+  position: fixed;
+  inset: auto 16px 20px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: var(--black);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 30%);
+  color: var(--white);
+  pointer-events: auto;
+}
+
+.toast a {
+  color: var(--gold);
+  font-weight: 600;
+}

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { type Product, formatPrice, getProductPath } from '../data/products';
 import styles from './ProductGrid.module.css';
 import { ProductPhoto } from './ProductPhoto';
+import { WishlistButton } from './WishlistButton';
 
 const PHOTOS_IN_FIRST_VIEW = 4;
 
@@ -25,6 +26,9 @@ export function ProductGrid({ products, isFirstOnPage = false }: ProductGridProp
             </h3>
             <p className={styles.colour}>{product.colour}</p>
             <p className={styles.price}>{formatPrice(product.price)}</p>
+          </div>
+          <div className={styles.wishlist}>
+            <WishlistButton product={product} />
           </div>
         </li>
       ))}

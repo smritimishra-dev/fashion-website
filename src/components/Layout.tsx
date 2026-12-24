@@ -3,6 +3,7 @@ import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { getPathForLegacyUrl } from '../data/legacyPaths';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { ToastProvider } from './Toast';
 
 const SCROLL_STORAGE_KEY = 'scroll-positions';
 
@@ -37,13 +38,13 @@ export function Layout() {
   if (newPath) return <Navigate to={newPath} replace />;
 
   return (
-    <>
+    <ToastProvider>
       <Header />
       <main ref={mainRef} tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />
       <ScrollRestoration storageKey={SCROLL_STORAGE_KEY} />
-    </>
+    </ToastProvider>
   );
 }

@@ -1,8 +1,15 @@
+import { useState } from 'react';
 import { useParams } from 'react-router';
 import { ProductGrid } from '../components/ProductGrid';
 import { ProductPhoto } from '../components/ProductPhoto';
-import { type Product, SIZES, formatPrice, getProduct, getRelatedProducts } from '../data/products';
+import { QuantityPicker } from '../components/QuantityPicker';
+import { NOT_SAVED, useToast } from '../components/Toast';
+import { WishlistButton } from '../components/WishlistButton';
+import { type Product, SIZES, type Size, formatPrice, getProduct, getRelatedProducts } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { addLine } from '../store/addLine';
+import { bag } from '../store/bag';
+import { DEFAULT_SIZE } from '../store/bagLine';
 import { NotFoundPage } from './NotFoundPage';
 import styles from './ProductPage.module.css';
 
@@ -14,7 +21,8 @@ function getCollectionLabel(product: Product): string {
 export function ProductPage() {
   // The address gives only the id. Everything shown comes from the catalogue.
   const product = getProduct(useParams().productId);
-  return product ? <ProductDetails product={product} /> : <NotFoundPage />;
+  // The key gives every product its own size and quantity choice.
+  return product ? <ProductDetails key={product.id} product={product} /> : <NotFoundPage />;
 }
 
 function ProductDetails({ product }: { product: Product }) {
@@ -24,7 +32,6 @@ function ProductDetails({ product }: { product: Product }) {
     { label: 'Colour', value: product.colour },
     { label: 'Fabric', value: product.fabric },
     { label: 'Occasion', value: product.occasion },
-    { label: 'Sizes', value: SIZES.join(', ') },
   ].filter((detail) => detail.value);
 
   return (
@@ -48,9 +55,7 @@ function ProductDetails({ product }: { product: Product }) {
               ))}
             </dl>
           </div>
-          <a href="/book_now.html" className={styles.action}>
-            Book an Appointment
-          </a>
+          <AddToBag product={product} />
         </div>
       </article>
       <section className="section">
@@ -58,5 +63,55 @@ function ProductDetails({ product }: { product: Product }) {
         <ProductGrid products={getRelatedProducts(product.id, 4)} />
       </section>
     </div>
+  );
+}
+
+function AddToBag({ product }: { product: Product }) {
+  const [size, setSize] = useState<Size>(DEFAULT_SIZE);
+  const [quantity, setQuantity] = useState(1);
+  const showToast = useToast();
+
+  function addToBag() {
+    const isSaved = bag.save(addLine(bag.get(), { id: product.id, size, quantity }));
+    showToast(
+      isSaved
+        ? { text: `Added to bag: ${product.name}, size ${size}`, link: { to: '/bag', label: 'View bag' } }
+        : NOT_SAVED,
+    );
+  }
+
+  return (
+    <>
+      <div className={styles.choices}>
+        <fieldset className={styles.sizes}>
+          <legend>Size</legend>
+          {SIZES.map((option) => (
+            <label key={option}>
+              <input
+                type="radio"
+                name="size"
+                value={option}
+                checked={option === size}
+                onChange={() => setSize(option)}
+              />
+              <span>{option}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div>
+          <p>Quantity</p>
+          <QuantityPicker quantity={quantity} label="Quantity" onChange={setQuantity} />
+        </div>
+      </div>
+      <div className={styles.actions}>
+        <button type="button" className={styles.action} onClick={addToBag}>
+          Add to Bag
+        </button>
+        <WishlistButton product={product} />
+      </div>
+      <a href="/book_now.html" className={styles.booking}>
+        Book an appointment
+      </a>
+    </>
   );
 }

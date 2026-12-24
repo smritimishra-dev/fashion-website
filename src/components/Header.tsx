@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { MAIN_LINKS } from '../data/navigation';
+import { bag, countPieces } from '../store/bag';
+import { useSavedList } from '../store/useSavedList';
+import { wishlist } from '../store/wishlist';
 import styles from './Header.module.css';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 import { SiteLink } from './SiteLink';
 
 const SHRINK_AFTER_PX = 12;
@@ -20,8 +23,28 @@ function useIsScrolled(): boolean {
   return isScrolled;
 }
 
+interface CountLinkProps {
+  to: string;
+  label: string;
+  icon: IconName;
+  count: number;
+  onClick: () => void;
+}
+
+function CountLink({ to, label, icon, count, onClick }: CountLinkProps) {
+  const fullLabel = count > 0 ? `${label}, ${count} ${count === 1 ? 'item' : 'items'}` : label;
+  return (
+    <Link to={to} className={styles.tool} aria-label={fullLabel} title={label} onClick={onClick}>
+      <Icon name={icon} />
+      {count > 0 && <span className={styles.count}>{count > 99 ? '99+' : count}</span>}
+    </Link>
+  );
+}
+
 export function Header() {
   const isScrolled = useIsScrolled();
+  const bagCount = countPieces(useSavedList(bag));
+  const wishlistCount = useSavedList(wishlist).length;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -57,15 +80,11 @@ export function Header() {
           House of Rekha
         </Link>
         <div className={styles.tools}>
-          <a href="/wishlist.html" className={styles.tool} aria-label="Wishlist" title="Wishlist">
-            <Icon name="heart" />
-          </a>
+          <CountLink to="/wishlist" label="Wishlist" icon="heart" count={wishlistCount} onClick={closeMenu} />
           <a href="/account.html" className={styles.tool} aria-label="Account" title="Account">
             <Icon name="user" />
           </a>
-          <a href="/bag.html" className={styles.tool} aria-label="Shopping bag" title="Shopping bag">
-            <Icon name="bag" />
-          </a>
+          <CountLink to="/bag" label="Shopping bag" icon="bag" count={bagCount} onClick={closeMenu} />
           <button
             ref={menuButtonRef}
             type="button"
