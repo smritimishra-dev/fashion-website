@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Details — House of Rekha</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,13 +84,6 @@
       padding: 8px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
       z-index: 3;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer;
-    }
-
-    .inset-square-card:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 12px 30px rgba(74, 8, 20, 0.4);
     }
 
     .inset-square-card img {
@@ -124,7 +118,7 @@
       border: 2px solid var(--luxury-gold);
     }
 
-    .pill-info h4 {
+    .pill-info h2 {
       font-size: 0.9rem;
       font-weight: 600;
       color: #ffffff;
@@ -162,14 +156,6 @@
       overflow: hidden;
       border: 3px solid var(--luxury-card-bg);
       box-shadow: 0 6px 16px rgba(0,0,0,0.1);
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .circle-thumb-card:hover {
-      transform: scale(1.08);
-      border-color: var(--luxury-burgundy);
-      box-shadow: 0 8px 20px rgba(74, 8, 20, 0.25);
     }
 
     .circle-thumb-card img {
@@ -178,7 +164,7 @@
       object-fit: cover;
     }
 
-    .editorial-quote-block h3 {
+    .editorial-quote-block h2 {
       font-family: 'Cinzel', serif;
       font-size: 1.35rem;
       font-weight: 700;
@@ -470,10 +456,15 @@
       color: white;
     }
 
+    .product-not-found {
+      align-items: center;
+      text-align: center;
+    }
+
     /* Responsive Media Queries */
     @media (max-width: 992px) {
       .editorial-bottom-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .portrait-photo-card {
         min-height: 420px;
@@ -515,6 +506,15 @@
       .circle-thumb-card {
         width: 60px;
         height: 60px;
+      }
+      .burgundy-info-card {
+        padding: 16px;
+      }
+      .inner-cream-box {
+        padding: 20px;
+      }
+      .product-header-row {
+        flex-wrap: wrap;
       }
       .product-title-large {
         font-size: 1.5rem;
@@ -568,24 +568,37 @@
     </nav>
   </header>
 
+  <main class="site-main">
+  <!-- Shown when the id in the address is not in the catalogue -->
+  <section class="editorial-product-section" id="productNotFound" hidden>
+    <div class="editorial-frame product-not-found">
+      <h1 class="product-title-large">Product not found</h1>
+      <p>This design is not in our collection, or the link is incomplete.</p>
+      <p><a href="explore.html" class="shop-now-btn">Explore Designs</a></p>
+    </div>
+  </section>
+
+  <noscript><p style="text-align: center;">Please turn on JavaScript to see this design.</p></noscript>
+
+  <div id="productView" hidden>
   <!-- Editorial Magazine Product Detail View -->
   <section class="editorial-product-section">
     <div class="editorial-frame">
 
       <!-- Top Hero Card (Main Banner with Inset Square & Floating Pill Badge) -->
       <div class="hero-magazine-card">
-        <img id="heroMainImg" src="assets/explore 1.jpg" alt="Couture Product" class="hero-main-img" onerror="this.src='assets/explore 1.jpg'">
-        
+        <img data-product-photo="main" alt="" class="hero-main-img">
+
         <!-- Inset Overlapping Card (Bottom-Left) -->
-        <div class="inset-square-card" title="Detail view">
-          <img id="insetSquareImg" src="assets/explore 1.jpg" alt="Product Detail Crop" onerror="this.src='assets/explore 1.jpg'">
+        <div class="inset-square-card">
+          <img data-product-photo alt="">
         </div>
 
         <!-- Floating Pill Badge (Bottom-Right) -->
         <div class="floating-pill-badge">
-          <img id="pillAvatarImg" src="assets/explore 1.jpg" alt="House of Rekha Avatar" class="pill-avatar" onerror="this.src='assets/explore 1.jpg'">
+          <img data-product-photo alt="" class="pill-avatar">
           <div class="pill-info">
-            <h4>House of Rekha</h4>
+            <h2>House of Rekha</h2>
             <p>Bespoke Bridal Couture</p>
           </div>
         </div>
@@ -594,90 +607,53 @@
       <!-- Middle Editorial Strip (Circle Thumbnails & Quote) -->
       <div class="editorial-middle-strip">
         <div class="circle-thumbnails-group">
-          <div class="circle-thumb-card" title="Angle 1">
-            <img id="thumbImg1" src="assets/explore 1.jpg" alt="Detail 1" onerror="this.src='assets/explore 1.jpg'">
-          </div>
-          <div class="circle-thumb-card" title="Angle 2">
-            <img id="thumbImg2" src="assets/explore 1.jpg" alt="Detail 2" onerror="this.src='assets/explore 1.jpg'">
-          </div>
-          <div class="circle-thumb-card" title="Angle 3">
-            <img id="thumbImg3" src="assets/explore 1.jpg" alt="Detail 3" onerror="this.src='assets/explore 1.jpg'">
-          </div>
+          <div class="circle-thumb-card"><img data-product-photo alt=""></div>
+          <div class="circle-thumb-card"><img data-product-photo alt=""></div>
+          <div class="circle-thumb-card"><img data-product-photo alt=""></div>
         </div>
 
         <div class="editorial-quote-block">
-          <h3 id="editorialTaglineTitle">Bespoke Elegance & Artistry</h3>
-          <p id="editorialQuoteText">
-            Crafted from high-grade silk and organza with hand-stitched detailing. Designed to bloom with grace around you, turning ordinary moments into unforgettable celebrations.
-          </p>
+          <h2>Bespoke Elegance &amp; Artistry</h2>
+          <p>Designed to bloom with grace around you, turning ordinary moments into unforgettable celebrations.</p>
         </div>
       </div>
 
       <!-- Bottom Split Grid (Left Portrait Card & Right Burgundy Product Info Card) -->
       <div class="editorial-bottom-grid">
-        
+
         <!-- Left Column: Portrait Photo Card -->
         <div class="portrait-photo-card">
-          <img id="portraitMainImg" src="assets/explore 1.jpg" alt="Couture Portrait View" onerror="this.src='assets/explore 1.jpg'">
+          <img data-product-photo alt="">
         </div>
 
         <!-- Right Column: Burgundy Product Info Card -->
         <div class="burgundy-info-card">
-          
+
           <!-- Inner Cream Information Box -->
           <div class="inner-cream-box">
             <div class="product-header-row">
-              <h1 class="product-title-large" id="displayProductName">Anarkali Kurti</h1>
-              <div class="product-price-badge" id="displayProductPrice">₹10,000</div>
+              <h1 class="product-title-large" id="displayProductName"></h1>
+              <div class="product-price-badge" id="displayProductPrice"></div>
             </div>
-            
-            <div class="fashion-tagline">Signature Luxury Collection</div>
 
-            <p class="fashion-desc-text" id="displayProductDesc">
-              Elegant Evening Dress crafted from premium-quality fabric with a timeless silhouette. Designed for comfort and sophistication, this piece is perfect for parties, weddings, evening events, and festive occasions.
-            </p>
+            <div class="fashion-tagline" id="displayCollection"></div>
 
-            <!-- Product Specs Grid -->
-            <div class="specs-grid">
-              <div class="spec-item">
-                <span class="spec-label">Fabric</span>
-                <span class="spec-value" id="specFabric">Premium Silk & Organza</span>
-              </div>
-              <div class="spec-item">
-                <span class="spec-label">Color</span>
-                <span class="spec-value" id="specColor">Burgundy / As Shown</span>
-              </div>
-              <div class="spec-item">
-                <span class="spec-label">Fit</span>
-                <span class="spec-value" id="specFit">Regular Couture Fit</span>
-              </div>
-              <div class="spec-item">
-                <span class="spec-label">Occasion</span>
-                <span class="spec-value" id="specOccasion">Party / Evening Wear</span>
-              </div>
-              <div class="spec-item" style="grid-column: span 2;">
-                <span class="spec-label">Wash Care</span>
-                <span class="spec-value" id="specWash">Dry Clean Recommended</span>
-              </div>
-            </div>
+            <p class="fashion-desc-text" id="displayProductDesc"></p>
+
+            <!-- Product Specs Grid: rows are added for the details the catalogue has -->
+            <div class="specs-grid" id="productSpecs"></div>
 
             <!-- Size Selection -->
-            <div class="size-section-label">Select Size</div>
-            <div class="size-pills-row">
-              <button class="size-pill-btn" data-size="S">S</button>
-              <button class="size-pill-btn active" data-size="M">M</button>
-              <button class="size-pill-btn" data-size="L">L</button>
-              <button class="size-pill-btn" data-size="XL">XL</button>
-              <button class="size-pill-btn" data-size="XXL">XXL</button>
-            </div>
+            <div class="size-section-label" id="sizeLabel">Select Size</div>
+            <div class="size-pills-row" id="sizeOptions" role="group" aria-labelledby="sizeLabel"></div>
 
             <!-- Quantity Picker -->
             <div class="quantity-row">
-              <span class="spec-label" style="margin: 0;">Quantity:</span>
-              <div class="qty-picker">
-                <button class="qty-btn" id="btnQtyMinus">-</button>
-                <span class="qty-val" id="qtyValue">1</span>
-                <button class="qty-btn" id="btnQtyPlus">+</button>
+              <span class="spec-label" id="quantityLabel" style="margin: 0;">Quantity:</span>
+              <div class="qty-picker" role="group" aria-labelledby="quantityLabel">
+                <button type="button" class="qty-btn" id="btnQtyMinus" aria-label="Decrease quantity">-</button>
+                <output class="qty-val" id="qtyValue">1</output>
+                <button type="button" class="qty-btn" id="btnQtyPlus" aria-label="Increase quantity">+</button>
               </div>
             </div>
 
@@ -685,9 +661,9 @@
 
           <!-- Dual Action Buttons Matching the Reference Design -->
           <div class="actions-dual-row">
-            <button class="btn-luxury-bag" id="btnAddToBag">Add to Bag</button>
-            <button class="btn-luxury-buy" id="btnBuyNow">Buy Now</button>
-            <button class="btn-luxury-wishlist" id="btnWishlist" title="Add to Wishlist">♡</button>
+            <button type="button" class="btn-luxury-bag" id="btnAddToBag">Add to Bag</button>
+            <button type="button" class="btn-luxury-buy" id="btnBuyNow">Buy Now</button>
+            <button type="button" class="btn-luxury-wishlist" id="btnWishlist" aria-label="Wishlist" title="Wishlist">♡</button>
           </div>
 
         </div>
@@ -703,75 +679,11 @@
         You May Also Like
       </h2>
 
-      <div class="luxury-product-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;">
-
-        <!-- Related Item 1 -->
-        <div class="luxury-product-card">
-          <div class="product-image-container">
-            <img src="assets/explore-2.jpg" alt="Jacket Lehenga Set" class="product-image" style="width:100%;height:380px;object-fit:cover;border-radius:16px;" onerror="this.src='assets/explore-1.jpg'">
-            <div class="product-actions">
-              <button class="action-btn wishlist" data-id="jacket-lehenga" title="Add to wishlist">♡</button>
-              <button class="action-btn bag" data-id="jacket-lehenga" title="Add to bag">👜</button>
-            </div>
-          </div>
-          <div class="product-info">
-            <h3 class="product-title">Jacket Lehenga Set</h3>
-            <p class="product-price">₹45,000</p>
-            <button class="add-to-bag-btn" data-id="jacket-lehenga" data-name="Jacket Lehenga Set" data-price="45000" data-img="assets/explore-2.jpg">Add to Bag</button>
-          </div>
-        </div>
-
-        <!-- Related Item 2 -->
-        <div class="luxury-product-card">
-          <div class="product-image-container">
-            <img src="assets/explore-3.jpg" alt="Lehenga Choli" class="product-image" style="width:100%;height:380px;object-fit:cover;border-radius:16px;" onerror="this.src='assets/explore-1.jpg'">
-            <div class="product-actions">
-              <button class="action-btn wishlist" data-id="lehenga-choli" title="Add to wishlist">♡</button>
-              <button class="action-btn bag" data-id="lehenga-choli" title="Add to bag">👜</button>
-            </div>
-          </div>
-          <div class="product-info">
-            <h3 class="product-title">Lehenga Choli</h3>
-            <p class="product-price">₹25,000</p>
-            <button class="add-to-bag-btn" data-id="lehenga-choli" data-name="Lehenga Choli" data-price="25000" data-img="assets/explore-3.jpg">Add to Bag</button>
-          </div>
-        </div>
-
-        <!-- Related Item 3 -->
-        <div class="luxury-product-card">
-          <div class="product-image-container">
-            <img src="assets/explore-4.jpg" alt="Bridal Sarees" class="product-image" style="width:100%;height:380px;object-fit:cover;border-radius:16px;" onerror="this.src='assets/explore-1.jpg'">
-            <div class="product-actions">
-              <button class="action-btn wishlist" data-id="bridal-sarees" title="Add to wishlist">♡</button>
-              <button class="action-btn bag" data-id="bridal-sarees" title="Add to bag">👜</button>
-            </div>
-          </div>
-          <div class="product-info">
-            <h3 class="product-title">Bridal Sarees</h3>
-            <p class="product-price">₹18,000</p>
-            <button class="add-to-bag-btn" data-id="bridal-sarees" data-name="Bridal Sarees" data-price="18000" data-img="assets/explore-4.jpg">Add to Bag</button>
-          </div>
-        </div>
-
-        <!-- Related Item 4 -->
-        <div class="luxury-product-card">
-          <div class="product-image-container">
-            <img src="assets/explore-5.jpg" alt="Flow Of Light Blue" class="product-image" style="width:100%;height:380px;object-fit:cover;border-radius:16px;" onerror="this.src='assets/explore-1.jpg'">
-            <div class="product-actions">
-              <button class="action-btn wishlist" data-id="flow-light-blue" title="Add to wishlist">♡</button>
-              <button class="action-btn bag" data-id="flow-light-blue" title="Add to bag">👜</button>
-            </div>
-          </div>
-          <div class="product-info">
-            <h3 class="product-title">Flow Of Light Blue</h3>
-            <p class="product-price">₹12,000</p>
-            <button class="add-to-bag-btn" data-id="flow-light-blue" data-name="Flow Of Light Blue" data-price="12000" data-img="assets/explore-5.jpg">Add to Bag</button>
-          </div>
-        </div>
-
-      </div>
+      <div class="luxury-product-grid" id="relatedProducts" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));"></div>
     </div>
   </section>
+  </div>
+  </main>
 
   <!-- Footer -->
   <footer class="luxury-footer">
@@ -842,184 +754,96 @@
     <p class="copyright">© House of Rekha. All Rights Reserved.</p>
   </footer>
 
+  <script src="products.js"></script>
+  <script src="store.js"></script>
   <script src="script.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Extract URL params
-      const urlParams = new URLSearchParams(window.location.search);
-      const id = urlParams.get('id');
-      const name = urlParams.get('name');
-      const price = urlParams.get('price');
-      const desc = urlParams.get('desc');
-      const img = urlParams.get('img');
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
 
-      let product = null;
+      const catalog = window.HORCatalog;
+      const shop = window.HORShop;
+      const byId = id => document.getElementById(id);
 
-      // Check PRODUCTS array in script.js / window.HOF
-      if (id && window.HOF && window.HOF.PRODUCTS) {
-        product = window.HOF.PRODUCTS.find(p => p.id === id);
+      // The address gives only the id. Everything shown comes from the catalogue.
+      const product = catalog.getProduct(new URLSearchParams(window.location.search).get('id'));
+
+      if (!product) {
+        document.title = 'Product not found — House of Rekha';
+        byId('productNotFound').hidden = false;
+        return;
       }
 
-      // Defaults & fallbacks
-      const prodName = product ? product.name : (name || 'Anarkali Kurti');
-      const prodPrice = product ? product.price : (price ? parseInt(price) : 10000);
-      const prodDesc = product ? product.desc : (desc || 'Classic black anarkali with golden border');
-      const mainImg = product ? product.img : (img || 'assets/explore 1.jpg');
+      let selectedSize = catalog.DEFAULT_SIZE;
+      let quantity = 1;
 
-      // STRUCTURED IMAGE ARRAY (Allows adding 4-6 different product images seamlessly in the future)
-      const images = (product && product.images && product.images.length > 0)
-        ? product.images
-        : [mainImg, mainImg, mainImg, mainImg, mainImg];
+      function getCollectionName() {
+        if (product.signature) return 'Signature Designs';
+        return product.newIn ? 'New In' : 'Explore Designs';
+      }
 
-      // Render Title & Price
-      document.getElementById('displayProductName').textContent = prodName;
-      document.getElementById('displayProductPrice').textContent = `₹${prodPrice.toLocaleString()}`;
+      function renderDetails() {
+        document.title = `${product.name} — House of Rekha`;
+        byId('displayProductName').textContent = product.name;
+        byId('displayProductPrice').textContent = catalog.formatPrice(product.price);
+        byId('displayCollection').textContent = getCollectionName();
+        byId('displayProductDesc').textContent = product.description;
+        byId('btnWishlist').dataset.wishlistToggle = product.id;
 
-      // Render Description
-      const placeholderFashionDesc = `Elegant Evening Dress crafted from premium-quality fabric with a timeless silhouette. Designed for comfort and sophistication, ${prodName.toLowerCase()} is perfect for parties, weddings, evening events, and festive occasions. Soft, breathable material ensures all-day comfort while maintaining a luxurious appearance.`;
-      document.getElementById('displayProductDesc').textContent = (prodDesc && prodDesc.length > 30) ? prodDesc : placeholderFashionDesc;
-
-      // Extract/detect Color from product details
-      let colorVal = 'Burgundy';
-      const textToSearch = (prodName + ' ' + prodDesc).toLowerCase();
-      if (textToSearch.includes('black')) colorVal = 'Classic Black';
-      else if (textToSearch.includes('green')) colorVal = 'Royal Green';
-      else if (textToSearch.includes('blue')) colorVal = 'Light Blue';
-      else if (textToSearch.includes('pink')) colorVal = 'Light Pink';
-      else if (textToSearch.includes('red')) colorVal = 'Dark Red';
-      else if (textToSearch.includes('gold')) colorVal = 'Golden Tissue';
-      else if (textToSearch.includes('lavender')) colorVal = 'Lavender';
-      else if (textToSearch.includes('maroon')) colorVal = 'Deep Maroon';
-      else if (textToSearch.includes('coral')) colorVal = 'Soft Coral';
-      
-      document.getElementById('specColor').textContent = colorVal;
-
-      // Render Images into Cards using the Images Array
-      const img1 = images[0] || mainImg;
-      const img2 = images[1] || img1;
-      const img3 = images[2] || img1;
-      const img4 = images[3] || img1;
-
-      document.getElementById('heroMainImg').src = img1;
-      document.getElementById('insetSquareImg').src = img2;
-      document.getElementById('pillAvatarImg').src = img3;
-      document.getElementById('portraitMainImg').src = img4;
-
-      document.getElementById('thumbImg1').src = img1;
-      document.getElementById('thumbImg2').src = img2;
-      document.getElementById('thumbImg3').src = img3;
-
-      // Circle Thumbnails click interactions
-      document.querySelectorAll('.circle-thumb-card').forEach((thumb, idx) => {
-        thumb.addEventListener('click', function() {
-          const selected = images[idx] || mainImg;
-          document.getElementById('heroMainImg').src = selected;
-          document.getElementById('portraitMainImg').src = selected;
+        // There is one photo per product. The smaller copies are decoration.
+        document.querySelectorAll('[data-product-photo]').forEach(image => {
+          const isMain = image.dataset.productPhoto === 'main';
+          shop.setImage(image, product.image, isMain ? `${product.name}, ${product.colour}` : '');
         });
-      });
+      }
 
-      // Size Pill selection
-      let selectedSize = 'M';
-      document.querySelectorAll('.size-pill-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-          document.querySelectorAll('.size-pill-btn').forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-          selectedSize = this.getAttribute('data-size');
+      function renderSpecs() {
+        const specs = [['Fabric', product.fabric], ['Colour', product.colour], ['Occasion', product.occasion]];
+        byId('productSpecs').append(...specs.filter(([, value]) => value).map(([label, value]) =>
+          shop.el('div', { class: 'spec-item' },
+            shop.el('span', { class: 'spec-label' }, label),
+            shop.el('span', { class: 'spec-value' }, value)
+          )
+        ));
+      }
+
+      function selectSize(size) {
+        selectedSize = size;
+        byId('sizeOptions').querySelectorAll('button').forEach(button => {
+          const active = button.textContent === size;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
         });
+      }
+
+      function renderSizes() {
+        byId('sizeOptions').append(...catalog.SIZES.map(size => {
+          const button = shop.el('button', { type: 'button', class: 'size-pill-btn' }, size);
+          button.addEventListener('click', () => selectSize(size));
+          return button;
+        }));
+        selectSize(selectedSize);
+      }
+
+      function changeQuantity(change) {
+        quantity = Math.min(Math.max(quantity + change, 1), window.HORStore.MAX_QUANTITY);
+        byId('qtyValue').textContent = quantity;
+      }
+
+      byId('btnQtyMinus').addEventListener('click', () => changeQuantity(-1));
+      byId('btnQtyPlus').addEventListener('click', () => changeQuantity(1));
+      byId('btnAddToBag').addEventListener('click', () => shop.addToBag(product.id, selectedSize, quantity));
+      byId('btnBuyNow').addEventListener('click', () => {
+        if (shop.addToBag(product.id, selectedSize, quantity)) window.location.href = 'bag.html';
       });
 
-      // Quantity Pickers
-      let qty = 1;
-      const qtyValEl = document.getElementById('qtyValue');
-      document.getElementById('btnQtyMinus').addEventListener('click', () => {
-        if (qty > 1) {
-          qty--;
-          qtyValEl.textContent = qty;
-        }
-      });
-      document.getElementById('btnQtyPlus').addEventListener('click', () => {
-        qty++;
-        qtyValEl.textContent = qty;
-      });
-
-      // Add to Bag Button
-      document.getElementById('btnAddToBag').addEventListener('click', function() {
-        const itemData = product || {
-          id: id || 'prod-' + Date.now(),
-          name: prodName,
-          price: prodPrice,
-          img: mainImg,
-          desc: prodDesc
-        };
-        if (window.HOF && window.HOF.addToBag) {
-          window.HOF.addToBag(itemData, selectedSize, qty);
-        } else {
-          showNotification(`Added ${qty} item(s) to bag`, 'success');
-        }
-      });
-
-      // Buy Now Button
-      document.getElementById('btnBuyNow').addEventListener('click', function() {
-        const itemData = product || {
-          id: id || 'prod-' + Date.now(),
-          name: prodName,
-          price: prodPrice,
-          img: mainImg,
-          desc: prodDesc
-        };
-        if (window.HOF && window.HOF.addToBag) {
-          window.HOF.addToBag(itemData, selectedSize, qty);
-        }
-        window.location.href = 'bag.html';
-      });
-
-      // Wishlist Button
-      const wishlistBtn = document.getElementById('btnWishlist');
-      wishlistBtn.addEventListener('click', function() {
-        const itemData = product || {
-          id: id || 'prod-' + Date.now(),
-          name: prodName,
-          price: prodPrice,
-          img: mainImg,
-          desc: prodDesc
-        };
-        if (window.HOF && window.HOF.toggleWishlist) {
-          window.HOF.toggleWishlist(itemData, wishlistBtn);
-        } else {
-          wishlistBtn.classList.toggle('active');
-          showNotification('Updated wishlist', 'success');
-        }
-      });
+      renderDetails();
+      renderSpecs();
+      renderSizes();
+      // This also marks the main wishlist button when the product is already saved.
+      shop.renderProducts(byId('relatedProducts'), catalog.getRelated(product.id, 4));
+      byId('productView').hidden = false;
     });
-
-    function showNotification(message, type = 'info') {
-      if (window.HOF && window.HOF.showNotification) {
-        window.HOF.showNotification(message, type);
-      } else {
-        const notification = document.createElement('div');
-        notification.className = `notification notification-${type}`;
-        notification.textContent = message;
-        notification.style.cssText = `
-          position: fixed;
-          top: 100px;
-          right: 20px;
-          background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
-          color: white;
-          padding: 15px 20px;
-          border-radius: 8px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-          z-index: 10000;
-          transform: translateX(100%);
-          transition: transform 0.3s ease;
-        `;
-        document.body.appendChild(notification);
-        setTimeout(() => { notification.style.transform = 'translateX(0)'; }, 100);
-        setTimeout(() => {
-          notification.style.transform = 'translateX(100%)';
-          setTimeout(() => { document.body.removeChild(notification); }, 300);
-        }, 3000);
-      }
-    }
   </script>
 </body>
 </html>
