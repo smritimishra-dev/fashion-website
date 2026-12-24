@@ -21,7 +21,7 @@ The objective of this case study is to build an end-to-end analytical data pipel
 To maintain strict data authenticity and transparency for evaluation:
 
 > **PROVENANCE DISCLOSURE**: 
-> - **Product Catalog**: The dataset contains **20 real product SKUs** (`is_real_product = 1`) extracted directly from the site's live front-end codebase ([script.js](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/script.js)), preserving their exact product names, prices, and descriptions. To model a complete catalog across 5 core categories, **15 synthetic products** (`is_real_product = 0`) were generated within the same ₹7,000–₹75,000 price range. Each base product is exploded into 6 standard size variants (XS, S, M, L, XL, XXL) yielding 210 variant rows.
+> - **Product Catalog**: The dataset contains **20 real product SKUs** (`is_real_product = 1`) extracted directly from the site's live front-end codebase (now in [products.js](../products.js)), preserving their exact product names, prices, and descriptions. To model a complete catalog across 5 core categories, **15 synthetic products** (`is_real_product = 0`) were generated within the same ₹7,000–₹75,000 price range. Each base product is exploded into 6 standard size variants (XS, S, M, L, XL, XXL) yielding 210 variant rows.
 > - **Customers, Orders, Items & Payments**: All customer demographic profiles (~300 customers), transaction logs (~825 orders), line items (~1,097 items), and payment records are **100% synthetic/simulated**. 
 > - **Usage Note**: Generated datasets are used strictly for analytical demonstration and portfolio evaluation. They must **never** be presented as real-world financial performance or actual business results.
 
@@ -29,16 +29,16 @@ To maintain strict data authenticity and transparency for evaluation:
 
 ## 3. Dataset Architecture Overview
 
-All primary data files are stored in [`analytics/data/`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/data/):
+All primary data files are stored in [`analytics/data/`](../analytics/data/):
 
 | Dataset File | Rows | Columns | Primary Key | Key Description |
 | :--- | :---: | :---: | :--- | :--- |
-| [`categories.csv`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/data/categories.csv) | 5 | 3 | `category_id` | Core couture product categories (`CAT01`–`CAT05`) |
-| [`products.csv`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/data/products.csv) | 210 | 13 | `product_id` | Size variants (XS–XXL) for 35 base SKUs (20 real, 15 synthetic) |
-| [`customers.csv`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/data/customers.csv) | 300 | 9 | `customer_id` | Profiles, signup dates (Jan 2023–Oct 2024), 85% female skew, segments |
-| [`orders.csv`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/data/orders.csv) | 825 | 8 | `order_id` | Order headers, subtotal, discount, $0 shipping, order status |
-| [`order_items.csv`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/data/order_items.csv) | 1,097 | 6 | `order_item_id` | Transaction line items (1–2 items per order, quantity = 1) |
-| [`payments.csv`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/data/payments.csv) | 825 | 6 | `payment_id` | Payment records (UPI, Credit Card, Net Banking, Debit Card, Wallet) |
+| [`categories.csv`](../analytics/data/categories.csv) | 5 | 3 | `category_id` | Core couture product categories (`CAT01`–`CAT05`) |
+| [`products.csv`](../analytics/data/products.csv) | 210 | 13 | `product_id` | Size variants (XS–XXL) for 35 base SKUs (20 real, 15 synthetic) |
+| [`customers.csv`](../analytics/data/customers.csv) | 300 | 9 | `customer_id` | Profiles, signup dates (Jan 2023–Oct 2024), 85% female skew, segments |
+| [`orders.csv`](../analytics/data/orders.csv) | 825 | 8 | `order_id` | Order headers, subtotal, discount, $0 shipping, order status |
+| [`order_items.csv`](../analytics/data/order_items.csv) | 1,097 | 6 | `order_item_id` | Transaction line items (1–2 items per order, quantity = 1) |
+| [`payments.csv`](../analytics/data/payments.csv) | 825 | 6 | `payment_id` | Payment records (UPI, Credit Card, Net Banking, Debit Card, Wallet) |
 
 ---
 
@@ -96,10 +96,10 @@ ORDER BY p.is_real_product DESC;
 ```
 
 ### Python EDA & Visualization Highlight
-The executed notebook [`analytics/python/house_of_rekha_analysis.ipynb`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/python/house_of_rekha_analysis.ipynb) performs data audits, denormalization, cohort retention matrix construction, and generates matplotlib visualizations saved directly inside the notebook.
+The executed notebook [`analytics/python/house_of_rekha_analysis.ipynb`](../analytics/python/house_of_rekha_analysis.ipynb) performs data audits, denormalization, cohort retention matrix construction, and generates matplotlib visualizations saved directly inside the notebook.
 
 ### Power BI DAX Highlight
-The specification [`analytics/powerbi/dashboard_guide.md`](file:///c:/Users/smrit/Downloads/house%20of%20Rekha/analytics/powerbi/dashboard_guide.md) provides DAX measures for core KPIs:
+The specification [`analytics/powerbi/dashboard_guide.md`](../analytics/powerbi/dashboard_guide.md) provides DAX measures for core KPIs:
 ```dax
 Gross Margin % = 
 DIVIDE([Gross Profit], [Total Revenue], 0)

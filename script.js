@@ -190,18 +190,9 @@
     }, 50);
   }
 
-  /* Header */
-
-  function initializeHeader() {
-    const header = document.getElementById('siteHeader');
-    if (!header) return;
-    const updateHeader = () => header.classList.toggle('is-shrunk', window.scrollY > 12);
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    updateHeader();
-  }
+  /* Start */
 
   function initializeShop() {
-    initializeHeader();
     renderCollections();
     updateWishlistButtons();
     updateHeaderCounts();
