@@ -1,7 +1,7 @@
 import { type Product, SIZES, type Size, getProduct } from '../data/products';
 import { addLine } from './addLine';
 import { type BagLine, DEFAULT_SIZE, MAX_QUANTITY, isSameLine } from './bagLine';
-import { createSavedList } from './savedList';
+import { createSavedValue } from './savedValue';
 
 export interface PricedBagLine extends BagLine {
   readonly product: Product;
@@ -13,7 +13,7 @@ function isSize(value: unknown): value is Size {
 }
 
 /** Keeps the lines that make sense, whatever is in the browser's storage. */
-export function parseBag(saved: unknown): BagLine[] {
+export function parseBag(saved: unknown): readonly BagLine[] {
   if (!Array.isArray(saved)) return [];
   let lines: BagLine[] = [];
   for (const item of saved) {
@@ -44,4 +44,4 @@ export function priceLines(lines: readonly BagLine[]): PricedBagLine[] {
   });
 }
 
-export const bag = createSavedList('hof_bag_v1', parseBag);
+export const bag = createSavedValue('hof_bag_v1', parseBag);

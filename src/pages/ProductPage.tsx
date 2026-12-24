@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { ProductGrid } from '../components/ProductGrid';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { QuantityPicker } from '../components/QuantityPicker';
@@ -109,9 +109,9 @@ function AddToBag({ product }: { product: Product }) {
         </button>
         <WishlistButton product={product} />
       </div>
-      <a href="/book_now.html" className={styles.booking}>
+      <Link to="/book" className={styles.booking}>
         Book an appointment
-      </a>
+      </Link>
     </>
   );
 }

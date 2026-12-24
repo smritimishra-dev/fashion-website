@@ -3,13 +3,13 @@ import { PageIntro } from '../components/PageIntro';
 import { getProduct } from '../data/products';
 import { useKeepFocus } from '../hooks/useKeepFocus';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { useSavedList } from '../store/useSavedList';
+import { useSavedValue } from '../store/useSavedValue';
 import { wishlist } from '../store/wishlist';
 import { MessagePage } from './MessagePage';
 
 export function WishlistPage() {
   usePageTitle('Wishlist');
-  const products = useSavedList(wishlist)
+  const products = useSavedValue(wishlist)
     .map((item) => getProduct(item.id))
     .filter((product) => product !== null);
   useKeepFocus(products.length);

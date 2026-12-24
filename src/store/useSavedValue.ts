@@ -1,11 +1,11 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import type { SavedList } from './savedList';
+import type { SavedValue } from './savedValue';
 
-export function useSavedList<Item>(list: SavedList<Item>): readonly Item[] {
+export function useSavedValue<Value>(saved: SavedValue<Value>): Value {
   const subscribe = useCallback(
     (onChange: () => void) => {
-      const unsubscribe = list.subscribe(onChange);
-      // Another tab changed the list, or the Back button brought back an old page.
+      const unsubscribe = saved.subscribe(onChange);
+      // Another tab changed the value, or the Back button brought back an old page.
       window.addEventListener('storage', onChange);
       window.addEventListener('pageshow', onChange);
       return () => {
@@ -14,7 +14,7 @@ export function useSavedList<Item>(list: SavedList<Item>): readonly Item[] {
         window.removeEventListener('pageshow', onChange);
       };
     },
-    [list],
+    [saved],
   );
-  return useSyncExternalStore(subscribe, list.get);
+  return useSyncExternalStore(subscribe, saved.get);
 }

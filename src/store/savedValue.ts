@@ -1,11 +1,11 @@
-// A list that is kept in the browser's localStorage. A backend can replace this file
-// later, while the bag and wishlist rules stay the same.
+// A value that is kept in the browser's localStorage. A backend can replace this file
+// later, while the rules of the bag, wishlist and forms stay the same.
 
-export interface SavedList<Item> {
-  /** Returns the same array until the saved text changes, as React needs. */
-  get(): readonly Item[];
+export interface SavedValue<Value> {
+  /** Returns the same object until the saved text changes, as React needs. */
+  get(): Value;
   /** Returns false when the browser could not save, for example when storage is blocked. */
-  save(items: readonly Item[]): boolean;
+  save(value: Value): boolean;
   subscribe(listener: () => void): () => void;
 }
 
@@ -17,16 +17,16 @@ function parseJson(text: string | null): unknown {
   }
 }
 
-/** "parse" gets whatever was saved, even damaged data, and keeps only valid items. */
-export function createSavedList<Item>(
+/** "parse" gets whatever was saved, even damaged data, and keeps only what is valid. */
+export function createSavedValue<Value>(
   key: string,
-  parse: (saved: unknown) => Item[],
+  parse: (saved: unknown) => Value,
   // A function, because reading localStorage can itself fail.
   getStorage: () => Pick<Storage, 'getItem' | 'setItem'> = () => localStorage,
-): SavedList<Item> {
+): SavedValue<Value> {
   const listeners = new Set<() => void>();
   let lastText: string | null = null;
-  let lastItems = parse(null);
+  let lastValue = parse(null);
 
   function readText(): string | null {
     try {
@@ -41,13 +41,13 @@ export function createSavedList<Item>(
       const text = readText();
       if (text !== lastText) {
         lastText = text;
-        lastItems = parse(parseJson(text));
+        lastValue = parse(parseJson(text));
       }
-      return lastItems;
+      return lastValue;
     },
-    save(items) {
+    save(value) {
       try {
-        getStorage().setItem(key, JSON.stringify(items));
+        getStorage().setItem(key, JSON.stringify(value));
       } catch {
         return false;
       }

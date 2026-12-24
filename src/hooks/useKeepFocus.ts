@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { focusMain } from '../utils/focusMain';
 
 /**
  * When a list gets shorter, the button that was pressed can disappear and the
@@ -11,7 +12,7 @@ export function useKeepFocus(itemCount: number): void {
     const isShorter = itemCount < previousCount.current;
     previousCount.current = itemCount;
     if (isShorter && document.activeElement === document.body) {
-      document.querySelector('main')?.focus();
+      focusMain();
     }
   }, [itemCount]);
 }

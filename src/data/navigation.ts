@@ -1,8 +1,6 @@
 export interface PageLink {
   readonly path: string;
   readonly label: string;
-  /** Still an HTML page in public/, so the browser has to load it. */
-  readonly isHtmlPage?: boolean;
 }
 
 export const MAIN_LINKS: readonly PageLink[] = [
@@ -10,8 +8,8 @@ export const MAIN_LINKS: readonly PageLink[] = [
   { path: '/explore', label: 'Explore Designs' },
   { path: '/new-in', label: 'New In' },
   { path: '/signature', label: 'Signature Designs' },
-  { path: '/book_now.html', label: 'Book Now', isHtmlPage: true },
-  { path: '/contact.html', label: 'Contact', isHtmlPage: true },
+  { path: '/book', label: 'Book Now' },
+  { path: '/contact', label: 'Contact' },
 ];
 
 const COMPANY_LINKS: readonly PageLink[] = [
@@ -38,8 +36,8 @@ export const FOOTER_GROUPS: readonly { title: string; links: readonly PageLink[]
   {
     title: 'Need Help',
     links: [
-      { path: '/contact.html', label: 'Contact Us', isHtmlPage: true },
-      { path: '/book_now.html', label: 'Book an Appointment', isHtmlPage: true },
+      { path: '/contact', label: 'Contact Us' },
+      { path: '/book', label: 'Book an Appointment' },
       ...HELP_LINKS,
     ],
   },

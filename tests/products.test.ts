@@ -77,6 +77,7 @@ test('links of the earlier HTML site lead to the new pages', () => {
   expect(getPathForLegacyUrl('/product.html', '?id=jacket-lehenga&price=1')).toBe(getProductPath(lehenga));
   expect(getPathForLegacyUrl('/product.html', '?id=unknown')).toBe('/explore');
   expect(getPathForLegacyUrl('/new_in.html', '')).toBe('/new-in');
+  expect(getPathForLegacyUrl('/book_now.html', '')).toBe('/book');
   expect(getPathForLegacyUrl('/explore', '')).toBeNull();
   expect(getPathForLegacyUrl('/constructor', '')).toBeNull();
 });

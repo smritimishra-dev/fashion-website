@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import { MAIN_LINKS } from '../data/navigation';
 import { bag, countPieces } from '../store/bag';
-import { useSavedList } from '../store/useSavedList';
+import { useSavedValue } from '../store/useSavedValue';
 import { wishlist } from '../store/wishlist';
 import styles from './Header.module.css';
 import { Icon, type IconName } from './Icon';
-import { SiteLink } from './SiteLink';
 
 const SHRINK_AFTER_PX = 12;
 
@@ -43,8 +42,8 @@ function CountLink({ to, label, icon, count, onClick }: CountLinkProps) {
 
 export function Header() {
   const isScrolled = useIsScrolled();
-  const bagCount = countPieces(useSavedList(bag));
-  const wishlistCount = useSavedList(wishlist).length;
+  const bagCount = countPieces(useSavedValue(bag));
+  const wishlistCount = useSavedValue(wishlist).length;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -81,9 +80,9 @@ export function Header() {
         </Link>
         <div className={styles.tools}>
           <CountLink to="/wishlist" label="Wishlist" icon="heart" count={wishlistCount} onClick={closeMenu} />
-          <a href="/account.html" className={styles.tool} aria-label="Account" title="Account">
+          <Link to="/account" className={styles.tool} aria-label="Account" title="Account" onClick={closeMenu}>
             <Icon name="user" />
-          </a>
+          </Link>
           <CountLink to="/bag" label="Shopping bag" icon="bag" count={bagCount} onClick={closeMenu} />
           <button
             ref={menuButtonRef}
@@ -100,7 +99,9 @@ export function Header() {
       </div>
       <nav id="main-navigation" className={styles.nav} data-open={isMenuOpen} aria-label="Main navigation">
         {MAIN_LINKS.map((link) => (
-          <SiteLink key={link.path} link={link} onClick={closeMenu} />
+          <NavLink key={link.path} to={link.path} end onClick={closeMenu}>
+            {link.label}
+          </NavLink>
         ))}
       </nav>
     </header>

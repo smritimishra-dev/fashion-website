@@ -8,13 +8,13 @@ import { useKeepFocus } from '../hooks/useKeepFocus';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { bag, changeQuantity, priceLines, removeLine } from '../store/bag';
 import type { BagLine } from '../store/bagLine';
-import { useSavedList } from '../store/useSavedList';
+import { useSavedValue } from '../store/useSavedValue';
 import styles from './BagPage.module.css';
 import { MessagePage } from './MessagePage';
 
 export function BagPage() {
   usePageTitle('Shopping Bag');
-  const savedLines = useSavedList(bag);
+  const savedLines = useSavedValue(bag);
   const showToast = useToast();
 
   const lines = priceLines(savedLines);

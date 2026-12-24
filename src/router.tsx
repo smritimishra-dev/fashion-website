@@ -1,8 +1,11 @@
 import { createBrowserRouter } from 'react-router';
 import { Layout } from './components/Layout';
 import { INFO_PAGES } from './data/navigation';
+import { AccountPage } from './pages/AccountPage';
 import { BagPage } from './pages/BagPage';
+import { BookingPage } from './pages/BookingPage';
 import { CollectionPage } from './pages/CollectionPage';
+import { ContactPage } from './pages/ContactPage';
 import { ErrorPage } from './pages/ErrorPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
@@ -27,6 +30,9 @@ export const router = createBrowserRouter([
           { path: '/products/:productId', element: <ProductPage /> },
           { path: '/bag', element: <BagPage /> },
           { path: '/wishlist', element: <WishlistPage /> },
+          { path: '/account', element: <AccountPage /> },
+          { path: '/book', element: <BookingPage /> },
+          { path: '/contact', element: <ContactPage /> },
           ...INFO_PAGES.map(({ path, label }) => ({ path, element: <InfoPage title={label} /> })),
           { path: '*', element: <NotFoundPage /> },
         ],
