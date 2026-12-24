@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shopping Bag - House of Rekha</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -44,44 +45,46 @@
     <!-- Shopping Bag Content -->
     <section style="padding: 80px 20px; min-height: 60vh;">
       <div style="text-align: center; margin-bottom: 60px;">
-        <h1 style="font-size: 3rem; color: var(--primary-black); margin-bottom: 20px;">Shopping Bag</h1>
+        <h1 id="bag-heading" tabindex="-1" style="font-size: 3rem; color: var(--primary-black); margin-bottom: 20px;">Shopping Bag</h1>
         <p style="font-size: 1.2rem; color: var(--text-gray);">Review your items and proceed to checkout</p>
       </div>
 
       <!-- Empty Bag Message -->
-      <div id="empty-bag" style="display: none; text-align: center; padding: 60px 20px;">
-        <div style="font-size: 4rem; color: var(--accent-gold); margin-bottom: 20px;">👜</div>
+      <div id="empty-bag" hidden style="text-align: center; padding: 60px 20px;">
+        <div style="font-size: 4rem; color: var(--accent-gold); margin-bottom: 20px;" aria-hidden="true">👜</div>
         <h2 style="font-size: 2rem; color: var(--primary-black); margin-bottom: 15px;">Your bag is empty</h2>
         <p style="font-size: 1.1rem; color: var(--text-gray); margin-bottom: 30px;">Add some beautiful items to your bag</p>
         <a href="explore.html" class="shop-now-btn">Start Shopping</a>
       </div>
 
       <!-- Bag Items -->
-      <div id="bag-content" style="display: none;">
-        <div style="max-width: 1200px; margin: 0 auto;">
-          <div id="bag-items">
-            <!-- Items will be dynamically loaded here -->
+      <div id="bag-content" class="bag-layout" hidden>
+        <div id="bag-items"></div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h2>Order Summary</h2>
+          <div class="order-row">
+            <span>Subtotal:</span>
+            <span id="subtotal"></span>
           </div>
-          
-          <!-- Order Summary -->
-          <div style="background: var(--pure-white); border-radius: 16px; padding: 30px; margin-top: 40px; box-shadow: 0 4px 20px var(--shadow);">
-            <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--primary-black);">Order Summary</h3>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-              <span>Subtotal:</span>
-              <span id="subtotal">₹0</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-              <span>Shipping:</span>
-              <span id="shipping">₹500</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: 600; font-size: 1.2rem; color: var(--primary-black);">
-              <span>Total:</span>
-              <span id="total">₹500</span>
-            </div>
-            <button id="checkout-btn" class="add-to-bag-btn" style="width: 100%; font-size: 1.1rem; padding: 15px;">Proceed to Checkout</button>
+          <div class="order-row">
+            <span>Shipping:</span>
+            <span>Complimentary</span>
+          </div>
+          <div class="order-row order-row-total">
+            <span>Total:</span>
+            <span id="total"></span>
+          </div>
+          <button type="button" id="checkout-btn" class="add-to-bag-btn">Proceed to Checkout</button>
+          <p class="demo-note">Demo store: no payment is taken and no order is placed.</p>
+          <div id="checkout-message" class="checkout-demo" tabindex="-1" hidden>
+            <h3>Checkout is a demo</h3>
+            <p>Online payment is not connected yet, so nothing has been ordered and your bag is unchanged. To talk about a piece, <a href="contact.html">contact us</a>.</p>
           </div>
         </div>
       </div>
+      <noscript><p style="text-align: center;">Please turn on JavaScript to see your bag.</p></noscript>
     </section>
   </main>
 
@@ -154,6 +157,9 @@
     <p class="copyright">© House of Rekha. All Rights Reserved.</p>
   </footer>
 
+  <script src="products.js"></script>
+  <script src="store.js"></script>
+  <script src="script.js"></script>
   <script src="bag.js"></script>
 </body>
 </html>
