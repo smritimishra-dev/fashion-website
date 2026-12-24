@@ -18,20 +18,21 @@ It is a demo store. The bag, wishlist, profile, booking and contact forms work, 
 * Vite for development and builds, Vitest for tests
 * CSS Modules, without a component library
 
-The site began as plain HTML pages and is moving to React step by step. The shop pages, the bag and the wishlist are in React. The account, booking and contact pages still run as HTML from [`public/`](public/) and move next. Links of the old site lead to the new pages.
+The site began as plain HTML pages and moved to React one page at a time. Links of the old site still lead to the matching new pages.
 
 ### How the code is organised
 
 | Folder or file | Job |
 | :--- | :--- |
-| [`src/data/products.ts`](src/data/products.ts) | The only source of product data for the React pages: 24 typed designs |
+| [`src/data/products.ts`](src/data/products.ts) | The only source of product data: 24 typed designs |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/components/`](src/components/) | Header, footer, product grid, slideshow and other shared parts |
 | [`src/pages/`](src/pages/) | One component for each page |
+| [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
 | [`src/store/`](src/store/) | Rules of the bag and wishlist, and saving them in the browser |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
-| [`public/`](public/) | Photos, video and the pages that have not moved yet |
-| [`tests/`](tests/) | Tests for the catalogue, the old links and the bag store |
+| [`public/`](public/) | Photos and video |
+| [`tests/`](tests/) | Tests for the catalogue, the old links, the bag, the wishlist and the forms |
 
 ### Run it on your computer
 
@@ -52,16 +53,17 @@ npm run dev
 
 ## 2. Pages
 
-| Address | What it shows | Built with |
-| :--- | :--- | :--- |
-| `/` | Video, featured designs and a slideshow of the collections | React |
-| `/explore` | 20 designs | React |
-| `/new-in` | New arrivals | React |
-| `/signature` | Four signature designs with a slideshow | React |
-| `/products/:productId` | Photo, price and details of one design | React |
-| `/bag`, `/wishlist` | Saved designs, quantities and totals | React |
-| `/account.html` | Demo profile, without a password | HTML |
-| `/book_now.html`, `/contact.html` | Forms that save only in the browser | HTML |
+| Address | What it shows |
+| :--- | :--- |
+| `/` | Video, featured designs and a slideshow of the collections |
+| `/explore` | 20 designs |
+| `/new-in` | New arrivals |
+| `/signature` | Four signature designs with a slideshow |
+| `/products/:productId` | Photo, price and details of one design |
+| `/bag`, `/wishlist` | Saved designs, quantities and totals |
+| `/account` | Demo profile, without a password |
+| `/book` | Appointment form that offers only times within the opening hours |
+| `/contact` | Contact form and sample contact details |
 
 **In progress:** the text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
 
