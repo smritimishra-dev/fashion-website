@@ -18,7 +18,7 @@ It is a demo store. The bag, wishlist, profile, booking and contact forms work, 
 * Vite for development and builds, Vitest for tests
 * CSS Modules, without a component library
 
-The site began as plain HTML pages and is moving to React step by step. The shop pages are in React. The bag, wishlist, account, booking and contact pages still run as HTML from [`public/`](public/) and move next. Links of the old site lead to the new pages.
+The site began as plain HTML pages and is moving to React step by step. The shop pages, the bag and the wishlist are in React. The account, booking and contact pages still run as HTML from [`public/`](public/) and move next. Links of the old site lead to the new pages.
 
 ### How the code is organised
 
@@ -28,6 +28,7 @@ The site began as plain HTML pages and is moving to React step by step. The shop
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/components/`](src/components/) | Header, footer, product grid, slideshow and other shared parts |
 | [`src/pages/`](src/pages/) | One component for each page |
+| [`src/store/`](src/store/) | Rules of the bag and wishlist, and saving them in the browser |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos, video and the pages that have not moved yet |
 | [`tests/`](tests/) | Tests for the catalogue, the old links and the bag store |
@@ -58,11 +59,11 @@ npm run dev
 | `/new-in` | New arrivals | React |
 | `/signature` | Four signature designs with a slideshow | React |
 | `/products/:productId` | Photo, price and details of one design | React |
-| `/bag.html`, `/wishlist.html` | Saved designs, quantities and totals | HTML |
+| `/bag`, `/wishlist` | Saved designs, quantities and totals | React |
 | `/account.html` | Demo profile, without a password | HTML |
 | `/book_now.html`, `/contact.html` | Forms that save only in the browser | HTML |
 
-**In progress:** "Add to bag" and the wishlist button on the React pages, and the text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
+**In progress:** the text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
 
 ---
 
