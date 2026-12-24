@@ -677,7 +677,7 @@ ORDER BY o.order_status, p.payment_status;
 -- -----------------------------------------------------------------------------
 SELECT 
     CASE 
-        WHEN p.is_real_product = 1 THEN 'Real Site SKU (script.js)'
+        WHEN p.is_real_product = 1 THEN 'Real Site SKU (products.ts)'
         ELSE 'Synthetic Addition'
     END AS product_provenance,
     COUNT(DISTINCT p.base_product_id) AS base_product_count,

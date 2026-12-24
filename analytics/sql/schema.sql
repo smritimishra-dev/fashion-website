@@ -3,7 +3,7 @@
 -- Compatible with MySQL 8.0+ and PostgreSQL 12+
 -- =============================================================================
 -- NOTE: The column `is_real_product` in table `products` explicitly distinguishes
--- real site SKUs (1 = extracted from script.js) from synthetic additions (0 = generated).
+-- real site SKUs (1 = extracted from products.ts) from synthetic additions (0 = generated).
 -- =============================================================================
 
 -- Drop tables if re-initializing (in reverse dependency order)
