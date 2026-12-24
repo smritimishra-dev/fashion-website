@@ -1,6 +1,6 @@
 # House of Rekha — Luxury Indian Couture E-Commerce & Analytics Portfolio
 
-**House of Rekha** is a static e-commerce website for a single-brand luxury Indian couture boutique specializing in bridal and occasion wear. The website features bespoke couture collections priced between **₹7,000 and ₹75,000 per piece**, with a product gallery, shopping bag, wishlist and appointment form.
+**House of Rekha** is a demo e-commerce website for a single-brand luxury Indian couture boutique specializing in bridal and occasion wear. The website features bespoke couture collections priced between **₹7,000 and ₹75,000 per piece**, with a product gallery, shopping bag, wishlist and appointment form.
 
 This repository combines the front-end web application with a comprehensive **Data Analytics Case Study** created for a **Google Data Analytics Apprenticeship** application.
 
@@ -13,55 +13,56 @@ This repository combines the front-end web application with a comprehensive **Da
 It is a demo store. The bag, wishlist, profile, booking and contact forms work, but they save only in the visitor's own browser. No order, payment or message is sent.
 
 ### Tech stack
-* HTML, CSS and JavaScript, without a framework or build step
-* `localStorage` for the bag, the wishlist and the demo profile
-* Node's built-in test runner for the catalogue and store tests
+* React 19 and TypeScript in strict mode
+* React Router for page addresses such as `/products/jacket-lehenga`
+* Vite for development and builds, Vitest for tests
+* CSS Modules, without a component library
+
+The site began as plain HTML pages and is moving to React step by step. The shop pages are in React. The bag, wishlist, account, booking and contact pages still run as HTML from [`public/`](public/) and move next. Links of the old site lead to the new pages.
 
 ### How the code is organised
 
-| File | Job |
+| Folder or file | Job |
 | :--- | :--- |
-| [`products.js`](products.js) | The only source of product data: 24 designs with price, photo, colour and fabric |
-| [`store.js`](store.js) | The only code that reads and writes the bag and wishlist. A backend can replace its storage later |
-| [`script.js`](script.js) | Product cards, bag and wishlist buttons, header counts and notifications |
-| [`layout.js`](layout.js) | Header and phone menu |
-| [`style.css`](style.css), [`shop.css`](shop.css) | Shared styles and shop styles |
-| [`tests/`](tests/) | Tests for the catalogue and the store |
-
-Saved bags hold only the product id, size and quantity. Names and prices always come from the catalogue, so a changed link or edited storage cannot change a price.
+| [`src/data/products.ts`](src/data/products.ts) | The only source of product data for the React pages: 24 typed designs |
+| [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
+| [`src/components/`](src/components/) | Header, footer, product grid, slideshow and other shared parts |
+| [`src/pages/`](src/pages/) | One component for each page |
+| [`src/router.tsx`](src/router.tsx) | List of all page addresses |
+| [`public/`](public/) | Photos, video and the pages that have not moved yet |
+| [`tests/`](tests/) | Tests for the catalogue, the old links and the bag store |
 
 ### Run it on your computer
 
-Start a local server in the project folder and open `http://localhost:8000`:
+You need Node 22.12 or newer.
 
 ```
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Run the tests (Node 20 or newer):
-
-```
-node --test
-```
+| Command | What it does |
+| :--- | :--- |
+| `npm test` | Runs the tests |
+| `npm run typecheck` | Checks the types |
+| `npm run build` | Checks the types and builds the site into `dist/` |
 
 ---
 
 ## 2. Pages
 
-| Page | What it does |
-| :--- | :--- |
-| [`index.html`](index.html) | Home page with slider, featured designs and video |
-| [`explore.html`](explore.html) | Gallery of 20 designs |
-| [`new_in.html`](new_in.html) | New arrivals |
-| [`signature_designs.html`](signature_designs.html) | Four signature designs with a slideshow |
-| [`product.html`](product.html) | Product details, size (S to XXL), quantity, bag and wishlist |
-| [`bag.html`](bag.html) | Shopping bag with quantities and totals |
-| [`wishlist.html`](wishlist.html) | Saved designs |
-| [`account.html`](account.html) | Demo profile, without a password |
-| [`book_now.html`](book_now.html) | Appointment request form |
-| [`contact.html`](contact.html) | Contact form with sample contact details |
+| Address | What it shows | Built with |
+| :--- | :--- | :--- |
+| `/` | Video, featured designs and a slideshow of the collections | React |
+| `/explore` | 20 designs | React |
+| `/new-in` | New arrivals | React |
+| `/signature` | Four signature designs with a slideshow | React |
+| `/products/:productId` | Photo, price and details of one design | React |
+| `/bag.html`, `/wishlist.html` | Saved designs, quantities and totals | HTML |
+| `/account.html` | Demo profile, without a password | HTML |
+| `/book_now.html`, `/contact.html` | Forms that save only in the browser | HTML |
 
-**In progress:** the footer pages (About Us, FAQ, Shipping, Privacy and others) are still empty.
+**In progress:** "Add to bag" and the wishlist button on the React pages, and the text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
 
 ---
 

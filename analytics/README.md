@@ -21,7 +21,7 @@ The objective of this case study is to build an end-to-end analytical data pipel
 To maintain strict data authenticity and transparency for evaluation:
 
 > **PROVENANCE DISCLOSURE**: 
-> - **Product Catalog**: The dataset contains **20 real product SKUs** (`is_real_product = 1`) extracted directly from the site's live front-end codebase (now in [products.js](../products.js)), preserving their exact product names, prices, and descriptions. To model a complete catalog across 5 core categories, **15 synthetic products** (`is_real_product = 0`) were generated within the same ₹7,000–₹75,000 price range. Each base product is exploded into 6 standard size variants (XS, S, M, L, XL, XXL) yielding 210 variant rows.
+> - **Product Catalog**: The dataset contains **20 real product SKUs** (`is_real_product = 1`) extracted directly from the site's live front-end codebase (now in [products.ts](../src/data/products.ts)), preserving their exact product names, prices, and descriptions. To model a complete catalog across 5 core categories, **15 synthetic products** (`is_real_product = 0`) were generated within the same ₹7,000–₹75,000 price range. Each base product is exploded into 6 standard size variants (XS, S, M, L, XL, XXL) yielding 210 variant rows.
 > - **Customers, Orders, Items & Payments**: All customer demographic profiles (~300 customers), transaction logs (~825 orders), line items (~1,097 items), and payment records are **100% synthetic/simulated**. 
 > - **Usage Note**: Generated datasets are used strictly for analytical demonstration and portfolio evaluation. They must **never** be presented as real-world financial performance or actual business results.
 
