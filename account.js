@@ -1,152 +1,139 @@
-// Account Page JavaScript
+// Account page: a demo profile that is stored only in this browser.
+// There is no password and no real sign-in until the site has a backend.
 
-document.addEventListener('DOMContentLoaded', function() {
-  initializeAccountPage();
-});
+(function () {
+  'use strict';
 
-function initializeAccountPage() {
-  // Check if user is already logged in
-  const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-  if (currentUser) {
-    showUserDashboard(currentUser);
-    return;
+  const PROFILES_KEY = 'users';
+  const CURRENT_KEY = 'currentUser';
+
+  const byId = (id) => document.getElementById(id);
+
+  function read(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key));
+    } catch (error) {
+      return null;
+    }
   }
-  
-  // Show login form by default
-  showLoginForm();
-  
-  // Add event listeners
-  document.getElementById('show-signup').addEventListener('click', function(e) {
-    e.preventDefault();
-    showSignupForm();
-  });
-  
-  document.getElementById('show-login').addEventListener('click', function(e) {
-    e.preventDefault();
-    showLoginForm();
-  });
-  
-  document.getElementById('loginForm').addEventListener('submit', handleLogin);
-  document.getElementById('signupForm').addEventListener('submit', handleSignup);
-  
-  const logoutBtn = document.getElementById('logout-btn');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', handleLogout);
+
+  function write(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
   }
-}
 
-function showLoginForm() {
-  document.getElementById('login-form').style.display = 'block';
-  document.getElementById('signup-form').style.display = 'none';
-  document.getElementById('user-dashboard').style.display = 'none';
-}
-
-function showSignupForm() {
-  document.getElementById('login-form').style.display = 'none';
-  document.getElementById('signup-form').style.display = 'block';
-  document.getElementById('user-dashboard').style.display = 'none';
-}
-
-function showUserDashboard(user) {
-  document.getElementById('login-form').style.display = 'none';
-  document.getElementById('signup-form').style.display = 'none';
-  document.getElementById('user-dashboard').style.display = 'block';
-  document.getElementById('userName').textContent = user.name;
-}
-
-function handleLogin(e) {
-  e.preventDefault();
-  
-  const email = document.getElementById('loginEmail').value;
-  const password = document.getElementById('loginPassword').value;
-  
-  // Get users from localStorage
-  const users = JSON.parse(localStorage.getItem('users')) || [];
-  const user = users.find(u => u.email === email && u.password === password);
-  
-  if (user) {
-    // Store current user
-    localStorage.setItem('currentUser', JSON.stringify(user));
-    showUserDashboard(user);
-    showNotification('Welcome back!', 'success');
-  } else {
-    showNotification('Invalid email or password', 'error');
+  function getProfiles() {
+    const profiles = read(PROFILES_KEY);
+    return Array.isArray(profiles) ? profiles.filter((profile) => profile && profile.email) : [];
   }
-}
 
-function handleSignup(e) {
-  e.preventDefault();
-  
-  const name = document.getElementById('signupName').value;
-  const email = document.getElementById('signupEmail').value;
-  const phone = document.getElementById('signupPhone').value;
-  const password = document.getElementById('signupPassword').value;
-  
-  // Get existing users
-  const users = JSON.parse(localStorage.getItem('users')) || [];
-  
-  // Check if user already exists
-  if (users.find(u => u.email === email)) {
-    showNotification('User with this email already exists', 'error');
-    return;
+  function getCurrentProfile() {
+    const profile = read(CURRENT_KEY);
+    return profile && profile.email ? profile : null;
   }
-  
-  // Create new user
-  const newUser = {
-    id: Date.now(),
-    name,
-    email,
-    phone,
-    password,
-    createdAt: new Date().toISOString()
-  };
-  
-  users.push(newUser);
-  localStorage.setItem('users', JSON.stringify(users));
-  localStorage.setItem('currentUser', JSON.stringify(newUser));
-  
-  showUserDashboard(newUser);
-  showNotification('Account created successfully!', 'success');
-  
-  // Clear form
-  document.getElementById('signupForm').reset();
-}
 
-function handleLogout() {
-  localStorage.removeItem('currentUser');
-  showLoginForm();
-  showNotification('Logged out successfully', 'info');
-}
+  // Earlier versions of this page stored passwords as plain text
+  function removeStoredPasswords() {
+    const withoutPassword = (profile) => {
+      const { password, ...rest } = profile;
+      return rest;
+    };
 
-function showNotification(message, type = 'info') {
-  const notification = document.createElement('div');
-  notification.className = `notification notification-${type}`;
-  notification.textContent = message;
-  notification.style.cssText = `
-    position: fixed;
-    top: 100px;
-    right: 20px;
-    background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
-    color: white;
-    padding: 15px 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    z-index: 10000;
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
-  `;
-  
-  document.body.appendChild(notification);
-  
-  setTimeout(() => {
-    notification.style.transform = 'translateX(0)';
-  }, 100);
-  
-  setTimeout(() => {
-    notification.style.transform = 'translateX(100%)';
-    setTimeout(() => {
-      document.body.removeChild(notification);
-    }, 300);
-  }, 3000);
-}
+    const hasPassword = (profile) => Boolean(profile) && profile.password !== undefined;
 
+    const profiles = read(PROFILES_KEY);
+    if (Array.isArray(profiles) && profiles.some(hasPassword)) {
+      write(PROFILES_KEY, profiles.filter(Boolean).map(withoutPassword));
+    }
+
+    const current = read(CURRENT_KEY);
+    if (hasPassword(current)) {
+      write(CURRENT_KEY, withoutPassword(current));
+    }
+  }
+
+  function setStatus(message) {
+    byId('accountStatus').textContent = message;
+  }
+
+  function showSavedProfiles() {
+    const profiles = getProfiles();
+    const buttons = profiles.map((profile) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'dashboard-link';
+      button.textContent = `Continue as ${profile.name} (${profile.email})`;
+      button.addEventListener('click', () => openProfile(profile, 'Profile opened.'));
+      return button;
+    });
+
+    byId('savedProfileList').replaceChildren(...buttons);
+    byId('savedProfiles').hidden = profiles.length === 0;
+  }
+
+  function render() {
+    const profile = getCurrentProfile();
+
+    byId('profileView').hidden = !profile;
+    byId('profileFormView').hidden = Boolean(profile);
+
+    if (profile) {
+      byId('userName').textContent = profile.name;
+      byId('userEmail').textContent = profile.email;
+      byId('userPhone').textContent = profile.phone;
+    } else {
+      showSavedProfiles();
+    }
+  }
+
+  function openProfile(profile, message) {
+    try {
+      write(CURRENT_KEY, profile);
+    } catch (error) {
+      setStatus('The profile could not be saved, because this browser does not allow storage.');
+      return;
+    }
+    render();
+    setStatus(message);
+    byId('profileView').querySelector('h2').focus();
+  }
+
+  function handleSave(event) {
+    event.preventDefault();
+
+    const details = {
+      name: byId('profileName').value.trim(),
+      email: byId('profileEmail').value.trim(),
+      phone: byId('profilePhone').value.trim()
+    };
+
+    // The email identifies a profile: a known one is updated, not added twice
+    const profiles = getProfiles();
+    const isSame = (profile) => profile.email.toLowerCase() === details.email.toLowerCase();
+    const existing = profiles.find(isSame);
+    const profile = existing
+      ? { ...existing, ...details }
+      : { id: Date.now(), ...details, createdAt: new Date().toISOString() };
+
+    try {
+      write(PROFILES_KEY, [...profiles.filter((item) => !isSame(item)), profile]);
+    } catch (error) {
+      setStatus('The profile could not be saved, because this browser does not allow storage.');
+      return;
+    }
+
+    byId('profileForm').reset();
+    openProfile(profile, existing ? 'Profile updated in this browser.' : 'Profile saved in this browser.');
+  }
+
+  function handleLogout() {
+    localStorage.removeItem(CURRENT_KEY);
+    render();
+    setStatus('You are logged out. The profile is still saved in this browser.');
+    byId('profileFormView').querySelector('h2').focus();
+  }
+
+  removeStoredPasswords();
+  byId('profileForm').addEventListener('submit', handleSave);
+  byId('logoutButton').addEventListener('click', handleLogout);
+  render();
+})();
