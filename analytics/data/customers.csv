@@ -1,0 +1,301 @@
+customer_id,first_name,last_name,email,phone,gender,city,signup_date,segment
+CUST-001,Ananya,Patel,ananya.patel1@example.com,+919842868828,Female,Hyderabad,2023-05-23,Regular
+CUST-002,Nandini,Bansal,nandini.bansal2@example.com,+919821668732,Female,Chandigarh,2024-03-08,VIP
+CUST-003,Meera,Agarwal,meera.agarwal3@example.com,+919890801586,Female,Mumbai,2024-07-28,Regular
+CUST-004,Sonam,Khanna,sonam.khanna4@example.com,+919839587039,Female,Ahmedabad,2024-08-26,Regular
+CUST-005,Aditya,Khanna,aditya.khanna5@example.com,+919855667651,Male,Kolkata,2023-06-09,VIP
+CUST-006,Sneha,Kapoor,sneha.kapoor6@example.com,+919860992979,Female,Delhi NCR,2024-01-03,New
+CUST-007,Simran,Verma,simran.verma7@example.com,+919871662963,Female,Pune,2023-05-08,New
+CUST-008,Sonam,Joshi,sonam.joshi8@example.com,+919894374605,Female,Chandigarh,2024-01-06,Regular
+CUST-009,Rhea,Nair,rhea.nair9@example.com,+919848840994,Female,Delhi NCR,2023-08-27,New
+CUST-010,Sanya,Roy,sanya.roy10@example.com,+919831831063,Female,Chennai,2023-12-30,VIP
+CUST-011,Aashi,Kapoor,aashi.kapoor11@example.com,+919891756179,Female,Surat,2023-06-25,Regular
+CUST-012,Sanya,Bhasin,sanya.bhasin12@example.com,+919846231783,Female,Surat,2024-07-24,Regular
+CUST-013,Tanvi,Verma,tanvi.verma13@example.com,+919840742311,Female,Mumbai,2023-11-20,Regular
+CUST-014,Aashi,Chawla,aashi.chawla14@example.com,+919852235350,Female,Hyderabad,2024-05-26,Regular
+CUST-015,Dev,Gupta,dev.gupta15@example.com,+919845551614,Male,Bengaluru,2023-09-10,Regular
+CUST-016,Trisha,Chawla,trisha.chawla16@example.com,+919867503414,Female,Chandigarh,2024-02-13,Regular
+CUST-017,Aditya,Agarwal,aditya.agarwal17@example.com,+919876238574,Male,Delhi NCR,2023-02-18,New
+CUST-018,Diya,Khanna,diya.khanna18@example.com,+919890048665,Female,Delhi NCR,2024-01-30,Regular
+CUST-019,Varun,Patel,varun.patel19@example.com,+919884252722,Male,Mumbai,2023-04-28,Regular
+CUST-020,Tara,Chopra,tara.chopra20@example.com,+919824972279,Female,Kolkata,2024-03-21,Regular
+CUST-021,Trisha,Patel,trisha.patel21@example.com,+919877187530,Female,Bengaluru,2024-06-03,New
+CUST-022,Rahul,Agarwal,rahul.agarwal22@example.com,+919891734598,Male,Hyderabad,2023-06-06,Regular
+CUST-023,Tanvi,Agarwal,tanvi.agarwal23@example.com,+919810076758,Female,Chandigarh,2023-11-28,Regular
+CUST-024,Shreya,Joshi,shreya.joshi24@example.com,+919842138745,Female,Mumbai,2023-09-04,New
+CUST-025,Vikram,Deshmukh,vikram.deshmukh25@example.com,+919819289546,Male,Pune,2023-05-09,VIP
+CUST-026,Sonam,Singhania,sonam.singhania26@example.com,+919845575298,Female,Pune,2024-09-13,New
+CUST-027,Sonam,Reddy,sonam.reddy27@example.com,+919851837852,Female,Jaipur,2024-10-27,New
+CUST-028,Dev,Mehta,dev.mehta28@example.com,+919843273328,Male,Hyderabad,2023-03-07,Regular
+CUST-029,Meera,Chawla,meera.chawla29@example.com,+919839557077,Female,Mumbai,2023-03-14,Regular
+CUST-030,Priya,Verma,priya.verma30@example.com,+919854349361,Female,Delhi NCR,2024-06-10,Regular
+CUST-031,Isha,Bansal,isha.bansal31@example.com,+919827758595,Female,Lucknow,2024-08-07,New
+CUST-032,Kirti,Khanna,kirti.khanna32@example.com,+919835556386,Female,Delhi NCR,2023-04-10,Regular
+CUST-033,Ritu,Malhotra,ritu.malhotra33@example.com,+919817270733,Female,Surat,2024-10-31,New
+CUST-034,Aditi,Chopra,aditi.chopra34@example.com,+919824665841,Female,Hyderabad,2023-07-16,VIP
+CUST-035,Ritu,Singhania,ritu.singhania35@example.com,+919847385696,Female,Ahmedabad,2023-09-13,New
+CUST-036,Simran,Bansal,simran.bansal36@example.com,+919823141087,Female,Mumbai,2024-10-29,New
+CUST-037,Priya,Nair,priya.nair37@example.com,+919832321899,Female,Jaipur,2024-05-12,Regular
+CUST-038,Rohan,Singhania,rohan.singhania38@example.com,+919860864911,Male,Mumbai,2024-02-04,Regular
+CUST-039,Sanya,Joshi,sanya.joshi39@example.com,+919866775103,Female,Lucknow,2024-07-23,New
+CUST-040,Isha,Joshi,isha.joshi40@example.com,+919839219319,Female,Mumbai,2024-08-16,New
+CUST-041,Pooja,Verma,pooja.verma41@example.com,+919816729990,Female,Chandigarh,2024-05-03,Regular
+CUST-042,Aditya,Verma,aditya.verma42@example.com,+919878159587,Male,Delhi NCR,2023-07-10,VIP
+CUST-043,Payal,Nair,payal.nair43@example.com,+919864193837,Female,Delhi NCR,2024-08-06,Regular
+CUST-044,Jahnavi,Kapoor,jahnavi.kapoor44@example.com,+919866267415,Female,Surat,2024-08-20,New
+CUST-045,Tara,Reddy,tara.reddy45@example.com,+919899889098,Female,Lucknow,2023-11-18,VIP
+CUST-046,Bhavna,Joshi,bhavna.joshi46@example.com,+919871367643,Female,Chennai,2023-03-16,VIP
+CUST-047,Deepika,Mehta,deepika.mehta47@example.com,+919819832887,Female,Pune,2023-08-07,Regular
+CUST-048,Shreya,Kapoor,shreya.kapoor48@example.com,+919842787299,Female,Chennai,2023-10-19,VIP
+CUST-049,Kriti,Joshi,kriti.joshi49@example.com,+919892097999,Female,Surat,2024-06-25,VIP
+CUST-050,Nisha,Mehta,nisha.mehta50@example.com,+919828024248,Female,Kolkata,2023-04-29,New
+CUST-051,Kavya,Patel,kavya.patel51@example.com,+919847816686,Female,Chandigarh,2023-08-04,Regular
+CUST-052,Radhika,Patel,radhika.patel52@example.com,+919877834855,Female,Ahmedabad,2023-09-15,New
+CUST-053,Priya,Khanna,priya.khanna53@example.com,+919847135391,Female,Mumbai,2023-01-04,Regular
+CUST-054,Tara,Singhania,tara.singhania54@example.com,+919869302158,Female,Pune,2024-03-13,Regular
+CUST-055,Nandini,Gupta,nandini.gupta55@example.com,+919883227889,Female,Mumbai,2024-01-14,Regular
+CUST-056,Kavya,Verma,kavya.verma56@example.com,+919851373735,Female,Chennai,2023-02-10,New
+CUST-057,Meera,Mehta,meera.mehta57@example.com,+919857469942,Female,Pune,2024-02-21,New
+CUST-058,Aashi,Nair,aashi.nair58@example.com,+919831810617,Female,Bengaluru,2024-02-27,VIP
+CUST-059,Pooja,Khanna,pooja.khanna59@example.com,+919899913412,Female,Lucknow,2023-09-12,Regular
+CUST-060,Sneha,Bhasin,sneha.bhasin60@example.com,+919815197528,Female,Ahmedabad,2023-08-16,VIP
+CUST-061,Arjun,Joshi,arjun.joshi61@example.com,+919840547349,Male,Hyderabad,2023-01-25,Regular
+CUST-062,Tara,Kapoor,tara.kapoor62@example.com,+919847463522,Female,Chennai,2024-10-18,New
+CUST-063,Preeti,Bansal,preeti.bansal63@example.com,+919854446182,Female,Mumbai,2023-04-29,New
+CUST-064,Deepika,Patel,deepika.patel64@example.com,+919815134794,Female,Delhi NCR,2024-09-02,New
+CUST-065,Pooja,Khanna,pooja.khanna65@example.com,+919891363974,Female,Pune,2023-04-29,Regular
+CUST-066,Tara,Verma,tara.verma66@example.com,+919868526649,Female,Mumbai,2024-06-16,New
+CUST-067,Trisha,Reddy,trisha.reddy67@example.com,+919858884978,Female,Jaipur,2023-03-13,New
+CUST-068,Sid,Chopra,sid.chopra68@example.com,+919899038359,Male,Delhi NCR,2023-11-04,Regular
+CUST-069,Pooja,Bhasin,pooja.bhasin69@example.com,+919849682169,Female,Pune,2023-05-11,VIP
+CUST-070,Aditi,Singhania,aditi.singhania70@example.com,+919892613013,Female,Chandigarh,2023-11-05,Regular
+CUST-071,Nisha,Joshi,nisha.joshi71@example.com,+919838210242,Female,Jaipur,2024-08-16,New
+CUST-072,Sanya,Malhotra,sanya.malhotra72@example.com,+919838682516,Female,Pune,2024-04-29,New
+CUST-073,Aditya,Kapoor,aditya.kapoor73@example.com,+919848089166,Male,Pune,2024-10-10,New
+CUST-074,Tanvi,Nair,tanvi.nair74@example.com,+919851663795,Female,Hyderabad,2023-07-23,VIP
+CUST-075,Kirti,Dutta,kirti.dutta75@example.com,+919819774839,Female,Ahmedabad,2024-02-29,New
+CUST-076,Kriti,Bhasin,kriti.bhasin76@example.com,+919876354180,Female,Jaipur,2023-09-07,VIP
+CUST-077,Nandini,Mehta,nandini.mehta77@example.com,+919867062156,Female,Hyderabad,2023-06-30,Regular
+CUST-078,Sanya,Verma,sanya.verma78@example.com,+919884813739,Female,Hyderabad,2023-05-05,Regular
+CUST-079,Bhavna,Agarwal,bhavna.agarwal79@example.com,+919885017682,Female,Chandigarh,2023-11-21,New
+CUST-080,Sid,Agarwal,sid.agarwal80@example.com,+919867276174,Male,Pune,2024-04-01,New
+CUST-081,Kirti,Malhotra,kirti.malhotra81@example.com,+919844788100,Female,Hyderabad,2024-10-14,Regular
+CUST-082,Kirti,Nair,kirti.nair82@example.com,+919846855845,Female,Ahmedabad,2023-03-21,Regular
+CUST-083,Pooja,Chopra,pooja.chopra83@example.com,+919882498004,Female,Delhi NCR,2023-05-22,VIP
+CUST-084,Kavya,Reddy,kavya.reddy84@example.com,+919818620650,Female,Jaipur,2024-02-22,Regular
+CUST-085,Rhea,Reddy,rhea.reddy85@example.com,+919866390708,Female,Jaipur,2024-08-21,New
+CUST-086,Nandini,Chawla,nandini.chawla86@example.com,+919861053877,Female,Ahmedabad,2023-01-07,New
+CUST-087,Aditi,Khanna,aditi.khanna87@example.com,+919882238741,Female,Lucknow,2024-07-13,New
+CUST-088,Dev,Nair,dev.nair88@example.com,+919846632757,Male,Jaipur,2024-05-12,VIP
+CUST-089,Bhavna,Bhasin,bhavna.bhasin89@example.com,+919832151928,Female,Ahmedabad,2023-05-11,New
+CUST-090,Aashi,Bhasin,aashi.bhasin90@example.com,+919889442503,Female,Chandigarh,2023-01-28,VIP
+CUST-091,Payal,Malhotra,payal.malhotra91@example.com,+919834391257,Female,Mumbai,2023-09-24,Regular
+CUST-092,Pooja,Chopra,pooja.chopra92@example.com,+919860885459,Female,Kolkata,2024-03-07,Regular
+CUST-093,Ananya,Bansal,ananya.bansal93@example.com,+919816990811,Female,Chennai,2023-08-18,Regular
+CUST-094,Radhika,Verma,radhika.verma94@example.com,+919814164775,Female,Hyderabad,2023-07-24,Regular
+CUST-095,Meera,Gupta,meera.gupta95@example.com,+919873560289,Female,Surat,2023-04-28,Regular
+CUST-096,Kriti,Patel,kriti.patel96@example.com,+919859512272,Female,Bengaluru,2024-09-12,New
+CUST-097,Sneha,Singhania,sneha.singhania97@example.com,+919851746937,Female,Delhi NCR,2024-08-15,Regular
+CUST-098,Bhavna,Bhasin,bhavna.bhasin98@example.com,+919863238057,Female,Lucknow,2023-07-23,VIP
+CUST-099,Radhika,Nair,radhika.nair99@example.com,+919823676961,Female,Lucknow,2023-11-05,New
+CUST-100,Sneha,Chawla,sneha.chawla100@example.com,+919815512205,Female,Chennai,2024-06-29,New
+CUST-101,Divya,Chopra,divya.chopra101@example.com,+919811698142,Female,Jaipur,2024-05-16,Regular
+CUST-102,Dev,Gupta,dev.gupta102@example.com,+919868450095,Male,Bengaluru,2024-06-18,New
+CUST-103,Simran,Bansal,simran.bansal103@example.com,+919874893936,Female,Ahmedabad,2024-03-22,New
+CUST-104,Pooja,Nair,pooja.nair104@example.com,+919821631697,Female,Kolkata,2024-04-06,Regular
+CUST-105,Jahnavi,Bhasin,jahnavi.bhasin105@example.com,+919855150390,Female,Mumbai,2024-05-21,New
+CUST-106,Isha,Roy,isha.roy106@example.com,+919844675473,Female,Chennai,2023-10-14,New
+CUST-107,Tara,Bansal,tara.bansal107@example.com,+919811362459,Female,Pune,2023-07-15,VIP
+CUST-108,Kirti,Bansal,kirti.bansal108@example.com,+919842255732,Female,Lucknow,2024-05-02,Regular
+CUST-109,Simran,Sharma,simran.sharma109@example.com,+919822489409,Female,Kolkata,2023-08-15,Regular
+CUST-110,Bhavna,Chawla,bhavna.chawla110@example.com,+919859529086,Female,Ahmedabad,2024-07-20,New
+CUST-111,Trisha,Bansal,trisha.bansal111@example.com,+919854398056,Female,Chennai,2024-04-09,Regular
+CUST-112,Sneha,Reddy,sneha.reddy112@example.com,+919852352128,Female,Delhi NCR,2024-07-02,New
+CUST-113,Isha,Reddy,isha.reddy113@example.com,+919874988034,Female,Kolkata,2024-08-26,New
+CUST-114,Nisha,Mehta,nisha.mehta114@example.com,+919836054020,Female,Kolkata,2023-08-21,Regular
+CUST-115,Kriti,Bansal,kriti.bansal115@example.com,+919826989677,Female,Kolkata,2023-02-16,New
+CUST-116,Kriti,Gupta,kriti.gupta116@example.com,+919895613415,Female,Ahmedabad,2023-04-16,New
+CUST-117,Kirti,Deshmukh,kirti.deshmukh117@example.com,+919869118721,Female,Chennai,2023-07-08,New
+CUST-118,Payal,Deshmukh,payal.deshmukh118@example.com,+919825312516,Female,Delhi NCR,2024-02-15,Regular
+CUST-119,Bhavna,Verma,bhavna.verma119@example.com,+919830364454,Female,Bengaluru,2024-07-30,New
+CUST-120,Meera,Mehta,meera.mehta120@example.com,+919884903294,Female,Jaipur,2024-09-12,New
+CUST-121,Tanvi,Agarwal,tanvi.agarwal121@example.com,+919861053474,Female,Ahmedabad,2024-03-29,Regular
+CUST-122,Ritu,Joshi,ritu.joshi122@example.com,+919886320155,Female,Chandigarh,2023-03-03,Regular
+CUST-123,Tanvi,Reddy,tanvi.reddy123@example.com,+919893955206,Female,Hyderabad,2023-09-28,Regular
+CUST-124,Diya,Bansal,diya.bansal124@example.com,+919820075036,Female,Bengaluru,2023-01-03,Regular
+CUST-125,Kirti,Joshi,kirti.joshi125@example.com,+919814380847,Female,Hyderabad,2023-10-23,Regular
+CUST-126,Sanya,Kapoor,sanya.kapoor126@example.com,+919841329612,Female,Kolkata,2024-10-02,New
+CUST-127,Isha,Khanna,isha.khanna127@example.com,+919825405014,Female,Pune,2023-08-19,Regular
+CUST-128,Aditya,Kapoor,aditya.kapoor128@example.com,+919818004482,Male,Bengaluru,2023-11-11,Regular
+CUST-129,Aashi,Joshi,aashi.joshi129@example.com,+919868942178,Female,Delhi NCR,2024-04-24,Regular
+CUST-130,Tara,Agarwal,tara.agarwal130@example.com,+919882475098,Female,Ahmedabad,2024-03-24,VIP
+CUST-131,Ritu,Chopra,ritu.chopra131@example.com,+919891029073,Female,Kolkata,2023-01-27,VIP
+CUST-132,Sid,Chawla,sid.chawla132@example.com,+919812784407,Male,Surat,2023-10-03,Regular
+CUST-133,Diya,Deshmukh,diya.deshmukh133@example.com,+919879654147,Female,Surat,2024-03-28,New
+CUST-134,Deepika,Khanna,deepika.khanna134@example.com,+919895199362,Female,Ahmedabad,2023-04-04,Regular
+CUST-135,Pooja,Mehta,pooja.mehta135@example.com,+919831585546,Female,Chennai,2024-02-26,Regular
+CUST-136,Aditi,Bansal,aditi.bansal136@example.com,+919814925405,Female,Ahmedabad,2023-04-01,Regular
+CUST-137,Tanvi,Bhasin,tanvi.bhasin137@example.com,+919879067939,Female,Mumbai,2024-07-09,New
+CUST-138,Divya,Roy,divya.roy138@example.com,+919893568503,Female,Ahmedabad,2024-10-02,New
+CUST-139,Tara,Bansal,tara.bansal139@example.com,+919827584297,Female,Kolkata,2024-03-24,New
+CUST-140,Ananya,Dutta,ananya.dutta140@example.com,+919842117961,Female,Lucknow,2023-06-12,Regular
+CUST-141,Ritu,Kapoor,ritu.kapoor141@example.com,+919840158811,Female,Delhi NCR,2024-04-17,New
+CUST-142,Kavya,Deshmukh,kavya.deshmukh142@example.com,+919849172995,Female,Pune,2023-10-07,Regular
+CUST-143,Kirti,Nair,kirti.nair143@example.com,+919871308842,Female,Pune,2023-05-29,Regular
+CUST-144,Varun,Gupta,varun.gupta144@example.com,+919819369750,Male,Kolkata,2024-02-29,Regular
+CUST-145,Tara,Sharma,tara.sharma145@example.com,+919847962005,Female,Lucknow,2023-11-02,Regular
+CUST-146,Bhavna,Deshmukh,bhavna.deshmukh146@example.com,+919829944139,Female,Ahmedabad,2024-07-05,New
+CUST-147,Tanvi,Bansal,tanvi.bansal147@example.com,+919860628276,Female,Ahmedabad,2023-11-26,New
+CUST-148,Karan,Chawla,karan.chawla148@example.com,+919861401477,Male,Hyderabad,2024-02-25,VIP
+CUST-149,Kriti,Bhasin,kriti.bhasin149@example.com,+919861818612,Female,Surat,2024-10-29,New
+CUST-150,Rhea,Gupta,rhea.gupta150@example.com,+919877416376,Female,Chandigarh,2023-12-06,New
+CUST-151,Dev,Mehta,dev.mehta151@example.com,+919880591959,Male,Ahmedabad,2023-01-16,Regular
+CUST-152,Radhika,Gupta,radhika.gupta152@example.com,+919820043277,Female,Ahmedabad,2023-09-29,Regular
+CUST-153,Radhika,Kapoor,radhika.kapoor153@example.com,+919854099326,Female,Surat,2024-06-30,New
+CUST-154,Kriti,Deshmukh,kriti.deshmukh154@example.com,+919882613940,Female,Mumbai,2024-09-24,Regular
+CUST-155,Aashi,Joshi,aashi.joshi155@example.com,+919840532691,Female,Lucknow,2023-04-03,Regular
+CUST-156,Radhika,Mehta,radhika.mehta156@example.com,+919869549527,Female,Bengaluru,2023-11-03,New
+CUST-157,Simran,Verma,simran.verma157@example.com,+919849375156,Female,Chennai,2024-01-19,Regular
+CUST-158,Ritu,Chawla,ritu.chawla158@example.com,+919834166826,Female,Bengaluru,2023-06-29,VIP
+CUST-159,Sid,Nair,sid.nair159@example.com,+919876795767,Male,Chandigarh,2023-05-27,VIP
+CUST-160,Sanya,Patel,sanya.patel160@example.com,+919899501846,Female,Mumbai,2024-04-21,New
+CUST-161,Diya,Kapoor,diya.kapoor161@example.com,+919869287967,Female,Chennai,2024-08-24,Regular
+CUST-162,Rahul,Malhotra,rahul.malhotra162@example.com,+919850550084,Male,Hyderabad,2024-01-29,New
+CUST-163,Aditi,Chawla,aditi.chawla163@example.com,+919858178682,Female,Chandigarh,2023-10-30,New
+CUST-164,Preeti,Bhasin,preeti.bhasin164@example.com,+919846840133,Female,Mumbai,2024-08-02,New
+CUST-165,Rhea,Dutta,rhea.dutta165@example.com,+919876669607,Female,Kolkata,2023-08-24,Regular
+CUST-166,Radhika,Reddy,radhika.reddy166@example.com,+919893334601,Female,Kolkata,2023-05-21,Regular
+CUST-167,Rohan,Joshi,rohan.joshi167@example.com,+919869166287,Male,Mumbai,2024-08-16,Regular
+CUST-168,Aashi,Joshi,aashi.joshi168@example.com,+919853851498,Female,Lucknow,2024-03-01,Regular
+CUST-169,Sonam,Roy,sonam.roy169@example.com,+919881249799,Female,Pune,2023-10-07,Regular
+CUST-170,Preeti,Deshmukh,preeti.deshmukh170@example.com,+919849613214,Female,Lucknow,2023-12-13,Regular
+CUST-171,Priya,Gupta,priya.gupta171@example.com,+919840281491,Female,Surat,2024-02-11,New
+CUST-172,Shreya,Kapoor,shreya.kapoor172@example.com,+919862958901,Female,Mumbai,2023-09-28,Regular
+CUST-173,Bhavna,Patel,bhavna.patel173@example.com,+919888458327,Female,Jaipur,2024-10-15,New
+CUST-174,Meera,Deshmukh,meera.deshmukh174@example.com,+919813358751,Female,Chandigarh,2024-07-28,Regular
+CUST-175,Radhika,Kapoor,radhika.kapoor175@example.com,+919895282470,Female,Ahmedabad,2023-11-06,Regular
+CUST-176,Rhea,Verma,rhea.verma176@example.com,+919850851122,Female,Ahmedabad,2023-04-29,VIP
+CUST-177,Aditya,Bhasin,aditya.bhasin177@example.com,+919870887034,Male,Chennai,2024-07-07,New
+CUST-178,Kavya,Khanna,kavya.khanna178@example.com,+919897902129,Female,Delhi NCR,2024-05-16,Regular
+CUST-179,Rahul,Verma,rahul.verma179@example.com,+919859731689,Male,Hyderabad,2024-03-30,Regular
+CUST-180,Shreya,Mehta,shreya.mehta180@example.com,+919859302863,Female,Pune,2024-10-22,Regular
+CUST-181,Isha,Mehta,isha.mehta181@example.com,+919871031132,Female,Delhi NCR,2023-08-06,Regular
+CUST-182,Ananya,Verma,ananya.verma182@example.com,+919854762841,Female,Hyderabad,2023-05-09,Regular
+CUST-183,Preeti,Bansal,preeti.bansal183@example.com,+919837804191,Female,Chandigarh,2023-08-10,Regular
+CUST-184,Tanvi,Gupta,tanvi.gupta184@example.com,+919889991301,Female,Mumbai,2023-10-11,New
+CUST-185,Kavya,Bansal,kavya.bansal185@example.com,+919843642236,Female,Bengaluru,2023-04-23,Regular
+CUST-186,Ananya,Roy,ananya.roy186@example.com,+919841934639,Female,Chandigarh,2023-11-28,VIP
+CUST-187,Kavya,Khanna,kavya.khanna187@example.com,+919880610004,Female,Delhi NCR,2023-03-07,Regular
+CUST-188,Divya,Chawla,divya.chawla188@example.com,+919824636981,Female,Ahmedabad,2024-05-30,Regular
+CUST-189,Trisha,Agarwal,trisha.agarwal189@example.com,+919850484137,Female,Ahmedabad,2024-10-20,New
+CUST-190,Kirti,Bhasin,kirti.bhasin190@example.com,+919867213476,Female,Surat,2023-04-21,Regular
+CUST-191,Vikram,Kapoor,vikram.kapoor191@example.com,+919853233116,Male,Chandigarh,2023-06-01,VIP
+CUST-192,Radhika,Chawla,radhika.chawla192@example.com,+919883599154,Female,Lucknow,2023-11-29,Regular
+CUST-193,Nisha,Malhotra,nisha.malhotra193@example.com,+919877853916,Female,Chandigarh,2024-03-16,VIP
+CUST-194,Payal,Bansal,payal.bansal194@example.com,+919838859907,Female,Jaipur,2024-04-07,New
+CUST-195,Preeti,Malhotra,preeti.malhotra195@example.com,+919863516659,Female,Jaipur,2023-04-08,Regular
+CUST-196,Tara,Roy,tara.roy196@example.com,+919830486849,Female,Surat,2024-04-30,VIP
+CUST-197,Priya,Khanna,priya.khanna197@example.com,+919822960658,Female,Lucknow,2024-01-17,New
+CUST-198,Deepika,Bansal,deepika.bansal198@example.com,+919885387867,Female,Chennai,2023-05-06,Regular
+CUST-199,Sameer,Verma,sameer.verma199@example.com,+919848604965,Male,Chandigarh,2023-11-16,Regular
+CUST-200,Isha,Gupta,isha.gupta200@example.com,+919898145654,Female,Ahmedabad,2023-08-18,Regular
+CUST-201,Sonam,Roy,sonam.roy201@example.com,+919825419645,Female,Kolkata,2024-08-10,Regular
+CUST-202,Sonam,Dutta,sonam.dutta202@example.com,+919892352411,Female,Surat,2024-10-20,New
+CUST-203,Bhavna,Patel,bhavna.patel203@example.com,+919813886030,Female,Bengaluru,2023-10-07,Regular
+CUST-204,Pooja,Roy,pooja.roy204@example.com,+919810819505,Female,Bengaluru,2023-05-27,Regular
+CUST-205,Kavya,Sharma,kavya.sharma205@example.com,+919822315507,Female,Lucknow,2024-06-27,Regular
+CUST-206,Pooja,Singhania,pooja.singhania206@example.com,+919859667685,Female,Kolkata,2023-11-29,Regular
+CUST-207,Priya,Verma,priya.verma207@example.com,+919830881581,Female,Bengaluru,2024-09-24,Regular
+CUST-208,Sanya,Khanna,sanya.khanna208@example.com,+919875184410,Female,Chandigarh,2024-03-28,Regular
+CUST-209,Divya,Mehta,divya.mehta209@example.com,+919856328316,Female,Jaipur,2023-04-24,Regular
+CUST-210,Kirti,Agarwal,kirti.agarwal210@example.com,+919899541016,Female,Kolkata,2023-02-16,VIP
+CUST-211,Rohan,Sharma,rohan.sharma211@example.com,+919837437207,Male,Kolkata,2023-08-05,Regular
+CUST-212,Nisha,Chopra,nisha.chopra212@example.com,+919826104026,Female,Mumbai,2024-05-24,Regular
+CUST-213,Aditi,Bansal,aditi.bansal213@example.com,+919840884937,Female,Pune,2024-07-26,New
+CUST-214,Priya,Bhasin,priya.bhasin214@example.com,+919815677713,Female,Jaipur,2023-01-20,Regular
+CUST-215,Pooja,Chawla,pooja.chawla215@example.com,+919867617561,Female,Chandigarh,2024-02-19,Regular
+CUST-216,Sneha,Bhasin,sneha.bhasin216@example.com,+919812799319,Female,Chennai,2023-06-25,Regular
+CUST-217,Preeti,Roy,preeti.roy217@example.com,+919821828592,Female,Jaipur,2023-04-19,VIP
+CUST-218,Divya,Kapoor,divya.kapoor218@example.com,+919863118906,Female,Kolkata,2023-12-14,VIP
+CUST-219,Priya,Agarwal,priya.agarwal219@example.com,+919894989976,Female,Delhi NCR,2024-06-27,New
+CUST-220,Arjun,Roy,arjun.roy220@example.com,+919896629889,Male,Bengaluru,2023-08-30,VIP
+CUST-221,Diya,Dutta,diya.dutta221@example.com,+919830517835,Female,Surat,2023-03-19,VIP
+CUST-222,Kirti,Malhotra,kirti.malhotra222@example.com,+919885663295,Female,Chandigarh,2024-04-04,Regular
+CUST-223,Sid,Chopra,sid.chopra223@example.com,+919894183695,Male,Chennai,2023-06-04,Regular
+CUST-224,Radhika,Joshi,radhika.joshi224@example.com,+919846866075,Female,Chandigarh,2023-02-27,Regular
+CUST-225,Sanya,Malhotra,sanya.malhotra225@example.com,+919815047559,Female,Mumbai,2024-01-13,New
+CUST-226,Payal,Kapoor,payal.kapoor226@example.com,+919892545028,Female,Chandigarh,2024-06-03,New
+CUST-227,Simran,Verma,simran.verma227@example.com,+919870362235,Female,Chandigarh,2024-10-29,Regular
+CUST-228,Divya,Gupta,divya.gupta228@example.com,+919818304547,Female,Ahmedabad,2023-04-16,Regular
+CUST-229,Kriti,Kapoor,kriti.kapoor229@example.com,+919877719420,Female,Surat,2023-06-26,VIP
+CUST-230,Sanya,Agarwal,sanya.agarwal230@example.com,+919880162053,Female,Chandigarh,2023-06-12,Regular
+CUST-231,Sameer,Khanna,sameer.khanna231@example.com,+919855414869,Male,Surat,2024-09-04,Regular
+CUST-232,Pooja,Kapoor,pooja.kapoor232@example.com,+919854250344,Female,Delhi NCR,2024-07-25,New
+CUST-233,Trisha,Dutta,trisha.dutta233@example.com,+919830182766,Female,Chennai,2023-03-25,Regular
+CUST-234,Shreya,Joshi,shreya.joshi234@example.com,+919898054173,Female,Lucknow,2024-02-06,Regular
+CUST-235,Priya,Joshi,priya.joshi235@example.com,+919885017250,Female,Jaipur,2024-10-20,New
+CUST-236,Bhavna,Agarwal,bhavna.agarwal236@example.com,+919822543044,Female,Surat,2024-03-09,Regular
+CUST-237,Nisha,Singhania,nisha.singhania237@example.com,+919838748452,Female,Chennai,2024-05-12,Regular
+CUST-238,Aditya,Kapoor,aditya.kapoor238@example.com,+919849700543,Male,Delhi NCR,2024-06-03,New
+CUST-239,Nandini,Agarwal,nandini.agarwal239@example.com,+919815066382,Female,Surat,2023-12-11,New
+CUST-240,Jahnavi,Bhasin,jahnavi.bhasin240@example.com,+919830703455,Female,Bengaluru,2023-07-05,Regular
+CUST-241,Simran,Singhania,simran.singhania241@example.com,+919868743530,Female,Mumbai,2024-02-25,Regular
+CUST-242,Sanya,Dutta,sanya.dutta242@example.com,+919848242379,Female,Lucknow,2024-04-04,Regular
+CUST-243,Simran,Deshmukh,simran.deshmukh243@example.com,+919836040410,Female,Chennai,2024-08-07,New
+CUST-244,Nisha,Bhasin,nisha.bhasin244@example.com,+919877498993,Female,Pune,2024-03-04,New
+CUST-245,Simran,Dutta,simran.dutta245@example.com,+919828575536,Female,Kolkata,2023-02-23,Regular
+CUST-246,Varun,Mehta,varun.mehta246@example.com,+919879244185,Male,Delhi NCR,2023-10-19,VIP
+CUST-247,Sanya,Agarwal,sanya.agarwal247@example.com,+919829776801,Female,Jaipur,2023-04-04,New
+CUST-248,Sanya,Roy,sanya.roy248@example.com,+919813579612,Female,Jaipur,2023-02-24,Regular
+CUST-249,Aditi,Kapoor,aditi.kapoor249@example.com,+919860319927,Female,Hyderabad,2023-01-29,Regular
+CUST-250,Kriti,Chopra,kriti.chopra250@example.com,+919829602406,Female,Bengaluru,2023-02-09,Regular
+CUST-251,Kriti,Gupta,kriti.gupta251@example.com,+919872962895,Female,Ahmedabad,2024-09-22,VIP
+CUST-252,Tara,Reddy,tara.reddy252@example.com,+919830068183,Female,Pune,2024-09-15,New
+CUST-253,Nisha,Nair,nisha.nair253@example.com,+919850419829,Female,Delhi NCR,2023-02-18,VIP
+CUST-254,Jahnavi,Malhotra,jahnavi.malhotra254@example.com,+919818429833,Female,Delhi NCR,2024-05-26,Regular
+CUST-255,Divya,Chawla,divya.chawla255@example.com,+919842472386,Female,Lucknow,2023-05-28,Regular
+CUST-256,Shreya,Nair,shreya.nair256@example.com,+919886593187,Female,Jaipur,2023-07-11,Regular
+CUST-257,Shreya,Kapoor,shreya.kapoor257@example.com,+919880606503,Female,Pune,2024-06-03,New
+CUST-258,Ananya,Bhasin,ananya.bhasin258@example.com,+919873100462,Female,Mumbai,2024-10-12,New
+CUST-259,Trisha,Sharma,trisha.sharma259@example.com,+919857928328,Female,Delhi NCR,2023-12-20,VIP
+CUST-260,Sneha,Chawla,sneha.chawla260@example.com,+919854629892,Female,Bengaluru,2023-02-15,Regular
+CUST-261,Radhika,Singhania,radhika.singhania261@example.com,+919872360629,Female,Lucknow,2024-05-05,Regular
+CUST-262,Priya,Malhotra,priya.malhotra262@example.com,+919814963880,Female,Kolkata,2023-07-26,VIP
+CUST-263,Rhea,Chopra,rhea.chopra263@example.com,+919851617680,Female,Pune,2024-02-12,New
+CUST-264,Tara,Verma,tara.verma264@example.com,+919896825515,Female,Hyderabad,2023-10-20,Regular
+CUST-265,Payal,Chopra,payal.chopra265@example.com,+919846670512,Female,Delhi NCR,2024-01-12,Regular
+CUST-266,Sanya,Bhasin,sanya.bhasin266@example.com,+919855504725,Female,Bengaluru,2024-05-23,Regular
+CUST-267,Simran,Agarwal,simran.agarwal267@example.com,+919845798645,Female,Delhi NCR,2024-03-10,VIP
+CUST-268,Preeti,Singhania,preeti.singhania268@example.com,+919883212334,Female,Kolkata,2023-11-25,VIP
+CUST-269,Nisha,Joshi,nisha.joshi269@example.com,+919869849800,Female,Chandigarh,2024-03-12,Regular
+CUST-270,Sanya,Verma,sanya.verma270@example.com,+919857319709,Female,Chandigarh,2024-03-21,Regular
+CUST-271,Rohan,Kapoor,rohan.kapoor271@example.com,+919895565484,Male,Jaipur,2024-01-08,Regular
+CUST-272,Diya,Sharma,diya.sharma272@example.com,+919829163535,Female,Chandigarh,2024-03-24,VIP
+CUST-273,Tanvi,Roy,tanvi.roy273@example.com,+919858607028,Female,Jaipur,2024-08-03,Regular
+CUST-274,Sanya,Roy,sanya.roy274@example.com,+919859930790,Female,Ahmedabad,2023-03-20,Regular
+CUST-275,Aditi,Chopra,aditi.chopra275@example.com,+919897182566,Female,Kolkata,2023-09-13,New
+CUST-276,Diya,Deshmukh,diya.deshmukh276@example.com,+919879490594,Female,Jaipur,2024-07-29,Regular
+CUST-277,Kriti,Malhotra,kriti.malhotra277@example.com,+919838799154,Female,Chandigarh,2023-10-20,Regular
+CUST-278,Karan,Mehta,karan.mehta278@example.com,+919828217159,Male,Delhi NCR,2024-04-07,Regular
+CUST-279,Priya,Chopra,priya.chopra279@example.com,+919899635939,Female,Chennai,2023-03-08,Regular
+CUST-280,Nisha,Singhania,nisha.singhania280@example.com,+919895590648,Female,Bengaluru,2024-01-06,Regular
+CUST-281,Isha,Gupta,isha.gupta281@example.com,+919841774192,Female,Ahmedabad,2023-01-27,Regular
+CUST-282,Sanya,Bansal,sanya.bansal282@example.com,+919827417599,Female,Chandigarh,2023-03-30,VIP
+CUST-283,Kriti,Deshmukh,kriti.deshmukh283@example.com,+919880557676,Female,Jaipur,2024-02-24,New
+CUST-284,Pooja,Kapoor,pooja.kapoor284@example.com,+919870394554,Female,Ahmedabad,2024-06-13,Regular
+CUST-285,Varun,Chawla,varun.chawla285@example.com,+919834422678,Male,Bengaluru,2024-03-19,Regular
+CUST-286,Vikram,Agarwal,vikram.agarwal286@example.com,+919830537388,Male,Kolkata,2023-06-18,VIP
+CUST-287,Karan,Roy,karan.roy287@example.com,+919879645282,Male,Kolkata,2023-03-22,Regular
+CUST-288,Sonam,Patel,sonam.patel288@example.com,+919826800072,Female,Surat,2023-11-07,Regular
+CUST-289,Radhika,Singhania,radhika.singhania289@example.com,+919889431184,Female,Chandigarh,2023-06-07,VIP
+CUST-290,Nandini,Dutta,nandini.dutta290@example.com,+919855314533,Female,Chandigarh,2023-02-12,Regular
+CUST-291,Rhea,Chawla,rhea.chawla291@example.com,+919845521514,Female,Surat,2023-08-04,Regular
+CUST-292,Radhika,Sharma,radhika.sharma292@example.com,+919876845536,Female,Surat,2024-07-12,Regular
+CUST-293,Dev,Nair,dev.nair293@example.com,+919864504816,Male,Kolkata,2024-04-09,VIP
+CUST-294,Sanya,Khanna,sanya.khanna294@example.com,+919874995086,Female,Ahmedabad,2023-07-28,Regular
+CUST-295,Payal,Chopra,payal.chopra295@example.com,+919856354851,Female,Jaipur,2023-05-14,Regular
+CUST-296,Sneha,Chopra,sneha.chopra296@example.com,+919842445506,Female,Ahmedabad,2023-05-06,Regular
+CUST-297,Sneha,Verma,sneha.verma297@example.com,+919848951595,Female,Jaipur,2024-09-22,New
+CUST-298,Aditya,Chopra,aditya.chopra298@example.com,+919887535841,Male,Lucknow,2023-11-17,VIP
+CUST-299,Divya,Malhotra,divya.malhotra299@example.com,+919876942394,Female,Kolkata,2024-05-24,VIP
+CUST-300,Varun,Malhotra,varun.malhotra300@example.com,+919842310051,Male,Hyderabad,2024-08-20,Regular

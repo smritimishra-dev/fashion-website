@@ -1,0 +1,211 @@
+product_id,base_product_id,product_name,category_id,size,color,unit_price,unit_cost,brand,description,is_real_product,launch_date,active_flag
+PRD-101,BP-001,Anarkali Kurti,CAT01,XS,Black,10000,4200.0,House of Rekha,Classic black anarkali with golden border,1,2023-01-15,1
+PRD-102,BP-001,Anarkali Kurti,CAT01,S,Black,10000,4200.0,House of Rekha,Classic black anarkali with golden border,1,2023-01-15,1
+PRD-103,BP-001,Anarkali Kurti,CAT01,M,Black,10000,4200.0,House of Rekha,Classic black anarkali with golden border,1,2023-01-15,1
+PRD-104,BP-001,Anarkali Kurti,CAT01,L,Black,10000,4200.0,House of Rekha,Classic black anarkali with golden border,1,2023-01-15,1
+PRD-105,BP-001,Anarkali Kurti,CAT01,XL,Black,10000,4200.0,House of Rekha,Classic black anarkali with golden border,1,2023-01-15,1
+PRD-106,BP-001,Anarkali Kurti,CAT01,XXL,Black,10000,4200.0,House of Rekha,Classic black anarkali with golden border,1,2023-01-15,1
+PRD-107,BP-002,Jacket Lehenga Set,CAT02,XS,Gold,45000,20250.0,House of Rekha,Mirror Jacket Lehenga Set,1,2023-02-10,1
+PRD-108,BP-002,Jacket Lehenga Set,CAT02,S,Gold,45000,20250.0,House of Rekha,Mirror Jacket Lehenga Set,1,2023-02-10,1
+PRD-109,BP-002,Jacket Lehenga Set,CAT02,M,Gold,45000,20250.0,House of Rekha,Mirror Jacket Lehenga Set,1,2023-02-10,1
+PRD-110,BP-002,Jacket Lehenga Set,CAT02,L,Gold,45000,20250.0,House of Rekha,Mirror Jacket Lehenga Set,1,2023-02-10,1
+PRD-111,BP-002,Jacket Lehenga Set,CAT02,XL,Gold,45000,20250.0,House of Rekha,Mirror Jacket Lehenga Set,1,2023-02-10,1
+PRD-112,BP-002,Jacket Lehenga Set,CAT02,XXL,Gold,45000,20250.0,House of Rekha,Mirror Jacket Lehenga Set,1,2023-02-10,1
+PRD-113,BP-003,Lehenga Choli,CAT02,XS,Royal Green,25000,10250.0,House of Rekha,Royal Green lehenga with hand-stitched details,1,2023-03-01,1
+PRD-114,BP-003,Lehenga Choli,CAT02,S,Royal Green,25000,10250.0,House of Rekha,Royal Green lehenga with hand-stitched details,1,2023-03-01,1
+PRD-115,BP-003,Lehenga Choli,CAT02,M,Royal Green,25000,10250.0,House of Rekha,Royal Green lehenga with hand-stitched details,1,2023-03-01,1
+PRD-116,BP-003,Lehenga Choli,CAT02,L,Royal Green,25000,10250.0,House of Rekha,Royal Green lehenga with hand-stitched details,1,2023-03-01,1
+PRD-117,BP-003,Lehenga Choli,CAT02,XL,Royal Green,25000,10250.0,House of Rekha,Royal Green lehenga with hand-stitched details,1,2023-03-01,1
+PRD-118,BP-003,Lehenga Choli,CAT02,XXL,Royal Green,25000,10250.0,House of Rekha,Royal Green lehenga with hand-stitched details,1,2023-03-01,1
+PRD-119,BP-004,Bridal Sarees,CAT03,XS,Gold & Red,18000,7020.0,House of Rekha,Elegant golden saree paired with contrasting red blouse,1,2023-01-20,1
+PRD-120,BP-004,Bridal Sarees,CAT03,S,Gold & Red,18000,7020.0,House of Rekha,Elegant golden saree paired with contrasting red blouse,1,2023-01-20,1
+PRD-121,BP-004,Bridal Sarees,CAT03,M,Gold & Red,18000,7020.0,House of Rekha,Elegant golden saree paired with contrasting red blouse,1,2023-01-20,1
+PRD-122,BP-004,Bridal Sarees,CAT03,L,Gold & Red,18000,7020.0,House of Rekha,Elegant golden saree paired with contrasting red blouse,1,2023-01-20,1
+PRD-123,BP-004,Bridal Sarees,CAT03,XL,Gold & Red,18000,7020.0,House of Rekha,Elegant golden saree paired with contrasting red blouse,1,2023-01-20,1
+PRD-124,BP-004,Bridal Sarees,CAT03,XXL,Gold & Red,18000,7020.0,House of Rekha,Elegant golden saree paired with contrasting red blouse,1,2023-01-20,1
+PRD-125,BP-005,Flow Of Light Blue,CAT04,XS,Light Blue,12000,5040.0,House of Rekha,Blue Chiffon Cape Floor,1,2023-04-05,1
+PRD-126,BP-005,Flow Of Light Blue,CAT04,S,Light Blue,12000,5040.0,House of Rekha,Blue Chiffon Cape Floor,1,2023-04-05,1
+PRD-127,BP-005,Flow Of Light Blue,CAT04,M,Light Blue,12000,5040.0,House of Rekha,Blue Chiffon Cape Floor,1,2023-04-05,1
+PRD-128,BP-005,Flow Of Light Blue,CAT04,L,Light Blue,12000,5040.0,House of Rekha,Blue Chiffon Cape Floor,1,2023-04-05,1
+PRD-129,BP-005,Flow Of Light Blue,CAT04,XL,Light Blue,12000,5040.0,House of Rekha,Blue Chiffon Cape Floor,1,2023-04-05,1
+PRD-130,BP-005,Flow Of Light Blue,CAT04,XXL,Light Blue,12000,5040.0,House of Rekha,Blue Chiffon Cape Floor,1,2023-04-05,1
+PRD-131,BP-006,Indo Western Ensemble,CAT04,XS,Pink,9500,4655.0,House of Rekha,Pink Silk Zari Collared Embroidered Coat And Pant,1,2023-05-12,1
+PRD-132,BP-006,Indo Western Ensemble,CAT04,S,Pink,9500,4655.0,House of Rekha,Pink Silk Zari Collared Embroidered Coat And Pant,1,2023-05-12,1
+PRD-133,BP-006,Indo Western Ensemble,CAT04,M,Pink,9500,4655.0,House of Rekha,Pink Silk Zari Collared Embroidered Coat And Pant,1,2023-05-12,1
+PRD-134,BP-006,Indo Western Ensemble,CAT04,L,Pink,9500,4655.0,House of Rekha,Pink Silk Zari Collared Embroidered Coat And Pant,1,2023-05-12,1
+PRD-135,BP-006,Indo Western Ensemble,CAT04,XL,Pink,9500,4655.0,House of Rekha,Pink Silk Zari Collared Embroidered Coat And Pant,1,2023-05-12,1
+PRD-136,BP-006,Indo Western Ensemble,CAT04,XXL,Pink,9500,4655.0,House of Rekha,Pink Silk Zari Collared Embroidered Coat And Pant,1,2023-05-12,1
+PRD-137,BP-007,Anarkali Gown,CAT05,XS,As Shown,11000,4510.0,House of Rekha,Anarkali Gown with embroidery for parties,1,2023-03-25,1
+PRD-138,BP-007,Anarkali Gown,CAT05,S,As Shown,11000,4510.0,House of Rekha,Anarkali Gown with embroidery for parties,1,2023-03-25,1
+PRD-139,BP-007,Anarkali Gown,CAT05,M,As Shown,11000,4510.0,House of Rekha,Anarkali Gown with embroidery for parties,1,2023-03-25,1
+PRD-140,BP-007,Anarkali Gown,CAT05,L,As Shown,11000,4510.0,House of Rekha,Anarkali Gown with embroidery for parties,1,2023-03-25,1
+PRD-141,BP-007,Anarkali Gown,CAT05,XL,As Shown,11000,4510.0,House of Rekha,Anarkali Gown with embroidery for parties,1,2023-03-25,1
+PRD-142,BP-007,Anarkali Gown,CAT05,XXL,As Shown,11000,4510.0,House of Rekha,Anarkali Gown with embroidery for parties,1,2023-03-25,1
+PRD-143,BP-008,Black Printed Anarkali Suit,CAT01,XS,Black,36000,14760.0,House of Rekha,"Organza anarkali, featuring exquisite embroidery",1,2023-06-18,1
+PRD-144,BP-008,Black Printed Anarkali Suit,CAT01,S,Black,36000,14760.0,House of Rekha,"Organza anarkali, featuring exquisite embroidery",1,2023-06-18,1
+PRD-145,BP-008,Black Printed Anarkali Suit,CAT01,M,Black,36000,14760.0,House of Rekha,"Organza anarkali, featuring exquisite embroidery",1,2023-06-18,1
+PRD-146,BP-008,Black Printed Anarkali Suit,CAT01,L,Black,36000,14760.0,House of Rekha,"Organza anarkali, featuring exquisite embroidery",1,2023-06-18,1
+PRD-147,BP-008,Black Printed Anarkali Suit,CAT01,XL,Black,36000,14760.0,House of Rekha,"Organza anarkali, featuring exquisite embroidery",1,2023-06-18,1
+PRD-148,BP-008,Black Printed Anarkali Suit,CAT01,XXL,Black,36000,14760.0,House of Rekha,"Organza anarkali, featuring exquisite embroidery",1,2023-06-18,1
+PRD-149,BP-009,Golden Tissue Anarkali Gown,CAT01,XS,Gold,13000,6370.0,House of Rekha,Hand Embroidered Sequins & Silk Border Detailing,1,2023-07-02,1
+PRD-150,BP-009,Golden Tissue Anarkali Gown,CAT01,S,Gold,13000,6370.0,House of Rekha,Hand Embroidered Sequins & Silk Border Detailing,1,2023-07-02,1
+PRD-151,BP-009,Golden Tissue Anarkali Gown,CAT01,M,Gold,13000,6370.0,House of Rekha,Hand Embroidered Sequins & Silk Border Detailing,1,2023-07-02,1
+PRD-152,BP-009,Golden Tissue Anarkali Gown,CAT01,L,Gold,13000,6370.0,House of Rekha,Hand Embroidered Sequins & Silk Border Detailing,1,2023-07-02,1
+PRD-153,BP-009,Golden Tissue Anarkali Gown,CAT01,XL,Gold,13000,6370.0,House of Rekha,Hand Embroidered Sequins & Silk Border Detailing,1,2023-07-02,1
+PRD-154,BP-009,Golden Tissue Anarkali Gown,CAT01,XXL,Gold,13000,6370.0,House of Rekha,Hand Embroidered Sequins & Silk Border Detailing,1,2023-07-02,1
+PRD-155,BP-010,Sharara Salwar Suit,CAT01,XS,Light Pink,7000,3430.0,House of Rekha,Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set,1,2023-02-28,0
+PRD-156,BP-010,Sharara Salwar Suit,CAT01,S,Light Pink,7000,3430.0,House of Rekha,Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set,1,2023-02-28,0
+PRD-157,BP-010,Sharara Salwar Suit,CAT01,M,Light Pink,7000,3430.0,House of Rekha,Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set,1,2023-02-28,0
+PRD-158,BP-010,Sharara Salwar Suit,CAT01,L,Light Pink,7000,3430.0,House of Rekha,Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set,1,2023-02-28,0
+PRD-159,BP-010,Sharara Salwar Suit,CAT01,XL,Light Pink,7000,3430.0,House of Rekha,Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set,1,2023-02-28,0
+PRD-160,BP-010,Sharara Salwar Suit,CAT01,XXL,Light Pink,7000,3430.0,House of Rekha,Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set,1,2023-02-28,0
+PRD-161,BP-011,Plazzo Suit Set,CAT01,XS,As Shown,8500,3485.0,House of Rekha,Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set,1,2023-08-14,1
+PRD-162,BP-011,Plazzo Suit Set,CAT01,S,As Shown,8500,3485.0,House of Rekha,Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set,1,2023-08-14,1
+PRD-163,BP-011,Plazzo Suit Set,CAT01,M,As Shown,8500,3485.0,House of Rekha,Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set,1,2023-08-14,1
+PRD-164,BP-011,Plazzo Suit Set,CAT01,L,As Shown,8500,3485.0,House of Rekha,Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set,1,2023-08-14,1
+PRD-165,BP-011,Plazzo Suit Set,CAT01,XL,As Shown,8500,3485.0,House of Rekha,Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set,1,2023-08-14,1
+PRD-166,BP-011,Plazzo Suit Set,CAT01,XXL,As Shown,8500,3485.0,House of Rekha,Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set,1,2023-08-14,1
+PRD-167,BP-012,Floral Printed Lehenga Choli,CAT02,XS,Dark Lavender,30000,12300.0,House of Rekha,Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-01,1
+PRD-168,BP-012,Floral Printed Lehenga Choli,CAT02,S,Dark Lavender,30000,12300.0,House of Rekha,Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-01,1
+PRD-169,BP-012,Floral Printed Lehenga Choli,CAT02,M,Dark Lavender,30000,12300.0,House of Rekha,Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-01,1
+PRD-170,BP-012,Floral Printed Lehenga Choli,CAT02,L,Dark Lavender,30000,12300.0,House of Rekha,Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-01,1
+PRD-171,BP-012,Floral Printed Lehenga Choli,CAT02,XL,Dark Lavender,30000,12300.0,House of Rekha,Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-01,1
+PRD-172,BP-012,Floral Printed Lehenga Choli,CAT02,XXL,Dark Lavender,30000,12300.0,House of Rekha,Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-01,1
+PRD-173,BP-013,Floral Printed Lehenga Choli,CAT02,XS,Dark Red,28000,12320.0,House of Rekha,Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-15,1
+PRD-174,BP-013,Floral Printed Lehenga Choli,CAT02,S,Dark Red,28000,12320.0,House of Rekha,Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-15,1
+PRD-175,BP-013,Floral Printed Lehenga Choli,CAT02,M,Dark Red,28000,12320.0,House of Rekha,Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-15,1
+PRD-176,BP-013,Floral Printed Lehenga Choli,CAT02,L,Dark Red,28000,12320.0,House of Rekha,Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-15,1
+PRD-177,BP-013,Floral Printed Lehenga Choli,CAT02,XL,Dark Red,28000,12320.0,House of Rekha,Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-15,1
+PRD-178,BP-013,Floral Printed Lehenga Choli,CAT02,XXL,Dark Red,28000,12320.0,House of Rekha,Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set,1,2023-09-15,1
+PRD-179,BP-014,Plazzo Suit Anarkali Style,CAT01,XS,Soft Coral,40000,16000.0,House of Rekha,"Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta",1,2023-10-05,1
+PRD-180,BP-014,Plazzo Suit Anarkali Style,CAT01,S,Soft Coral,40000,16000.0,House of Rekha,"Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta",1,2023-10-05,1
+PRD-181,BP-014,Plazzo Suit Anarkali Style,CAT01,M,Soft Coral,40000,16000.0,House of Rekha,"Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta",1,2023-10-05,1
+PRD-182,BP-014,Plazzo Suit Anarkali Style,CAT01,L,Soft Coral,40000,16000.0,House of Rekha,"Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta",1,2023-10-05,1
+PRD-183,BP-014,Plazzo Suit Anarkali Style,CAT01,XL,Soft Coral,40000,16000.0,House of Rekha,"Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta",1,2023-10-05,1
+PRD-184,BP-014,Plazzo Suit Anarkali Style,CAT01,XXL,Soft Coral,40000,16000.0,House of Rekha,"Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta",1,2023-10-05,1
+PRD-185,BP-015,Arka Cape Set,CAT04,XS,As Shown,65000,30550.0,House of Rekha,"Perfect for festive evenings, parties, and modern celebrations",1,2023-11-01,1
+PRD-186,BP-015,Arka Cape Set,CAT04,S,As Shown,65000,30550.0,House of Rekha,"Perfect for festive evenings, parties, and modern celebrations",1,2023-11-01,1
+PRD-187,BP-015,Arka Cape Set,CAT04,M,As Shown,65000,30550.0,House of Rekha,"Perfect for festive evenings, parties, and modern celebrations",1,2023-11-01,1
+PRD-188,BP-015,Arka Cape Set,CAT04,L,As Shown,65000,30550.0,House of Rekha,"Perfect for festive evenings, parties, and modern celebrations",1,2023-11-01,1
+PRD-189,BP-015,Arka Cape Set,CAT04,XL,As Shown,65000,30550.0,House of Rekha,"Perfect for festive evenings, parties, and modern celebrations",1,2023-11-01,1
+PRD-190,BP-015,Arka Cape Set,CAT04,XXL,As Shown,65000,30550.0,House of Rekha,"Perfect for festive evenings, parties, and modern celebrations",1,2023-11-01,1
+PRD-191,BP-016,Lehenga Suit,CAT02,XS,Green,50000,23000.0,House of Rekha,"Green tissue sharara with trims border, raw silk kurta and organza dupatta",1,2023-11-20,1
+PRD-192,BP-016,Lehenga Suit,CAT02,S,Green,50000,23000.0,House of Rekha,"Green tissue sharara with trims border, raw silk kurta and organza dupatta",1,2023-11-20,1
+PRD-193,BP-016,Lehenga Suit,CAT02,M,Green,50000,23000.0,House of Rekha,"Green tissue sharara with trims border, raw silk kurta and organza dupatta",1,2023-11-20,1
+PRD-194,BP-016,Lehenga Suit,CAT02,L,Green,50000,23000.0,House of Rekha,"Green tissue sharara with trims border, raw silk kurta and organza dupatta",1,2023-11-20,1
+PRD-195,BP-016,Lehenga Suit,CAT02,XL,Green,50000,23000.0,House of Rekha,"Green tissue sharara with trims border, raw silk kurta and organza dupatta",1,2023-11-20,1
+PRD-196,BP-016,Lehenga Suit,CAT02,XXL,Green,50000,23000.0,House of Rekha,"Green tissue sharara with trims border, raw silk kurta and organza dupatta",1,2023-11-20,1
+PRD-197,BP-017,Indo Western Lehenga Choli,CAT04,XS,As Shown,52000,23920.0,House of Rekha,Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha,1,2023-12-10,1
+PRD-198,BP-017,Indo Western Lehenga Choli,CAT04,S,As Shown,52000,23920.0,House of Rekha,Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha,1,2023-12-10,1
+PRD-199,BP-017,Indo Western Lehenga Choli,CAT04,M,As Shown,52000,23920.0,House of Rekha,Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha,1,2023-12-10,1
+PRD-200,BP-017,Indo Western Lehenga Choli,CAT04,L,As Shown,52000,23920.0,House of Rekha,Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha,1,2023-12-10,1
+PRD-201,BP-017,Indo Western Lehenga Choli,CAT04,XL,As Shown,52000,23920.0,House of Rekha,Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha,1,2023-12-10,1
+PRD-202,BP-017,Indo Western Lehenga Choli,CAT04,XXL,As Shown,52000,23920.0,House of Rekha,Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha,1,2023-12-10,1
+PRD-203,BP-018,Indo Western Set,CAT04,XS,As Shown,9000,3960.0,House of Rekha,Mirror Indo Western Lehenga Choli Pant Designer Wedding Party,1,2024-01-08,0
+PRD-204,BP-018,Indo Western Set,CAT04,S,As Shown,9000,3960.0,House of Rekha,Mirror Indo Western Lehenga Choli Pant Designer Wedding Party,1,2024-01-08,0
+PRD-205,BP-018,Indo Western Set,CAT04,M,As Shown,9000,3960.0,House of Rekha,Mirror Indo Western Lehenga Choli Pant Designer Wedding Party,1,2024-01-08,0
+PRD-206,BP-018,Indo Western Set,CAT04,L,As Shown,9000,3960.0,House of Rekha,Mirror Indo Western Lehenga Choli Pant Designer Wedding Party,1,2024-01-08,0
+PRD-207,BP-018,Indo Western Set,CAT04,XL,As Shown,9000,3960.0,House of Rekha,Mirror Indo Western Lehenga Choli Pant Designer Wedding Party,1,2024-01-08,0
+PRD-208,BP-018,Indo Western Set,CAT04,XXL,As Shown,9000,3960.0,House of Rekha,Mirror Indo Western Lehenga Choli Pant Designer Wedding Party,1,2024-01-08,0
+PRD-209,BP-019,Kurti and Sharara Set,CAT01,XS,Maroon,12000,5160.0,House of Rekha,Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara,1,2024-02-14,1
+PRD-210,BP-019,Kurti and Sharara Set,CAT01,S,Maroon,12000,5160.0,House of Rekha,Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara,1,2024-02-14,1
+PRD-211,BP-019,Kurti and Sharara Set,CAT01,M,Maroon,12000,5160.0,House of Rekha,Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara,1,2024-02-14,1
+PRD-212,BP-019,Kurti and Sharara Set,CAT01,L,Maroon,12000,5160.0,House of Rekha,Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara,1,2024-02-14,1
+PRD-213,BP-019,Kurti and Sharara Set,CAT01,XL,Maroon,12000,5160.0,House of Rekha,Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara,1,2024-02-14,1
+PRD-214,BP-019,Kurti and Sharara Set,CAT01,XXL,Maroon,12000,5160.0,House of Rekha,Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara,1,2024-02-14,1
+PRD-215,BP-020,Sequin Mini Dress with Sheer Overlay,CAT05,XS,Silver,75000,36000.0,House of Rekha,Chic partywear dress with heavy sequin work,1,2024-03-01,1
+PRD-216,BP-020,Sequin Mini Dress with Sheer Overlay,CAT05,S,Silver,75000,36000.0,House of Rekha,Chic partywear dress with heavy sequin work,1,2024-03-01,1
+PRD-217,BP-020,Sequin Mini Dress with Sheer Overlay,CAT05,M,Silver,75000,36000.0,House of Rekha,Chic partywear dress with heavy sequin work,1,2024-03-01,1
+PRD-218,BP-020,Sequin Mini Dress with Sheer Overlay,CAT05,L,Silver,75000,36000.0,House of Rekha,Chic partywear dress with heavy sequin work,1,2024-03-01,1
+PRD-219,BP-020,Sequin Mini Dress with Sheer Overlay,CAT05,XL,Silver,75000,36000.0,House of Rekha,Chic partywear dress with heavy sequin work,1,2024-03-01,1
+PRD-220,BP-020,Sequin Mini Dress with Sheer Overlay,CAT05,XXL,Silver,75000,36000.0,House of Rekha,Chic partywear dress with heavy sequin work,1,2024-03-01,1
+PRD-221,BP-021,Chanderi Silk Anarkali Set,CAT01,XS,Pastel Mint,16500,6435.0,House of Rekha,Handcrafted Chanderi silk anarkali with subtle zari thread embroidery,0,2024-01-15,1
+PRD-222,BP-021,Chanderi Silk Anarkali Set,CAT01,S,Pastel Mint,16500,6435.0,House of Rekha,Handcrafted Chanderi silk anarkali with subtle zari thread embroidery,0,2024-01-15,1
+PRD-223,BP-021,Chanderi Silk Anarkali Set,CAT01,M,Pastel Mint,16500,6435.0,House of Rekha,Handcrafted Chanderi silk anarkali with subtle zari thread embroidery,0,2024-01-15,1
+PRD-224,BP-021,Chanderi Silk Anarkali Set,CAT01,L,Pastel Mint,16500,6435.0,House of Rekha,Handcrafted Chanderi silk anarkali with subtle zari thread embroidery,0,2024-01-15,1
+PRD-225,BP-021,Chanderi Silk Anarkali Set,CAT01,XL,Pastel Mint,16500,6435.0,House of Rekha,Handcrafted Chanderi silk anarkali with subtle zari thread embroidery,0,2024-01-15,1
+PRD-226,BP-021,Chanderi Silk Anarkali Set,CAT01,XXL,Pastel Mint,16500,6435.0,House of Rekha,Handcrafted Chanderi silk anarkali with subtle zari thread embroidery,0,2024-01-15,1
+PRD-227,BP-022,Velvet Embroidered Suit Set,CAT01,XS,Maroon,42000,16380.0,House of Rekha,Deep maroon velvet suit set with traditional zardozi work,0,2024-02-01,1
+PRD-228,BP-022,Velvet Embroidered Suit Set,CAT01,S,Maroon,42000,16380.0,House of Rekha,Deep maroon velvet suit set with traditional zardozi work,0,2024-02-01,1
+PRD-229,BP-022,Velvet Embroidered Suit Set,CAT01,M,Maroon,42000,16380.0,House of Rekha,Deep maroon velvet suit set with traditional zardozi work,0,2024-02-01,1
+PRD-230,BP-022,Velvet Embroidered Suit Set,CAT01,L,Maroon,42000,16380.0,House of Rekha,Deep maroon velvet suit set with traditional zardozi work,0,2024-02-01,1
+PRD-231,BP-022,Velvet Embroidered Suit Set,CAT01,XL,Maroon,42000,16380.0,House of Rekha,Deep maroon velvet suit set with traditional zardozi work,0,2024-02-01,1
+PRD-232,BP-022,Velvet Embroidered Suit Set,CAT01,XXL,Maroon,42000,16380.0,House of Rekha,Deep maroon velvet suit set with traditional zardozi work,0,2024-02-01,1
+PRD-233,BP-023,Bridal Raw Silk Lehenga Set,CAT02,XS,Crimson Red,68000,25840.0,House of Rekha,Grand crimson red raw silk lehenga with heavy dabka and gota patti work,0,2024-01-20,1
+PRD-234,BP-023,Bridal Raw Silk Lehenga Set,CAT02,S,Crimson Red,68000,25840.0,House of Rekha,Grand crimson red raw silk lehenga with heavy dabka and gota patti work,0,2024-01-20,1
+PRD-235,BP-023,Bridal Raw Silk Lehenga Set,CAT02,M,Crimson Red,68000,25840.0,House of Rekha,Grand crimson red raw silk lehenga with heavy dabka and gota patti work,0,2024-01-20,1
+PRD-236,BP-023,Bridal Raw Silk Lehenga Set,CAT02,L,Crimson Red,68000,25840.0,House of Rekha,Grand crimson red raw silk lehenga with heavy dabka and gota patti work,0,2024-01-20,1
+PRD-237,BP-023,Bridal Raw Silk Lehenga Set,CAT02,XL,Crimson Red,68000,25840.0,House of Rekha,Grand crimson red raw silk lehenga with heavy dabka and gota patti work,0,2024-01-20,1
+PRD-238,BP-023,Bridal Raw Silk Lehenga Set,CAT02,XXL,Crimson Red,68000,25840.0,House of Rekha,Grand crimson red raw silk lehenga with heavy dabka and gota patti work,0,2024-01-20,1
+PRD-239,BP-024,Pastel Georgette Festive Lehenga,CAT02,XS,Peach,34000,13940.0,House of Rekha,Soft peach georgette lehenga with pearl and thread embellishments,0,2024-02-18,1
+PRD-240,BP-024,Pastel Georgette Festive Lehenga,CAT02,S,Peach,34000,13940.0,House of Rekha,Soft peach georgette lehenga with pearl and thread embellishments,0,2024-02-18,1
+PRD-241,BP-024,Pastel Georgette Festive Lehenga,CAT02,M,Peach,34000,13940.0,House of Rekha,Soft peach georgette lehenga with pearl and thread embellishments,0,2024-02-18,1
+PRD-242,BP-024,Pastel Georgette Festive Lehenga,CAT02,L,Peach,34000,13940.0,House of Rekha,Soft peach georgette lehenga with pearl and thread embellishments,0,2024-02-18,1
+PRD-243,BP-024,Pastel Georgette Festive Lehenga,CAT02,XL,Peach,34000,13940.0,House of Rekha,Soft peach georgette lehenga with pearl and thread embellishments,0,2024-02-18,1
+PRD-244,BP-024,Pastel Georgette Festive Lehenga,CAT02,XXL,Peach,34000,13940.0,House of Rekha,Soft peach georgette lehenga with pearl and thread embellishments,0,2024-02-18,1
+PRD-245,BP-025,Banarasi Brocade Lehenga,CAT02,XS,Emerald Green,22000,8360.0,House of Rekha,Banarasi brocade lehenga paired with contrasting embroidered choli,0,2024-03-10,1
+PRD-246,BP-025,Banarasi Brocade Lehenga,CAT02,S,Emerald Green,22000,8360.0,House of Rekha,Banarasi brocade lehenga paired with contrasting embroidered choli,0,2024-03-10,1
+PRD-247,BP-025,Banarasi Brocade Lehenga,CAT02,M,Emerald Green,22000,8360.0,House of Rekha,Banarasi brocade lehenga paired with contrasting embroidered choli,0,2024-03-10,1
+PRD-248,BP-025,Banarasi Brocade Lehenga,CAT02,L,Emerald Green,22000,8360.0,House of Rekha,Banarasi brocade lehenga paired with contrasting embroidered choli,0,2024-03-10,1
+PRD-249,BP-025,Banarasi Brocade Lehenga,CAT02,XL,Emerald Green,22000,8360.0,House of Rekha,Banarasi brocade lehenga paired with contrasting embroidered choli,0,2024-03-10,1
+PRD-250,BP-025,Banarasi Brocade Lehenga,CAT02,XXL,Emerald Green,22000,8360.0,House of Rekha,Banarasi brocade lehenga paired with contrasting embroidered choli,0,2024-03-10,1
+PRD-251,BP-026,Banarasi Silk Katan Saree,CAT03,XS,Mustard Gold,26000,10920.0,House of Rekha,Pure Banarasi katan silk saree featuring intricate gold kadwa weave,0,2023-05-10,1
+PRD-252,BP-026,Banarasi Silk Katan Saree,CAT03,S,Mustard Gold,26000,10920.0,House of Rekha,Pure Banarasi katan silk saree featuring intricate gold kadwa weave,0,2023-05-10,1
+PRD-253,BP-026,Banarasi Silk Katan Saree,CAT03,M,Mustard Gold,26000,10920.0,House of Rekha,Pure Banarasi katan silk saree featuring intricate gold kadwa weave,0,2023-05-10,1
+PRD-254,BP-026,Banarasi Silk Katan Saree,CAT03,L,Mustard Gold,26000,10920.0,House of Rekha,Pure Banarasi katan silk saree featuring intricate gold kadwa weave,0,2023-05-10,1
+PRD-255,BP-026,Banarasi Silk Katan Saree,CAT03,XL,Mustard Gold,26000,10920.0,House of Rekha,Pure Banarasi katan silk saree featuring intricate gold kadwa weave,0,2023-05-10,1
+PRD-256,BP-026,Banarasi Silk Katan Saree,CAT03,XXL,Mustard Gold,26000,10920.0,House of Rekha,Pure Banarasi katan silk saree featuring intricate gold kadwa weave,0,2023-05-10,1
+PRD-257,BP-027,Handloom Kanjivaram Silk Saree,CAT03,XS,Deep Purple,48000,21120.0,House of Rekha,Traditional woven Kanjivaram silk saree with opulent zari border,0,2023-07-22,1
+PRD-258,BP-027,Handloom Kanjivaram Silk Saree,CAT03,S,Deep Purple,48000,21120.0,House of Rekha,Traditional woven Kanjivaram silk saree with opulent zari border,0,2023-07-22,1
+PRD-259,BP-027,Handloom Kanjivaram Silk Saree,CAT03,M,Deep Purple,48000,21120.0,House of Rekha,Traditional woven Kanjivaram silk saree with opulent zari border,0,2023-07-22,1
+PRD-260,BP-027,Handloom Kanjivaram Silk Saree,CAT03,L,Deep Purple,48000,21120.0,House of Rekha,Traditional woven Kanjivaram silk saree with opulent zari border,0,2023-07-22,1
+PRD-261,BP-027,Handloom Kanjivaram Silk Saree,CAT03,XL,Deep Purple,48000,21120.0,House of Rekha,Traditional woven Kanjivaram silk saree with opulent zari border,0,2023-07-22,1
+PRD-262,BP-027,Handloom Kanjivaram Silk Saree,CAT03,XXL,Deep Purple,48000,21120.0,House of Rekha,Traditional woven Kanjivaram silk saree with opulent zari border,0,2023-07-22,1
+PRD-263,BP-028,Organza Floral Embroidered Saree,CAT03,XS,Powder Blue,15500,6045.0,House of Rekha,Lightweight sheer organza saree with delicate hand-painted flora,0,2024-01-05,1
+PRD-264,BP-028,Organza Floral Embroidered Saree,CAT03,S,Powder Blue,15500,6045.0,House of Rekha,Lightweight sheer organza saree with delicate hand-painted flora,0,2024-01-05,1
+PRD-265,BP-028,Organza Floral Embroidered Saree,CAT03,M,Powder Blue,15500,6045.0,House of Rekha,Lightweight sheer organza saree with delicate hand-painted flora,0,2024-01-05,1
+PRD-266,BP-028,Organza Floral Embroidered Saree,CAT03,L,Powder Blue,15500,6045.0,House of Rekha,Lightweight sheer organza saree with delicate hand-painted flora,0,2024-01-05,1
+PRD-267,BP-028,Organza Floral Embroidered Saree,CAT03,XL,Powder Blue,15500,6045.0,House of Rekha,Lightweight sheer organza saree with delicate hand-painted flora,0,2024-01-05,1
+PRD-268,BP-028,Organza Floral Embroidered Saree,CAT03,XXL,Powder Blue,15500,6045.0,House of Rekha,Lightweight sheer organza saree with delicate hand-painted flora,0,2024-01-05,1
+PRD-269,BP-029,Contemporary Pre-Draped Saree,CAT03,XS,Midnight Black,31000,14880.0,House of Rekha,Pre-stitched pleated saree with crystal embellished designer blouse,0,2024-04-12,1
+PRD-270,BP-029,Contemporary Pre-Draped Saree,CAT03,S,Midnight Black,31000,14880.0,House of Rekha,Pre-stitched pleated saree with crystal embellished designer blouse,0,2024-04-12,1
+PRD-271,BP-029,Contemporary Pre-Draped Saree,CAT03,M,Midnight Black,31000,14880.0,House of Rekha,Pre-stitched pleated saree with crystal embellished designer blouse,0,2024-04-12,1
+PRD-272,BP-029,Contemporary Pre-Draped Saree,CAT03,L,Midnight Black,31000,14880.0,House of Rekha,Pre-stitched pleated saree with crystal embellished designer blouse,0,2024-04-12,1
+PRD-273,BP-029,Contemporary Pre-Draped Saree,CAT03,XL,Midnight Black,31000,14880.0,House of Rekha,Pre-stitched pleated saree with crystal embellished designer blouse,0,2024-04-12,1
+PRD-274,BP-029,Contemporary Pre-Draped Saree,CAT03,XXL,Midnight Black,31000,14880.0,House of Rekha,Pre-stitched pleated saree with crystal embellished designer blouse,0,2024-04-12,1
+PRD-275,BP-030,Draped Dhoti & Cape Set,CAT04,XS,Dusty Rose,19500,8775.0,House of Rekha,Satin dhoti pants paired with an embroidered sheer long cape,0,2023-11-15,1
+PRD-276,BP-030,Draped Dhoti & Cape Set,CAT04,S,Dusty Rose,19500,8775.0,House of Rekha,Satin dhoti pants paired with an embroidered sheer long cape,0,2023-11-15,1
+PRD-277,BP-030,Draped Dhoti & Cape Set,CAT04,M,Dusty Rose,19500,8775.0,House of Rekha,Satin dhoti pants paired with an embroidered sheer long cape,0,2023-11-15,1
+PRD-278,BP-030,Draped Dhoti & Cape Set,CAT04,L,Dusty Rose,19500,8775.0,House of Rekha,Satin dhoti pants paired with an embroidered sheer long cape,0,2023-11-15,1
+PRD-279,BP-030,Draped Dhoti & Cape Set,CAT04,XL,Dusty Rose,19500,8775.0,House of Rekha,Satin dhoti pants paired with an embroidered sheer long cape,0,2023-11-15,1
+PRD-280,BP-030,Draped Dhoti & Cape Set,CAT04,XXL,Dusty Rose,19500,8775.0,House of Rekha,Satin dhoti pants paired with an embroidered sheer long cape,0,2023-11-15,1
+PRD-281,BP-031,Asymmetric Tunic & Palazzo Set,CAT04,XS,Teal Green,14000,6860.0,House of Rekha,High-low silk tunic with zardozi neckline and flared palazzos,0,2024-02-25,1
+PRD-282,BP-031,Asymmetric Tunic & Palazzo Set,CAT04,S,Teal Green,14000,6860.0,House of Rekha,High-low silk tunic with zardozi neckline and flared palazzos,0,2024-02-25,1
+PRD-283,BP-031,Asymmetric Tunic & Palazzo Set,CAT04,M,Teal Green,14000,6860.0,House of Rekha,High-low silk tunic with zardozi neckline and flared palazzos,0,2024-02-25,1
+PRD-284,BP-031,Asymmetric Tunic & Palazzo Set,CAT04,L,Teal Green,14000,6860.0,House of Rekha,High-low silk tunic with zardozi neckline and flared palazzos,0,2024-02-25,1
+PRD-285,BP-031,Asymmetric Tunic & Palazzo Set,CAT04,XL,Teal Green,14000,6860.0,House of Rekha,High-low silk tunic with zardozi neckline and flared palazzos,0,2024-02-25,1
+PRD-286,BP-031,Asymmetric Tunic & Palazzo Set,CAT04,XXL,Teal Green,14000,6860.0,House of Rekha,High-low silk tunic with zardozi neckline and flared palazzos,0,2024-02-25,1
+PRD-287,BP-032,Structured Velvet Jacket & Skirt,CAT04,XS,Bronze,58000,29000.0,House of Rekha,Couture velvet jacket with metallic thread embroidery over flared skirt,0,2024-03-20,1
+PRD-288,BP-032,Structured Velvet Jacket & Skirt,CAT04,S,Bronze,58000,29000.0,House of Rekha,Couture velvet jacket with metallic thread embroidery over flared skirt,0,2024-03-20,1
+PRD-289,BP-032,Structured Velvet Jacket & Skirt,CAT04,M,Bronze,58000,29000.0,House of Rekha,Couture velvet jacket with metallic thread embroidery over flared skirt,0,2024-03-20,1
+PRD-290,BP-032,Structured Velvet Jacket & Skirt,CAT04,L,Bronze,58000,29000.0,House of Rekha,Couture velvet jacket with metallic thread embroidery over flared skirt,0,2024-03-20,1
+PRD-291,BP-032,Structured Velvet Jacket & Skirt,CAT04,XL,Bronze,58000,29000.0,House of Rekha,Couture velvet jacket with metallic thread embroidery over flared skirt,0,2024-03-20,1
+PRD-292,BP-032,Structured Velvet Jacket & Skirt,CAT04,XXL,Bronze,58000,29000.0,House of Rekha,Couture velvet jacket with metallic thread embroidery over flared skirt,0,2024-03-20,1
+PRD-293,BP-033,Embellished Mermaid Couture Gown,CAT05,XS,Champagne,62000,29140.0,House of Rekha,Floor-length mermaid gown with hand-sewn crystals and bugle beads,0,2023-12-05,1
+PRD-294,BP-033,Embellished Mermaid Couture Gown,CAT05,S,Champagne,62000,29140.0,House of Rekha,Floor-length mermaid gown with hand-sewn crystals and bugle beads,0,2023-12-05,1
+PRD-295,BP-033,Embellished Mermaid Couture Gown,CAT05,M,Champagne,62000,29140.0,House of Rekha,Floor-length mermaid gown with hand-sewn crystals and bugle beads,0,2023-12-05,1
+PRD-296,BP-033,Embellished Mermaid Couture Gown,CAT05,L,Champagne,62000,29140.0,House of Rekha,Floor-length mermaid gown with hand-sewn crystals and bugle beads,0,2023-12-05,1
+PRD-297,BP-033,Embellished Mermaid Couture Gown,CAT05,XL,Champagne,62000,29140.0,House of Rekha,Floor-length mermaid gown with hand-sewn crystals and bugle beads,0,2023-12-05,1
+PRD-298,BP-033,Embellished Mermaid Couture Gown,CAT05,XXL,Champagne,62000,29140.0,House of Rekha,Floor-length mermaid gown with hand-sewn crystals and bugle beads,0,2023-12-05,1
+PRD-299,BP-034,One-Shoulder Satin Evening Gown,CAT05,XS,Wine Red,29000,13630.0,House of Rekha,Fluid silk satin evening gown with high slit and draped shoulder,0,2024-02-10,1
+PRD-300,BP-034,One-Shoulder Satin Evening Gown,CAT05,S,Wine Red,29000,13630.0,House of Rekha,Fluid silk satin evening gown with high slit and draped shoulder,0,2024-02-10,1
+PRD-301,BP-034,One-Shoulder Satin Evening Gown,CAT05,M,Wine Red,29000,13630.0,House of Rekha,Fluid silk satin evening gown with high slit and draped shoulder,0,2024-02-10,1
+PRD-302,BP-034,One-Shoulder Satin Evening Gown,CAT05,L,Wine Red,29000,13630.0,House of Rekha,Fluid silk satin evening gown with high slit and draped shoulder,0,2024-02-10,1
+PRD-303,BP-034,One-Shoulder Satin Evening Gown,CAT05,XL,Wine Red,29000,13630.0,House of Rekha,Fluid silk satin evening gown with high slit and draped shoulder,0,2024-02-10,1
+PRD-304,BP-034,One-Shoulder Satin Evening Gown,CAT05,XXL,Wine Red,29000,13630.0,House of Rekha,Fluid silk satin evening gown with high slit and draped shoulder,0,2024-02-10,1
+PRD-305,BP-035,Tulle Tiered Ball Gown,CAT05,XS,Blush Pink,44000,17160.0,House of Rekha,Voluminous tiered tulle gown with corseted bodice for galas,0,2024-04-01,1
+PRD-306,BP-035,Tulle Tiered Ball Gown,CAT05,S,Blush Pink,44000,17160.0,House of Rekha,Voluminous tiered tulle gown with corseted bodice for galas,0,2024-04-01,1
+PRD-307,BP-035,Tulle Tiered Ball Gown,CAT05,M,Blush Pink,44000,17160.0,House of Rekha,Voluminous tiered tulle gown with corseted bodice for galas,0,2024-04-01,1
+PRD-308,BP-035,Tulle Tiered Ball Gown,CAT05,L,Blush Pink,44000,17160.0,House of Rekha,Voluminous tiered tulle gown with corseted bodice for galas,0,2024-04-01,1
+PRD-309,BP-035,Tulle Tiered Ball Gown,CAT05,XL,Blush Pink,44000,17160.0,House of Rekha,Voluminous tiered tulle gown with corseted bodice for galas,0,2024-04-01,1
+PRD-310,BP-035,Tulle Tiered Ball Gown,CAT05,XXL,Blush Pink,44000,17160.0,House of Rekha,Voluminous tiered tulle gown with corseted bodice for galas,0,2024-04-01,1
