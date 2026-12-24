@@ -28,18 +28,43 @@ const PRODUCTS = [
   { id: 'sequin-mini-dress', name: 'Sequin Mini Dress with Sheer Overlay', price: 75000, img: 'assets/explore-20.jpg', desc: 'Chic partywear dress with heavy sequin work' }
 ];
 
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-  initializeHeader();
-  initializeSliders();
-  initializeProductInteractions();
-  initializeSmoothScroll();
-  loadExploreProducts();
-});
+// Global helper to open detailed product page
+function openProductDetail(event, id, name, price, img, desc) {
+  if (event && (event.target.closest('.action-btn') || event.target.closest('.add-to-bag-btn'))) {
+    return;
+  }
+  let found = PRODUCTS.find(p => p.id === id || (p.name && p.name.toLowerCase() === (name || '').toLowerCase()));
+  if (found) {
+    window.location.href = `product.html?id=${found.id}&name=${encodeURIComponent(found.name)}&price=${found.price}&img=${encodeURIComponent(found.img)}&desc=${encodeURIComponent(found.desc)}`;
+  } else {
+    const pName = name || 'Luxury Couture Design';
+    const pPrice = price || 10000;
+    const pImg = img || 'assets/explore 1.jpg';
+    const pDesc = desc || `Crafted from premium-quality fabric with a timeless silhouette. Designed for comfort and sophistication, ${pName.toLowerCase()} is perfect for parties, weddings, evening events, and festive occasions.`;
+    window.location.href = `product.html?id=${id || 'prod-' + Date.now()}&name=${encodeURIComponent(pName)}&price=${pPrice}&img=${encodeURIComponent(pImg)}&desc=${encodeURIComponent(pDesc)}`;
+  }
+}
+window.openProductDetail = openProductDetail;
+
+// Initialize application safely
+function initApp() {
+  try { initializeHeader(); } catch (e) { console.error('Header init:', e); }
+  try { initializeSliders(); } catch (e) { console.error('Slider init:', e); }
+  try { initializeProductInteractions(); } catch (e) { console.error('Interactions init:', e); }
+  try { initializeSmoothScroll(); } catch (e) { console.error('Scroll init:', e); }
+  try { loadExploreProducts(); } catch (e) { console.error('Explore init:', e); }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
 
 // Header functionality
 function initializeHeader() {
   const header = document.getElementById('siteHeader');
+  if (!header) return;
   const shrinkThreshold = 12;
 
   const onScroll = () => {
@@ -51,9 +76,8 @@ function initializeHeader() {
   };
   
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll(); // Check initial state
+  onScroll();
 
-  // Mobile menu toggle
   const mobileToggle = document.querySelector('.mobile-menu-toggle');
   const nav = document.querySelector('.header-nav');
   
@@ -66,36 +90,34 @@ function initializeHeader() {
 
 // Banner slider functionality
 function initializeSliders() {
-  // Homepage banner slider
   const bannerSlides = document.querySelectorAll('.banner-slide');
-  if (bannerSlides.length > 0) {
+  if (bannerSlides.length > 1) {
     startBannerSlider(bannerSlides);
   }
 
-  // Signature designs slider
   const sliderSlides = document.querySelectorAll('.slider-slide');
-  if (sliderSlides.length > 0) {
+  if (sliderSlides.length > 1) {
     startSignatureSlider(sliderSlides);
   }
 }
 
 function startBannerSlider(slides) {
-  if (slides.length <= 1) return;
-  
-  slideInterval = setInterval(() => {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
+  if (!slides || slides.length <= 1) return;
+  let idx = 0;
+  setInterval(() => {
+    if (slides[idx]) slides[idx].classList.remove('active');
+    idx = (idx + 1) % slides.length;
+    if (slides[idx]) slides[idx].classList.add('active');
   }, 5000);
 }
 
 function startSignatureSlider(slides) {
-  if (slides.length <= 1) return;
-  
-  slideInterval = setInterval(() => {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
+  if (!slides || slides.length <= 1) return;
+  let idx = 0;
+  setInterval(() => {
+    if (slides[idx]) slides[idx].classList.remove('active');
+    idx = (idx + 1) % slides.length;
+    if (slides[idx]) slides[idx].classList.add('active');
   }, 4000);
 }
 
@@ -147,33 +169,97 @@ function createProductCard(product) {
   return card;
 }
 
-// Product interactions (wishlist and bag)
+// Product interactions (wishlist, bag, and card click to product.html detailed view)
 function initializeProductInteractions() {
-  // Wishlist functionality
   document.addEventListener('click', function(e) {
+    // 1. Wishlist button handler
     if (e.target.classList.contains('wishlist') || e.target.closest('.wishlist')) {
       e.preventDefault();
       e.stopPropagation();
       const button = e.target.classList.contains('wishlist') ? e.target : e.target.closest('.wishlist');
       const productId = button.getAttribute('data-id');
-      const product = PRODUCTS.find(p => p.id === productId);
+      let product = PRODUCTS.find(p => p.id === productId);
       
-      if (product) {
-        toggleWishlist(product, button);
+      if (!product) {
+        const card = button.closest('.luxury-product-card');
+        const bagBtn = card ? card.querySelector('.add-to-bag-btn') : null;
+        const name = bagBtn ? bagBtn.getAttribute('data-name') : (card ? card.querySelector('.product-title')?.textContent.trim() : 'Luxury Item');
+        const price = bagBtn ? parseInt(bagBtn.getAttribute('data-price')) : (card ? parseInt(card.querySelector('.product-price')?.textContent.replace(/[₹,]/g, '')) : 10000);
+        const img = bagBtn ? bagBtn.getAttribute('data-img') : (card ? card.querySelector('.product-image')?.getAttribute('src') : 'assets/explore 1.jpg');
+        
+        product = {
+          id: productId || 'wishlist-' + Date.now(),
+          name: name || 'Couture Design',
+          price: price || 10000,
+          img: img || 'assets/explore 1.jpg',
+          desc: 'Exclusive luxury Indian couture design'
+        };
       }
+      
+      toggleWishlist(product, button);
+      return;
     }
 
-    // Add to bag functionality
-    if (e.target.classList.contains('add-to-bag-btn') || e.target.classList.contains('bag')) {
+    // 2. Add to bag button handler
+    if (e.target.classList.contains('add-to-bag-btn') || e.target.classList.contains('bag') || e.target.closest('.bag')) {
       e.preventDefault();
       e.stopPropagation();
-      const button = e.target.classList.contains('add-to-bag-btn') ? e.target : e.target.closest('.bag');
+      const button = e.target.classList.contains('add-to-bag-btn') 
+        ? e.target 
+        : (e.target.classList.contains('bag') ? e.target : e.target.closest('.bag'));
+        
       const productId = button.getAttribute('data-id');
-      const product = PRODUCTS.find(p => p.id === productId);
+      let product = PRODUCTS.find(p => p.id === productId);
       
-      if (product) {
-        addToBag(product);
+      if (!product) {
+        const card = button.closest('.luxury-product-card');
+        const name = button.getAttribute('data-name') || (card ? card.querySelector('.product-title')?.textContent.trim() : 'Luxury Item');
+        const price = parseInt(button.getAttribute('data-price')) || (card ? parseInt(card.querySelector('.product-price')?.textContent.replace(/[₹,]/g, '')) : 10000);
+        const img = button.getAttribute('data-img') || (card ? card.querySelector('.product-image')?.getAttribute('src') : 'assets/explore 1.jpg');
+        
+        product = {
+          id: productId || 'bag-' + Date.now(),
+          name: name || 'Couture Design',
+          price: price || 10000,
+          img: img || 'assets/explore 1.jpg',
+          desc: 'Exclusive luxury Indian couture design'
+        };
       }
+      
+      addToBag(product);
+      return;
+    }
+
+    // 3. Card click handler (Open Detailed Product View)
+    const card = e.target.closest('.luxury-product-card');
+    if (card) {
+      const cardId = card.getAttribute('data-product-id');
+      const bagBtn = card.querySelector('.add-to-bag-btn');
+      const btnId = bagBtn ? bagBtn.getAttribute('data-id') : null;
+      const btnName = bagBtn ? bagBtn.getAttribute('data-name') : null;
+      const btnPrice = bagBtn ? bagBtn.getAttribute('data-price') : null;
+      const btnImg = bagBtn ? bagBtn.getAttribute('data-img') : null;
+
+      const imgEl = card.querySelector('.product-image');
+      const titleEl = card.querySelector('.product-title');
+      const priceEl = card.querySelector('.product-price');
+
+      const productId = cardId || btnId || 'product-' + Date.now();
+      let product = PRODUCTS.find(p => p.id === productId || (p.name && p.name.toLowerCase() === (btnName || (titleEl ? titleEl.textContent.trim() : '')).toLowerCase()));
+
+      let productUrl = '';
+      if (product) {
+        productUrl = `product.html?id=${product.id}&name=${encodeURIComponent(product.name)}&price=${product.price}&img=${encodeURIComponent(product.img)}&desc=${encodeURIComponent(product.desc)}`;
+      } else {
+        const pName = btnName || (titleEl ? titleEl.textContent.trim() : 'Luxury Couture Design');
+        const pPrice = btnPrice || (priceEl ? priceEl.textContent.replace(/[₹,]/g, '').trim() : '10000');
+        const pImg = btnImg || (imgEl ? imgEl.getAttribute('src') : 'assets/explore 1.jpg');
+        const pDesc = `Crafted from premium-quality fabric with a timeless silhouette. Designed for comfort and sophistication, ${pName.toLowerCase()} is perfect for parties, weddings, evening events, and festive occasions.`;
+        
+        productUrl = `product.html?id=${productId}&name=${encodeURIComponent(pName)}&price=${pPrice}&img=${encodeURIComponent(pImg)}&desc=${encodeURIComponent(pDesc)}`;
+      }
+
+      window.location.href = productUrl;
     }
   });
 }

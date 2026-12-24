@@ -965,13 +965,16 @@ section, header, main, footer {
 }
 
 .luxury-product-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   background: var(--pure-white);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 20px var(--shadow);
   transition: all 0.4s ease;
   position: relative;
-  group: hover;
+  cursor: pointer;
 }
 
 .luxury-product-card:hover {
