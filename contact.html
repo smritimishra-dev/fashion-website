@@ -14,10 +14,6 @@
       <div aria-hidden="true"></div>
       <div class="brand" aria-label="Brand">HOUSE OF REKHA</div>
       <div class="tools">
-        <label class="search" aria-label="Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="search" placeholder="Search" aria-label="Search input"/>
-        </label>
         <a class="icon-btn" href="wishlist.html" title="Wishlist" aria-label="Wishlist">
           <i class="fa-regular fa-heart"></i>
         </a>
@@ -36,165 +32,185 @@
       <a href="new_in.html">New In</a>
       <a href="signature_designs.html">Signature Designs</a>
       <a href="book_now.html">Book Now</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
     </nav>
   </header>
+  <script src="layout.js"></script>
 
-  <!-- Contact Content -->
-  <section style="padding: 80px 20px; min-height: 80vh;">
-    <div style="text-align: center; margin-bottom: 60px;">
-      <h1 style="font-size: 3rem; color: var(--primary-black); margin-bottom: 20px;">Contact Us</h1>
-      <p style="font-size: 1.2rem; color: var(--text-gray);">Get in touch with our fashion experts</p>
+  <main class="site-main page-section">
+    <div class="page-intro">
+      <h1>Contact Us</h1>
+      <p>Questions about a design, a fitting or an order</p>
     </div>
 
-    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
-      <!-- Contact Form -->
-      <div style="background: var(--pure-white); border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px var(--shadow);">
-        <h2 style="font-size: 1.8rem; margin-bottom: 30px; color: var(--primary-black);">Send us a Message</h2>
+    <div class="contact-grid">
+      <div class="panel">
         <form id="contactForm">
-          <div style="margin-bottom: 20px;">
-            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--primary-black);">Name *</label>
-            <input type="text" id="contactName" required style="width: 100%; padding: 12px; border: 1px solid var(--medium-gray); border-radius: 8px; font-size: 1rem;">
+          <h2>Write a Message</h2>
+          <p class="demo-note">This is a demo store. Your message is saved only in this browser and is not sent to anyone.</p>
+
+          <div class="form-field">
+            <label for="contactName">Name *</label>
+            <input type="text" id="contactName" autocomplete="name" pattern=".*\S.*" title="Please enter your name" required>
           </div>
-          <div style="margin-bottom: 20px;">
-            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--primary-black);">Email *</label>
-            <input type="email" id="contactEmail" required style="width: 100%; padding: 12px; border: 1px solid var(--medium-gray); border-radius: 8px; font-size: 1rem;">
+          <div class="form-field">
+            <label for="contactEmail">Email *</label>
+            <input type="email" id="contactEmail" autocomplete="email" required>
           </div>
-          <div style="margin-bottom: 20px;">
-            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--primary-black);">Subject *</label>
-            <input type="text" id="contactSubject" required style="width: 100%; padding: 12px; border: 1px solid var(--medium-gray); border-radius: 8px; font-size: 1rem;">
+          <div class="form-field">
+            <label for="contactSubject">Subject *</label>
+            <input type="text" id="contactSubject" pattern=".*\S.*" title="Please enter a subject" required>
           </div>
-          <div style="margin-bottom: 30px;">
-            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--primary-black);">Message *</label>
-            <textarea id="contactMessage" rows="5" required style="width: 100%; padding: 12px; border: 1px solid var(--medium-gray); border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
+          <div class="form-field">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" rows="5" required></textarea>
           </div>
-          <button type="submit" class="add-to-bag-btn" style="width: 100%; font-size: 1.1rem; padding: 15px;">Send Message</button>
+
+          <button type="submit" class="add-to-bag-btn form-submit">Save Message</button>
+          <p id="contactError" class="form-error" role="alert" hidden></p>
         </form>
+
+        <div id="contactConfirmation" class="confirmation" hidden>
+          <h2 tabindex="-1">Message saved in this browser</h2>
+          <p class="demo-note">This is a demo store. Nothing was sent, and nobody will reply. Your message is stored only in this browser.</p>
+          <dl class="detail-list">
+            <div><dt>Name</dt><dd id="savedName"></dd></div>
+            <div><dt>Subject</dt><dd id="savedSubject"></dd></div>
+          </dl>
+          <button type="button" id="newMessage" class="add-to-bag-btn form-submit">Write Another Message</button>
+        </div>
       </div>
 
-      <!-- Contact Information -->
-      <div>
-        <!-- Contact Details -->
-        <div style="background: var(--pure-white); border-radius: 16px; padding: 40px; margin-bottom: 30px; box-shadow: 0 4px 20px var(--shadow);">
-          <h2 style="font-size: 1.8rem; margin-bottom: 30px; color: var(--primary-black);">Get in Touch</h2>
-          
-          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
-            <div style="width: 50px; height: 50px; background: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-black); font-size: 1.2rem;">
-              <i class="fa-solid fa-map-marker-alt"></i>
-            </div>
-            <div>
-              <h3 style="margin-bottom: 5px; color: var(--primary-black);">Address</h3>
-              <p style="color: var(--text-gray);">123 Fashion Street<br>Designer District<br>Mumbai, Maharashtra 400001</p>
-            </div>
-          </div>
+      <div class="panel">
+        <h2>Get in Touch</h2>
+        <p class="demo-note">Sample contact details for this demo store.</p>
 
-          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
-            <div style="width: 50px; height: 50px; background: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-black); font-size: 1.2rem;">
-              <i class="fa-solid fa-phone"></i>
-            </div>
-            <div>
-              <h3 style="margin-bottom: 5px; color: var(--primary-black);">Phone</h3>
-              <p style="color: var(--text-gray);">+91 98765 43210<br>+91 87654 32109</p>
-            </div>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
-            <div style="width: 50px; height: 50px; background: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-black); font-size: 1.2rem;">
-              <i class="fa-solid fa-envelope"></i>
-            </div>
-            <div>
-              <h3 style="margin-bottom: 5px; color: var(--primary-black);">Email</h3>
-              <p style="color: var(--text-gray);">info@houseofrekha.com<br>orders@houseofrekha.com</p>
-            </div>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 15px;">
-            <div style="width: 50px; height: 50px; background: var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-black); font-size: 1.2rem;">
-              <i class="fa-solid fa-clock"></i>
-            </div>
-            <div>
-              <h3 style="margin-bottom: 5px; color: var(--primary-black);">Business Hours</h3>
-              <p style="color: var(--text-gray);">Mon - Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM<br>Sun: By Appointment</p>
-            </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h3>Address</h3>
+            <p>123 Fashion Street<br>Designer District<br>Mumbai, Maharashtra 400001</p>
           </div>
         </div>
 
-        <!-- Google Maps -->
-        <div style="background: var(--pure-white); border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px var(--shadow);">
-          <h2 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--primary-black);">Find Us</h2>
-          <div style="width: 100%; height: 300px; background: var(--light-gray); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-gray);">
-            <div style="text-align: center;">
-              <i class="fa-solid fa-map" style="font-size: 3rem; margin-bottom: 15px; color: var(--accent-gold);"></i>
-              <p>Google Maps Integration</p>
-              <p style="font-size: 0.9rem;">123 Fashion Street, Designer District, Mumbai</p>
-            </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h3>Phone</h3>
+            <p>+91 98765 43210<br>+91 87654 32109</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h3>Email</h3>
+            <p>info@houseofrekha.com<br>orders@houseofrekha.com</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h3>Business Hours</h3>
+            <p>Mon - Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM<br>Sun: By Appointment</p>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="luxury-footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>The Company</h3>
+        <ul>
+          <li><a href="about_us.html">About Us</a></li>
+          <li><a href="sustainability.html">Sustainability</a></li>
+          <li><a href="couture_process.html">Couture Process</a></li>
+          <li><a href="career.html">Career</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Need Help</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="book_now.html">Book an Appointment</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="FAQ.html">FAQs</a></li>
+          <li><a href="stockist.html">Stockist</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="privacy.html">Privacy &amp; Cookies</a></li>
+          <li><a href="fees_pay.html">Fees and Payment</a></li>
+          <li><a href="terms.html">Terms and Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="copyright">© House of Rekha. All Rights Reserved.</p>
+  </footer>
 
   <script>
-    // Contact form functionality
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const formData = {
-        name: document.getElementById('contactName').value,
-        email: document.getElementById('contactEmail').value,
-        subject: document.getElementById('contactSubject').value,
-        message: document.getElementById('contactMessage').value,
-        submittedAt: new Date().toISOString()
-      };
-      
-      // Store contact message in localStorage
-      const messages = JSON.parse(localStorage.getItem('contactMessages')) || [];
-      messages.push(formData);
-      localStorage.setItem('contactMessages', JSON.stringify(messages));
-      
-      // Show confirmation
-      showContactConfirmation();
-      
-      // Reset form
-      this.reset();
-    });
-    
-    function showContactConfirmation() {
-      const confirmation = document.createElement('div');
-      confirmation.style.cssText = `
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: var(--pure-white);
-        padding: 40px;
-        border-radius: 16px;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-        z-index: 10000;
-        max-width: 500px;
-        width: 90%;
-        text-align: center;
-      `;
-      
-      confirmation.innerHTML = `
-        <div style="font-size: 3rem; color: var(--accent-gold); margin-bottom: 20px;">✓</div>
-        <h2 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--primary-black);">Message Sent!</h2>
-        <p style="color: var(--text-gray); margin-bottom: 30px;">
-          Thank you for contacting us! We'll get back to you within 24 hours.
-        </p>
-        <button onclick="this.parentElement.remove()" style="background: var(--accent-gold); color: var(--primary-black); border: none; padding: 12px 30px; border-radius: 8px; font-weight: 600; cursor: pointer;">Close</button>
-      `;
-      
-      document.body.appendChild(confirmation);
-      
-      // Auto remove after 5 seconds
-      setTimeout(() => {
-        if (confirmation.parentElement) {
-          confirmation.remove();
+    (function () {
+      const STORAGE_KEY = 'contactMessages';
+      const form = document.getElementById('contactForm');
+      const error = document.getElementById('contactError');
+      const confirmation = document.getElementById('contactConfirmation');
+      const field = (id) => document.getElementById(id);
+
+      function saveMessage(message) {
+        let messages = [];
+        try {
+          messages = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        } catch (e) {
+          // Unreadable data: start a new list
         }
-      }, 5000);
-    }
+        if (!Array.isArray(messages)) messages = [];
+        messages.push(message);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        error.hidden = true;
+
+        const message = {
+          name: field('contactName').value.trim(),
+          email: field('contactEmail').value.trim(),
+          subject: field('contactSubject').value.trim(),
+          message: field('contactMessage').value.trim(),
+          submittedAt: new Date().toISOString()
+        };
+
+        try {
+          saveMessage(message);
+        } catch (e) {
+          error.textContent = 'Your message could not be saved, because this browser does not allow storage.';
+          error.hidden = false;
+          return;
+        }
+
+        field('savedName').textContent = message.name;
+        field('savedSubject').textContent = message.subject;
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.querySelector('h2').focus();
+        form.reset();
+      });
+
+      field('newMessage').addEventListener('click', () => {
+        confirmation.hidden = true;
+        form.hidden = false;
+        field('contactName').focus();
+      });
+    })();
   </script>
 </body>
 </html>
-
