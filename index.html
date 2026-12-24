@@ -5,10 +5,177 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>House of Rekha</title>
 
-  <!-- keep your existing stylesheet -->
   <link rel="stylesheet" href="style.css">
-  <!-- Font Awesome (if used) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+  /* Full-screen banner slider, used only on this page */
+  .hero-slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+    display: block;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hero-slider .slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-slider .slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 35%; /* shift focal point slightly down so faces/subjects aren't cut off */
+    background-repeat: no-repeat;
+    opacity: 0;
+    visibility: hidden; /* keeps links of hidden slides out of the tab order */
+    transition: opacity 1s ease-in-out, visibility 1s;
+    will-change: opacity;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: clamp(24px, 6vw, 80px); /* responsive inner padding so content doesn't touch edges */
+    box-sizing: border-box;
+    min-height: 420px; /* avoid extremely short slides */
+  }
+
+  .hero-slider .slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+  }
+
+  /* subtle overlay to improve text contrast */
+  .slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+  }
+
+  /* Content container */
+  .slide-inner {
+    position: relative;
+    max-width: 720px;
+    color: #fff;
+    z-index: 3;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.45);
+  }
+
+  /* Elegant typography with responsive scaling */
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4.8vw, 56px);
+    line-height: 1.02;
+    margin: 0 0 12px 0;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+  }
+
+  .slide-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(14px, 1.6vw, 18px);
+    color: rgba(255,255,255,0.92);
+    margin: 0 0 20px 0;
+    max-width: 48ch;
+  }
+
+  /* CTA button */
+  .slide-cta {
+    display: inline-block;
+    background: rgba(255,255,255,0.95);
+    color: #111;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: background .05s ease, transform .08s ease, opacity .08s ease;
+
+  }
+  .slide-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.18);
+  }
+
+  /* Navigation arrows */
+  .hero-nav { position: absolute; left: 0; right: 0; top: 50%; z-index: 5; pointer-events: none; }
+  .hero-btn {
+    pointer-events: auto;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 8px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    cursor: pointer;
+    transition: background .05s ease, transform .08s ease, opacity .08s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .hero-btn:hover { background: rgba(0,0,0,0.7); }
+
+  /* Position left/right arrows */
+  .hero-prev { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); }
+  .hero-next { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); }
+
+  /* Dots */
+  .hero-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    z-index: 6;
+  }
+  .hero-dots button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .hero-dots button::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+    transition: background .05s ease, transform .08s ease;
+  }
+  .hero-dots button.active::before { background: rgba(255,255,255,0.96); transform: scale(1.15); }
+  .hero-slider :focus-visible { outline-color: #fff; }
+
+  /* Responsive layout adjustments */
+  @media (max-width: 900px) {
+    .slide-inner { text-align: center; }
+    .hero-btn { width: 44px; height: 44px; font-size: 20px; }
+    .hero-prev { left: 8px; }
+    .hero-next { right: 8px; }
+    .hero-slider .slide { justify-content: center; padding: 24px 64px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-slider { min-height: 420px; height: 76vh; }
+    .slide-title { font-size: clamp(20px, 6.5vw, 34px); }
+    .slide-sub { font-size: 13px; }
+    .slide-cta { padding: 10px 16px; font-size: 14px; }
+  }
+  </style>
 </head>
 <body>
 
@@ -18,10 +185,6 @@
       <div aria-hidden="true"></div>
       <div class="brand" aria-label="Brand">HOUSE OF REKHA</div>
       <div class="tools">
-        <label class="search" aria-label="Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="search" placeholder="Search" aria-label="Search input"/>
-        </label>
         <a class="icon-btn" href="wishlist.html" title="Wishlist" aria-label="Wishlist">
           <i class="fa-regular fa-heart"></i>
         </a>
@@ -35,7 +198,7 @@
     </div>
 
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="index.html" class="active">Home</a>
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="explore.html">Explore Designs</a>
       <a href="new_in.html">New In</a>
       <a href="signature_designs.html">Signature Designs</a>
@@ -43,405 +206,197 @@
       <a href="contact.html">Contact</a>
     </nav>
   </header>
+  <script src="layout.js"></script>
 
   <!-- Make the main content stretch to fill available space -->
   <main class="site-main">
-    <!-- Hero Video Section -->
-    <div style="padding:24px;">
-      <video src="assets/main1.mp4" autoplay loop muted
-             style="display:block; width:100%; height:auto; margin:0; border-radius:16px; object-fit:cover;">
+    <h1 class="visually-hidden">House of Rekha</h1>
+
+    <!-- Hero video: the script below starts it, unless the visitor prefers less motion or data -->
+    <div class="home-video">
+      <video src="assets/main1.mp4" width="1900" height="1000" muted loop playsinline controls preload="metadata"
+             aria-label="House of Rekha designs worn by models">
         Your browser does not support the video tag.
       </video>
     </div>
 
-    
     <!-- Row of 4 photos -->
-    <div style="display: flex; gap: 24px; padding: 24px 24px 0 24px; justify-content: center; flex-wrap: wrap;">
-      <a href="product.html?id=anarkali-kurti&name=Anarkali%20Kurti&price=10000&img=assets%2Fexplore%201.jpg" style="flex:1; max-width:300px;"><img src="assets/explore 1.jpg" alt="Anarkali Kurti" style="width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; cursor:pointer;"></a>
-      <a href="product.html?id=jacket-lehenga&name=Jacket%20Lehenga%20Set&price=45000&img=assets%2Fexplore%202.jpg" style="flex:1; max-width:300px;"><img src="assets/explore 2.jpg" alt="Jacket Lehenga Set" style="width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; cursor:pointer;"></a>
-      <a href="product.html?id=lehenga-choli&name=Lehenga%20Choli&price=25000&img=assets%2Fexplore%203.jpg" style="flex:1; max-width:300px;"><img src="assets/explore 3.jpg" alt="Lehenga Choli" style="width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; cursor:pointer;"></a>
-      <a href="product.html?id=bridal-sarees&name=Bridal%20Sarees&price=18000&img=assets%2Fexplore%204.jpg" style="flex:1; max-width:300px;"><img src="assets/explore 4.jpg" alt="Bridal Sarees" style="width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:12px; cursor:pointer;"></a>
+    <div class="home-gallery">
+      <a href="product.html?id=anarkali-kurti&name=Anarkali%20Kurti&price=10000&img=assets%2Fexplore%201.jpg"><img src="assets/explore 1.jpg" alt="Anarkali Kurti"></a>
+      <a href="product.html?id=jacket-lehenga&name=Jacket%20Lehenga%20Set&price=45000&img=assets%2Fexplore%202.jpg"><img src="assets/explore 2.jpg" alt="Jacket Lehenga Set"></a>
+      <a href="product.html?id=lehenga-choli&name=Lehenga%20Choli&price=25000&img=assets%2Fexplore%203.jpg"><img src="assets/explore 3.jpg" alt="Lehenga Choli"></a>
+      <a href="product.html?id=bridal-sarees&name=Bridal%20Sarees&price=18000&img=assets%2Fexplore%204.jpg"><img src="assets/explore 4.jpg" alt="Bridal Sarees"></a>
     </div>
 
     <!-- Landing Section -->
     <section id="home" class="hero">
-      <p>Elegant tailoring & modern fashion design, stitched with love.</p>
-      <a href="explore.html">
-        <button>Explore Designs</button>
-      </a>
+      <p>Elegant tailoring &amp; modern fashion design, stitched with love.</p>
+      <a class="hero-cta" href="explore.html">Explore Designs</a>
     </section>
-<!-- Luxury Banner Slider -->
+
+    <!-- Banner slider -->
     <section class="hero-slider" aria-label="Homepage hero slideshow">
-  <div class="slides" role="list">
-    <article class="slide active" role="listitem" style="background-image: url('assets/sig-21.jpg');">
-      <div class="slide-overlay"></div>
-      <div class="slide-inner">
-        <h2 class="slide-title">Elegant Couture</h2>
-        <p class="slide-sub">Discover our exclusive collection of handcrafted luxury fashion</p>
-        <a class="slide-cta" href="explore.html">Shop the Collection</a>
+      <div class="slides" role="list">
+        <article class="slide active" role="listitem" style="background-image: url('assets/sig-21.jpg');">
+          <div class="slide-overlay"></div>
+          <div class="slide-inner">
+            <h2 class="slide-title">Elegant Couture</h2>
+            <p class="slide-sub">Discover our exclusive collection of handcrafted luxury fashion</p>
+            <a class="slide-cta" href="explore.html">Shop the Collection</a>
+          </div>
+        </article>
+
+        <article class="slide" role="listitem" style="background-image: url('assets/sig-23.jpg');">
+          <div class="slide-overlay"></div>
+          <div class="slide-inner">
+            <h2 class="slide-title">Signature Designs</h2>
+            <p class="slide-sub">Experience the artistry of our most iconic creations</p>
+            <a class="slide-cta" href="signature_designs.html">Explore</a>
+          </div>
+        </article>
+
+        <article class="slide" role="listitem" style="background-image: url('assets/sig-24.jpg');">
+          <div class="slide-overlay"></div>
+          <div class="slide-inner">
+            <h2 class="slide-title">New Collection</h2>
+            <p class="slide-sub">Be the first to discover our latest arrivals</p>
+            <a class="slide-cta" href="new_in.html">View New In</a>
+          </div>
+        </article>
       </div>
-    </article>
 
-    <article class="slide" role="listitem" style="background-image: url('assets/sig-23.jpg');">
-      <div class="slide-overlay"></div>
-      <div class="slide-inner">
-        <h2 class="slide-title">Signature Designs</h2>
-        <p class="slide-sub">Experience the artistry of our most iconic creations</p>
-        <a class="slide-cta" href="signature_designs.html">Explore</a>
+      <div class="hero-nav">
+        <button class="hero-btn hero-prev" aria-label="Previous slide">‹</button>
+        <button class="hero-btn hero-next" aria-label="Next slide">›</button>
       </div>
-    </article>
 
-    <article class="slide" role="listitem" style="background-image: url('assets/sig-24.jpg');">
-      <div class="slide-overlay"></div>
-      <div class="slide-inner">
-        <h2 class="slide-title">New Collection</h2>
-        <p class="slide-sub">Be the first to discover our latest arrivals</p>
-        <a class="slide-cta" href="new_in.html">View New In</a>
-      </div>
-    </article>
-  </div>
+      <div class="hero-dots" role="group" aria-label="Slide navigation"></div>
+    </section>
+  </main>
 
-  <div class="hero-nav">
-    <button class="hero-btn hero-prev" aria-label="Previous slide">‹</button>
-    <button class="hero-btn hero-next" aria-label="Next slide">›</button>
-  </div>
-
-  <div class="hero-dots" role="tablist" aria-label="Slide navigation"></div>
-</section>
-
-<style>
-/* Full-screen hero slider (insert into index.html or move to style.css) */
-.hero-slider {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  min-height: 520px;
-  overflow: hidden;
-  display: block;
-  box-sizing: border-box;
-  font-family: 'Playfair Display', serif;
-}
-
-.hero-slider .slides {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-slider .slide {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center 35%; /* shift focal point slightly down so faces/subjects aren't cut off */
-  background-repeat: no-repeat;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
-  will-change: opacity;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: clamp(24px, 6vw, 80px); /* responsive inner padding so content doesn't touch edges */
-  box-sizing: border-box;
-  min-height: 420px; /* avoid extremely short slides */
-}
-
-.hero-slider .slide.active {
-  opacity: 1;
-  z-index: 2;
-}
-
-/* subtle overlay to improve text contrast */
-.slide-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.55) 100%);
-  pointer-events: none;
-}
-
-/* Content container */
-.slide-inner {
-  position: relative;
-  max-width: 720px;
-  color: #fff;
-  z-index: 3;
-  text-shadow: 0 6px 24px rgba(0,0,0,0.45);
-}
-
-/* Elegant typography with responsive scaling */
-.slide-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(28px, 4.8vw, 56px);
-  line-height: 1.02;
-  margin: 0 0 12px 0;
-  letter-spacing: 0.6px;
-  font-weight: 700;
-}
-
-.slide-sub {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(14px, 1.6vw, 18px);
-  color: rgba(255,255,255,0.92);
-  margin: 0 0 20px 0;
-  max-width: 48ch;
-}
-
-/* CTA button */
-.slide-cta {
-  display: inline-block;
-  background: rgba(255,255,255,0.95);
-  color: #111;
-  padding: 12px 22px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  transition: background .05s ease, transform .08s ease, opacity .08s ease;
-
-}
-.slide-cta:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 26px rgba(0,0,0,0.18);
-}
-
-/* Navigation arrows */
-.hero-nav { position: absolute; inset: auto 24px 24px auto; top: 50%; transform: translateY(-50%); z-index: 5; pointer-events: none; }
-.hero-btn {
-  pointer-events: auto;
-  background: rgba(0,0,0,0.45);
-  color: #fff;
-  border: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  margin: 8px 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  cursor: pointer;
- transition: background .05s ease, transform .08s ease, opacity .08s ease;
-
-  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-}
-.hero-btn:hover { background: rgba(0,0,0,0.7); transform: translateY(-2px); }
-
-/* Position left/right arrows */
-.hero-prev { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); }
-.hero-next { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); }
-
-/* Dots */
-.hero-dots {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-  z-index: 6;
-}
-.hero-dots button {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.45);
-  border: none;
-  cursor: pointer;
-  transition: background .05s ease, transform .08s ease, opacity .08s ease;
-
-}
-.hero-dots button.active { background: rgba(255,255,255,0.96); transform: scale(1.15); }
-
-/* Responsive layout adjustments */
-@media (max-width: 900px) {
-  .slide-inner { max-width: 90%; margin: 0 auto; text-align: center; }
-  .hero-prev, .hero-next { width: 40px; height: 40px; font-size: 20px; }
-  .hero-nav { left: 12px; right: 12px; }
-  .slide { justify-content: center; padding: 4vw; }
-}
-
-@media (max-width: 480px) {
-  .hero-slider { min-height: 420px; height: 76vh; }
-  .slide-title { font-size: clamp(20px, 6.5vw, 34px); }
-  .slide-sub { font-size: 13px; }
-  .slide-cta { padding: 10px 16px; font-size: 14px; }
-}
-</style>
-
-<script>
-/* Minimal JS slider: fade transitions, auto-play, controls, pause on hover */
-(function () {
-  const slider = document.querySelector('.hero-slider');
-  if (!slider) return;
-
-  const slides = Array.from(slider.querySelectorAll('.slide'));
-  const prevBtn = slider.querySelector('.hero-prev');
-  const nextBtn = slider.querySelector('.hero-next');
-  const dotsContainer = slider.querySelector('.hero-dots');
-  const AUTO_MS = 5000;
-  let current = 0;
-  let timer = null;
-
-  // create dots
-  slides.forEach((_, i) => {
-    const btn = document.createElement('button');
-    btn.setAttribute('aria-label', `Go to slide ${i + 1}`);
-    btn.addEventListener('click', () => goTo(i, true));
-    dotsContainer.appendChild(btn);
-  });
-  const dots = Array.from(dotsContainer.children);
-  function updateDots() {
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
-  }
-
-  function showSlide(index) {
-    slides.forEach((s, i) => s.classList.toggle('active', i === index));
-    current = index;
-    updateDots();
-  }
-
-  function goTo(index, user = false) {
-    const nextIndex = (index + slides.length) % slides.length;
-    showSlide(nextIndex);
-    if (user) restartAuto();
-  }
-
-  function next() { goTo(current + 1); }
-  function prev() { goTo(current - 1); }
-
-  function startAuto() {
-    stopAuto();
-    timer = setInterval(next, AUTO_MS);
-  }
-  function stopAuto() {
-    if (timer) { clearInterval(timer); timer = null; }
-  }
-  function restartAuto() { stopAuto(); startAuto(); }
-
-  // event listeners
-  if (nextBtn) nextBtn.addEventListener('click', () => { next(); restartAuto(); });
-  if (prevBtn) prevBtn.addEventListener('click', () => { prev(); restartAuto(); });
-
-  slider.addEventListener('mouseenter', stopAuto);
-  slider.addEventListener('mouseleave', startAuto);
-  slider.addEventListener('focusin', stopAuto);
-  slider.addEventListener('focusout', startAuto);
-
-  // init
-  showSlide(0);
-  startAuto();
-
-  // keep visuals stable on resize
-  window.addEventListener('resize', () => {
-    // no layout recalculation needed for this simple fade slider
-  }, { passive: true });
-})();
-</script>
-
-  <!-- Footer stays after main -->
+  <!-- Footer -->
   <footer class="luxury-footer">
     <div class="footer-container">
       <div class="footer-column">
         <h3>The Company</h3>
         <ul>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Press</a></li>
-          <li><a href="#">Sustainability</a></li>
-          <li><a href="#">Couture Process</a></li>
-          <li><a href="#">Runways</a></li>
-          <li><a href="#">Associations</a></li>
-          <li><a href="#">Career</a></li>
+          <li><a href="about_us.html">About Us</a></li>
+          <li><a href="sustainability.html">Sustainability</a></li>
+          <li><a href="couture_process.html">Couture Process</a></li>
+          <li><a href="career.html">Career</a></li>
         </ul>
       </div>
 
       <div class="footer-column">
         <h3>Need Help</h3>
         <ul>
-          <li><a href="#">Contact Us</a></li>
-          <li><a href="#">Book an Appointment</a></li>
-          <li><a href="#">Shipping</a></li>
-          <li><a href="#">FAQ's</a></li>
-          <li><a href="#">Stockist</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="book_now.html">Book an Appointment</a></li>
+          <li><a href="shipping.html">Shipping</a></li>
+          <li><a href="FAQ.html">FAQs</a></li>
+          <li><a href="stockist.html">Stockist</a></li>
         </ul>
       </div>
 
       <div class="footer-column">
         <h3>Legal</h3>
         <ul>
-          <li><a href="#">Privacy & Cookies</a></li>
-          <li><a href="#">Fees and Payment</a></li>
-          <li><a href="#">Terms and Conditions</a></li>
+          <li><a href="privacy.html">Privacy &amp; Cookies</a></li>
+          <li><a href="fees_pay.html">Fees and Payment</a></li>
+          <li><a href="terms.html">Terms and Conditions</a></li>
         </ul>
       </div>
-
-      <div class="footer-column">
-        <h3>Newsletter</h3>
-        <div class="newsletter">
-          <input type="email" placeholder="Your email">
-          <button>→</button>
-        </div>
-      </div>
-
-      <div class="footer-column">
-        <h3>Store Locator</h3>
-        <div class="newsletter">
-          <input type="text" placeholder="Enter location">
-          <button>→</button>
-        </div>
-      </div>
     </div>
 
-    <!-- Bottom Section -->
-    <div class="footer-bottom">
-      <select>
-        <option>INR India</option>
-        <option>USD United States</option>
-        <option>EUR Europe</option>
-      </select>
-
-      <div class="social-icons">
-        <a href="#"><i class="fab fa-facebook"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="#"><i class="fab fa-youtube"></i></a>
-        <a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-pinterest"></i></a>
-      </div>
-    </div>
-
-    <p class="copyright">© Your Brand. All Rights Reserved.</p>
+    <p class="copyright">© House of Rekha. All Rights Reserved.</p>
   </footer>
 
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
   <script>
-    // Smooth scroll behavior
-    document.documentElement.style.scrollBehavior = 'smooth';
+  /* Home video: plays by itself only if the visitor accepts motion and data use */
+  (function () {
+    const video = document.querySelector('.home-video video');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
 
-    // Header shrink on scroll
-    const header = document.getElementById('siteHeader');
-    const shrinkThreshold = 12;
-
-    const onScroll = () => {
-      if (window.scrollY > shrinkThreshold) {
-        header.classList.add('is-shrunk');
-      } else {
-        header.classList.remove('is-shrunk');
+    function update() {
+      if (reducedMotion.matches || saveData) {
+        video.pause();
+        video.controls = true;
+        return;
       }
-    };
-    
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll(); // Check initial state
+      video.controls = false;
+      video.play().catch(() => { video.controls = true; });
+    }
 
-    // Ensure smooth scroll works for navigation links
-    document.querySelectorAll('.header-nav a[href^="#"]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        const targetId = link.getAttribute('href');
-        const target = document.querySelector(targetId);
-        if (!target) return;
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+    reducedMotion.addEventListener('change', update);
+    update();
+  })();
+
+  /* Minimal JS slider: fade transitions, auto-play, controls, pause on hover */
+  (function () {
+    const slider = document.querySelector('.hero-slider');
+    if (!slider) return;
+
+    const slides = Array.from(slider.querySelectorAll('.slide'));
+    const prevBtn = slider.querySelector('.hero-prev');
+    const nextBtn = slider.querySelector('.hero-next');
+    const dotsContainer = slider.querySelector('.hero-dots');
+    const AUTO_MS = 5000;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer = null;
+
+    // create dots
+    slides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      btn.addEventListener('click', () => goTo(i, true));
+      dotsContainer.appendChild(btn);
     });
+    const dots = Array.from(dotsContainer.children);
+    function updateDots() {
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function showSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      current = index;
+      updateDots();
+    }
+
+    function goTo(index, user = false) {
+      const nextIndex = (index + slides.length) % slides.length;
+      showSlide(nextIndex);
+      if (user) restartAuto();
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function startAuto() {
+      stopAuto();
+      if (reducedMotion.matches) return;
+      timer = setInterval(next, AUTO_MS);
+    }
+    function stopAuto() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function restartAuto() { stopAuto(); startAuto(); }
+
+    // event listeners
+    if (nextBtn) nextBtn.addEventListener('click', () => { next(); restartAuto(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prev(); restartAuto(); });
+
+    slider.addEventListener('mouseenter', stopAuto);
+    slider.addEventListener('mouseleave', startAuto);
+    slider.addEventListener('focusin', stopAuto);
+    slider.addEventListener('focusout', startAuto);
+    reducedMotion.addEventListener('change', startAuto);
+
+    // init
+    showSlide(0);
+    startAuto();
+  })();
   </script>
 </body>
 </html>
