@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Signature Designs - House of Rekha</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* Import Google Fonts */
@@ -142,6 +143,7 @@
        position: relative !important;
        width: calc(100vw - 60px) !important;
        height: calc(100vh - 120px) !important;
+       flex-shrink: 0 !important; /* the page body is a flex column and would press it flat */
        overflow: hidden !important;
        background: #000 !important;
        display: block !important;
@@ -343,7 +345,7 @@
 
     .product-image {
       width: 100%;
-      height: 350px;
+      height: 100%;
       object-fit: cover;
       transition: transform 0.4s ease;
     }
@@ -525,7 +527,7 @@
         <div class="slide-content">
           <h1 class="slide-title">Signature Anarkali</h1>
           <p class="slide-subtitle">Our most iconic design, crafted with intricate embroidery and luxurious fabrics that define timeless elegance</p>
-          <button class="slide-btn">Explore Collection</button>
+          <button type="button" class="slide-btn">Explore Collection</button>
         </div>
       </div>
       
@@ -535,42 +537,42 @@
         <div class="slide-content">
           <h1 class="slide-title">Royal Lehenga</h1>
           <p class="slide-subtitle">Exquisite bridal wear that defines elegance and sophistication for your most special moments</p>
-          <button class="slide-btn">View Collection</button>
+          <button type="button" class="slide-btn">View Collection</button>
         </div>
       </div>
       
       <!-- Slide 3 -->
       <div class="slide">
-        <div class="slide-bg" style="background-image: url('assets/sig-23.jpg');"></div>
+        <div class="slide-bg" style="background-image: url('assets/red saree.jpg');"></div>
         <div class="slide-content">
           <h1 class="slide-title">Designer Sarees</h1>
           <p class="slide-subtitle">Handwoven masterpieces that celebrate the timeless beauty of Indian tradition and craftsmanship</p>
-          <button class="slide-btn">Discover More</button>
+          <button type="button" class="slide-btn">Discover More</button>
         </div>
       </div>
       
       <!-- Slide 4 -->
       <div class="slide">
-        <div class="slide-bg" style="background-image: url('assets/sig-23.jpg');"></div>
+        <div class="slide-bg" style="background-image: url('assets/sig-24.jpg');"></div>
         <div class="slide-content">
           <h1 class="slide-title">Indo-Western Fusion</h1>
           <p class="slide-subtitle">Contemporary designs that blend traditional craftsmanship with modern aesthetics for the global woman</p>
-          <button class="slide-btn">Shop Now</button>
+          <button type="button" class="slide-btn">Shop Now</button>
         </div>
       </div>
     </div>
     
     <!-- Navigation Dots -->
     <div class="slider-dots">
-      <span class="dot active" data-slide="0"></span>
-      <span class="dot" data-slide="1"></span>
-      <span class="dot" data-slide="2"></span>
-      <span class="dot" data-slide="3"></span>
+      <button type="button" class="dot active" aria-label="Show slide 1"></button>
+      <button type="button" class="dot" aria-label="Show slide 2"></button>
+      <button type="button" class="dot" aria-label="Show slide 3"></button>
+      <button type="button" class="dot" aria-label="Show slide 4"></button>
     </div>
     
     <!-- Navigation Arrows -->
-    <button class="slider-nav prev" id="prevBtn">‹</button>
-    <button class="slider-nav next" id="nextBtn">›</button>
+    <button type="button" class="slider-nav prev" id="prevBtn" aria-label="Previous slide">‹</button>
+    <button type="button" class="slider-nav next" id="nextBtn" aria-label="Next slide">›</button>
   </section>
 
   <!-- Signature Collection Grid -->
@@ -580,66 +582,8 @@
       <p style="font-size: 1.2rem; color: var(--text-gray); max-width: 600px; margin: 0 auto;">Each piece is a testament to our commitment to excellence and innovation in fashion design</p>
     </div>
     
-    <div class="luxury-product-grid">
-      <a href="product.html?id=signature-anarkali&name=Signature%20Anarkali&price=35000&img=assets%2Fexplore%205.jpg" class="luxury-product-card">
-        <div class="product-image-container">
-          <img src="assets/explore 5.jpg" alt="Signature Anarkali" class="product-image">
-          <div class="product-actions">
-            <button type="button" class="action-btn wishlist" data-id="signature-anarkali" title="Add to wishlist">♡</button>
-            <button type="button" class="action-btn bag" data-id="signature-anarkali" title="Add to bag">👜</button>
-          </div>
-        </div>
-        <div class="product-info">
-          <h3 class="product-title">Signature Anarkali</h3>
-          <p class="product-price">₹35,000</p>
-          <button type="button" class="add-to-bag-btn" data-id="signature-anarkali" data-name="Signature Anarkali" data-price="35000" data-img="assets/explore 5.jpg">Add to Bag</button>
-        </div>
-      </a>
-
-      <a href="product.html?id=royal-lehenga&name=Royal%20Lehenga&price=55000&img=assets%2Fexplore%206.jpg" class="luxury-product-card">
-        <div class="product-image-container">
-          <img src="assets/explore 6.jpg" alt="Royal Lehenga" class="product-image">
-          <div class="product-actions">
-            <button type="button" class="action-btn wishlist" data-id="royal-lehenga" title="Add to wishlist">♡</button>
-            <button type="button" class="action-btn bag" data-id="royal-lehenga" title="Add to bag">👜</button>
-          </div>
-        </div>
-        <div class="product-info">
-          <h3 class="product-title">Royal Lehenga</h3>
-          <p class="product-price">₹55,000</p>
-          <button type="button" class="add-to-bag-btn" data-id="royal-lehenga" data-name="Royal Lehenga" data-price="55000" data-img="assets/explore 6.jpg">Add to Bag</button>
-        </div>
-      </a>
-
-      <a href="product.html?id=designer-saree&name=Designer%20Saree&price=25000&img=assets%2Fexplore%207.jpg" class="luxury-product-card">
-        <div class="product-image-container">
-          <img src="assets/explore 7.jpg" alt="Designer Saree" class="product-image">
-          <div class="product-actions">
-            <button type="button" class="action-btn wishlist" data-id="designer-saree" title="Add to wishlist">♡</button>
-            <button type="button" class="action-btn bag" data-id="designer-saree" title="Add to bag">👜</button>
-          </div>
-        </div>
-        <div class="product-info">
-          <h3 class="product-title">Designer Saree</h3>
-          <p class="product-price">₹25,000</p>
-          <button type="button" class="add-to-bag-btn" data-id="designer-saree" data-name="Designer Saree" data-price="25000" data-img="assets/explore 7.jpg">Add to Bag</button>
-        </div>
-      </a>
-
-      <a href="product.html?id=indo-western-fusion&name=Indo-Western%20Fusion&price=28000&img=assets%2Fexplore%208.jpg" class="luxury-product-card">
-        <div class="product-image-container">
-          <img src="assets/explore 8.jpg" alt="Indo-Western Fusion" class="product-image">
-          <div class="product-actions">
-            <button type="button" class="action-btn wishlist" data-id="indo-western-fusion" title="Add to wishlist">♡</button>
-            <button type="button" class="action-btn bag" data-id="indo-western-fusion" title="Add to bag">👜</button>
-          </div>
-        </div>
-        <div class="product-info">
-          <h3 class="product-title">Indo-Western Fusion</h3>
-          <p class="product-price">₹28,000</p>
-          <button type="button" class="add-to-bag-btn" data-id="indo-western-fusion" data-name="Indo-Western Fusion" data-price="28000" data-img="assets/explore 8.jpg">Add to Bag</button>
-        </div>
-      </a>
+    <div class="luxury-product-grid" data-collection="signature">
+      <noscript><p style="text-align: center;">Please turn on JavaScript to see our designs.</p></noscript>
     </div>
   </section>
 
@@ -712,7 +656,8 @@
     <p class="copyright">© House of Rekha. All Rights Reserved.</p>
   </footer>
 
-  <!-- Include Core Global Script -->
+  <script src="products.js"></script>
+  <script src="store.js"></script>
   <script src="script.js"></script>
 
   <!-- Slider JavaScript -->
@@ -724,12 +669,15 @@
       const nextBtn = document.getElementById('nextBtn');
       let currentSlide = 0;
       let slideInterval;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function showSlide(index) {
         slides.forEach(slide => slide.classList.remove('active'));
         dots.forEach(dot => dot.classList.remove('active'));
         
         if (slides[index]) slides[index].classList.add('active');
+        // Hidden slides must not take clicks or keyboard focus.
+        slides.forEach((slide, i) => { slide.inert = i !== index; });
         if (dots[index]) dots[index].classList.add('active');
         
         currentSlide = index;
@@ -748,6 +696,7 @@
       }
 
       function startAutoPlay() {
+        if (reducedMotion) return;
         slideInterval = setInterval(nextSlide, 6000);
       }
 
@@ -784,7 +733,7 @@
         btn.addEventListener('click', () => {
           const targetSection = document.getElementById('signatureCollection');
           if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth' });
+            targetSection.scrollIntoView();
           }
         });
       });
