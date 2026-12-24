@@ -1,0 +1,118 @@
+.page {
+  padding-top: var(--page-space);
+  background: #f7f1e7;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.5vw, 32px);
+  border-radius: 32px;
+  background: var(--sand);
+}
+
+.photo {
+  aspect-ratio: 3 / 4;
+  max-height: 760px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 24px;
+  padding: clamp(16px, 2.2vw, 28px);
+  border-radius: 24px;
+  background: var(--burgundy);
+}
+
+.info {
+  padding: clamp(20px, 2.5vw, 32px);
+  border-radius: 18px;
+  background: var(--cream);
+}
+
+.collection {
+  color: #75540c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.info h1 {
+  margin: 8px 0 12px;
+  color: var(--burgundy);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  margin-bottom: 16px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgb(107 87 76 / 25%);
+}
+
+.details dt {
+  color: #6b574c;
+  font-size: 0.85rem;
+}
+
+.details dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.action {
+  padding: 16px 20px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--burgundy);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.action:hover {
+  background: var(--white);
+}
+
+.action:focus-visible {
+  outline-color: var(--white);
+}
+
+.relatedTitle {
+  margin-bottom: 32px;
+  color: var(--burgundy);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: 12px 12px 0;
+  }
+
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 24px;
+  }
+}

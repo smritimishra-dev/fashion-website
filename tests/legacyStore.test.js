@@ -1,7 +1,17 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const catalog = require('../products.js');
-const { createStore, BAG_KEY, WISHLIST_KEY } = require('../store.js');
+// The bag and wishlist pages still run on public/store.js until they move to React.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'vitest';
+
+// These browser scripts are not modules, so they get a stand-in for "module".
+function loadScript(file) {
+  const module = { exports: {} };
+  new Function('module', readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8'))(module);
+  return module.exports;
+}
+
+const catalog = loadScript('products.js');
+const { createStore, BAG_KEY, WISHLIST_KEY } = loadScript('store.js');
 
 // A stand-in for localStorage.
 function setup(saved = {}) {
