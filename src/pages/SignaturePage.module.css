@@ -17,8 +17,30 @@
   background: var(--soft);
 }
 
+.photo img {
+  transition:
+    opacity var(--time-slow) var(--ease),
+    transform calc(2 * var(--time-slow)) var(--ease);
+}
+
+.photo:hover img {
+  transform: scale(var(--zoom));
+}
+
 .text {
   max-width: 46ch;
+}
+
+/* The photos take turns: left, right, left, right. */
+@media (width > 860px) {
+  .pieces li:nth-child(even) .photo {
+    order: 1;
+    justify-self: start;
+  }
+
+  .pieces li:nth-child(even) .text {
+    justify-self: end;
+  }
 }
 
 .text h2 {

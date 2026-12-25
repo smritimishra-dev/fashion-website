@@ -7,7 +7,7 @@ import styles from './SearchPage.module.css';
 
 function getMessage(query: string, count: number): string {
   if (!query) return 'For example: red, organza or saree';
-  if (count === 0) return `Nothing found for “${query}”. Try a colour, a fabric or a type such as saree.`;
+  if (count === 0) return `Nothing found for “${query}”. Try a colour, a material or a type such as saree.`;
   return count === 1 ? '1 design' : `${count} designs`;
 }
 
@@ -20,7 +20,7 @@ export function SearchPage() {
 
   return (
     <section className="section">
-      <PageIntro title="Search" text="Name, colour, fabric or department" />
+      <PageIntro title="Search" text="Name, colour, material or department" />
       <search className={styles.search}>
         <label htmlFor="search-field" className="visually-hidden">
           Search our designs

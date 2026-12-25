@@ -23,7 +23,7 @@ export function SavedNotice({ title, text, details, againLabel, onAgain }: Saved
   }
 
   return (
-    <div>
+    <div className={styles.saved}>
       <h2 ref={titleRef} tabIndex={-1} className={styles.focusTarget}>
         {title}
       </h2>
