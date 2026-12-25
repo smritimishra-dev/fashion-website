@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 import type { Product } from '../data/products';
 
-const MAX_HEIGHT = 840;
+// Never higher than the window under the header, so the whole photo can be seen at once.
+const MAX_HEIGHT = 'min(840px, 100svh - var(--header-height) - 32px)';
 const PORTRAIT = 2 / 3;
 
 // Photos that lose half of the garment in a portrait frame. Width divided by height.
@@ -11,9 +12,9 @@ const WIDE_PHOTOS: Readonly<Record<string, number>> = {
 };
 
 /** The frame for a large photo. Its space is there before the photo loads. */
-export function getPhotoSize(product: Product) {
+export function getPhotoSize(product: Product): CSSProperties {
   const shape = WIDE_PHOTOS[product.image] ?? PORTRAIT;
-  return { aspectRatio: shape, maxWidth: MAX_HEIGHT * shape };
+  return { aspectRatio: shape, maxWidth: `max(200px, ${MAX_HEIGHT} * ${shape})` };
 }
 
 /** The same name on two pages: the photo in the grid grows into the photo of the product page. */
