@@ -7,7 +7,7 @@ import styles from './BuyBox.module.css';
 import { QuantityPicker } from './QuantityPicker';
 import { NOT_SAVED, useToast } from './Toast';
 
-/** Size, quantity and the button. The page places the two parts. */
+/** Size, quantity and the button. */
 export function BuyBox({ product }: { product: Product }) {
   const [size, setSize] = useState<Size>(DEFAULT_SIZE);
   const [quantity, setQuantity] = useState(1);

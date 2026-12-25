@@ -20,6 +20,10 @@
   cursor: zoom-in;
 }
 
+.frame img {
+  object-position: top;
+}
+
 .frame:disabled {
   cursor: auto;
 }

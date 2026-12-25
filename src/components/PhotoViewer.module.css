@@ -63,6 +63,8 @@
   max-width: none;
   height: auto;
   margin: auto;
+  object-fit: cover;
+  object-position: top;
 }
 
 .scroller img[data-zoom='in'] {

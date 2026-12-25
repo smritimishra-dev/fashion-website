@@ -3,12 +3,10 @@ import { BuyBox } from '../components/BuyBox';
 import { ColourShelf } from '../components/ColourShelf';
 import { Link } from '../components/Link';
 import { PhotoStage } from '../components/PhotoStage';
-import { ViewSwitch } from '../components/ViewSwitch';
 import { WishlistButton } from '../components/WishlistButton';
 import { getPhotoTransition } from '../components/photoSize';
 import { type Product, formatPrice, getProduct, getProductPath } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { useProductView } from '../hooks/useProductView';
 import { NotFoundPage } from './NotFoundPage';
 import styles from './ProductPage.module.css';
 
@@ -34,7 +32,7 @@ function ProductDetails({ product }: { product: Product }) {
 
   return (
     <>
-      <article className={styles.page} data-view={useProductView()}>
+      <article className={styles.page}>
         <div className={styles.first}>
           <div className={styles.title}>
             <h1>{product.name}</h1>
@@ -65,7 +63,6 @@ function ProductDetails({ product }: { product: Product }) {
           </dl>
         </div>
       </article>
-      <ViewSwitch />
       <section className="section" data-reveal aria-labelledby="colours-title">
         <h2 id="colours-title" className={styles.shelfTitle}>
           Try another colour

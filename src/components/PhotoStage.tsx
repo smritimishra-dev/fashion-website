@@ -9,6 +9,9 @@ export interface PhotoPixels {
   height: number;
 }
 
+/** Files with a black line at the lower edge: how much of the height is not shown. */
+const HIDDEN_AT_BOTTOM_PX: Readonly<Record<string, number>> = { '/assets/explore 5.jpg': 10 };
+
 const PORTRAIT: PhotoPixels = { width: 736, height: 1104 };
 
 interface PhotoStageProps {
@@ -24,12 +27,13 @@ export function PhotoStage({ product, transition }: PhotoStageProps) {
   const [pixels, setPixels] = useState<PhotoPixels | null>(null);
   const { width, height } = pixels ?? PORTRAIT;
 
-  // The frame gets the shape of the photo, so nothing is cut off. A photo from the grid is already loaded here.
+  // The frame gets the shape of the photo, so nothing of the outfit is cut off. A photo from the grid is already loaded here.
   useLayoutEffect(() => {
     const image = buttonRef.current?.querySelector('img');
     if (!image) return;
     const readSize = () => {
-      if (image.naturalWidth > 0) setPixels({ width: image.naturalWidth, height: image.naturalHeight });
+      const hidden = HIDDEN_AT_BOTTOM_PX[product.image] ?? 0;
+      if (image.naturalWidth > 0) setPixels({ width: image.naturalWidth, height: image.naturalHeight - hidden });
     };
     if (image.complete) readSize();
     image.addEventListener('load', readSize);
