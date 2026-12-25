@@ -1,6 +1,6 @@
 import { makeSampleQuantities } from '../src/admin/sample/sampleStock';
-import { BUILT_IN_DEPARTMENT, getSizes } from '../src/data/catalogue';
-import type { Product } from '../src/data/products';
+import { getSizes } from '../src/data/catalogue';
+import { type Product, getDepartment } from '../src/data/products';
 
 function quote(text: string | undefined): string {
   return text === undefined ? 'null' : `'${text.replaceAll("'", "''")}'`;
@@ -10,7 +10,7 @@ function makeProductRow(product: Product): string {
   const values = [
     quote(product.id),
     quote(product.name),
-    quote(BUILT_IN_DEPARTMENT),
+    quote(getDepartment(product)),
     product.price,
     quote(product.image),
     quote(product.description),
@@ -24,8 +24,9 @@ function makeProductRow(product: Product): string {
 }
 
 function makeStockRows(product: Product, index: number): string[] {
-  const quantities = makeSampleQuantities(BUILT_IN_DEPARTMENT, index);
-  return getSizes(BUILT_IN_DEPARTMENT).map(
+  const department = getDepartment(product);
+  const quantities = makeSampleQuantities(department, index);
+  return getSizes(department).map(
     (size) => `  (${quote(product.id)}, ${quote(size)}, ${quantities[size]}, true)`,
   );
 }

@@ -173,7 +173,7 @@ function ProductForm({ product, department, submitLabel, onSave }: ProductFormPr
           <FormField name="colour" label="Main colour" error={errors.colour}>
             {(control) => <input {...control} type="text" autoComplete="off" defaultValue={product?.colour} />}
           </FormField>
-          <FormField name="fabric" label="Fabric (optional)">
+          <FormField name="fabric" label="Material (optional)">
             {(control) => <input {...control} type="text" autoComplete="off" defaultValue={product?.fabric} />}
           </FormField>
           <FormField name="occasion" label="Occasion (optional)">

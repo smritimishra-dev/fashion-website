@@ -1,12 +1,6 @@
 // Invented data in memory for development and tests. It is never part of the build.
-import {
-  BUILT_IN_DEPARTMENT,
-  type CatalogueProduct,
-  fromBuiltIn,
-  getPossibleDepartments,
-  getSizes,
-} from '../../data/catalogue';
-import { PRODUCTS } from '../../data/products';
+import { type CatalogueProduct, fromBuiltIn, getPossibleDepartments, getSizes } from '../../data/catalogue';
+import { PRODUCTS, getDepartment } from '../../data/products';
 import { makePhotoPath } from '../photos';
 import { type AdminSource, type Session, SourceError } from '../source';
 import { makeSampleQuantities } from './sampleStock';
@@ -28,7 +22,7 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
       ? []
       : PRODUCTS.map((product, index) =>
           fromBuiltIn(product, {
-            quantities: makeSampleQuantities(BUILT_IN_DEPARTMENT, index),
+            quantities: makeSampleQuantities(getDepartment(product), index),
             isSample: true,
           }),
         );

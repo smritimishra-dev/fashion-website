@@ -37,9 +37,11 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
 | [`src/store/`](src/store/) | Rules of the bag and wishlist, and saving them in the browser |
 | [`src/hooks/`](src/hooks/), [`src/utils/`](src/utils/) | Scroll effects, page titles, keyboard focus and other helpers |
+| [`src/admin/`](src/admin/) | Admin pages: login, products, photos and stock |
+| [`supabase/`](supabase/) | Database tables, access rules and first data for the admin pages |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos and video |
-| [`tests/`](tests/) | Tests for the catalogue, the old links, the bag, the wishlist and the forms |
+| [`tests/`](tests/) | Tests for the catalogue, the old links, the bag, the wishlist, the forms and the admin pages |
 
 ### Run it on your computer
 
@@ -73,8 +75,12 @@ npm run dev
 | `/account` | Demo profile, without a password |
 | `/book` | Appointment form that offers only times within the opening hours |
 | `/contact` | Contact form and sample contact details |
+| `/admin` | Admin pages for products and stock, not linked in the shop |
 
-**In progress:** the text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
+**In progress:**
+* Connecting the admin pages to the database. The access rules are written but not yet run on a live database. During development the admin pages use invented sample data, which is not part of the build.
+* Showing the products of the database in the shop. Until then the shop reads the built-in catalogue.
+* The text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
 
 ---
 

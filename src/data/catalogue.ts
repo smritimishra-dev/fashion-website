@@ -1,12 +1,9 @@
 // The catalogue as the database keeps it: products that can be hidden, and their stock.
 import { DEPARTMENTS, type Department } from './departments';
-import { type Product, SIZES, type Size } from './products';
+import { type Product, SIZES, type Size, getDepartment } from './products';
 
 export const ONE_SIZE = 'One size';
 export type StockSize = Size | typeof ONE_SIZE;
-
-/** The department of all products in products.ts. */
-export const BUILT_IN_DEPARTMENT: Department = 'couture';
 
 const ONLY_ONE_SIZE: readonly StockSize[] = [ONE_SIZE];
 
@@ -142,7 +139,7 @@ export function fromBuiltIn(product: Product, stock: Stock | null): CataloguePro
   return {
     id: product.id,
     name: product.name,
-    department: BUILT_IN_DEPARTMENT,
+    department: getDepartment(product),
     price: product.price,
     image: product.image,
     description: product.description,

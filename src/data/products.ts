@@ -304,7 +304,7 @@ export function getCollection(name: CollectionName): Product[] {
   return PRODUCTS.filter(COLLECTION_FILTERS[name]);
 }
 
-function getDepartment(product: Product): Department {
+export function getDepartment(product: Product): Department {
   return product.department ?? 'couture';
 }
 

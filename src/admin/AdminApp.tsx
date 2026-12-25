@@ -1,5 +1,6 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, Route, Routes, ScrollRestoration, useLocation } from 'react-router';
+import { BrandSymbol } from '../components/BrandSymbol';
 import { ToastProvider, useToast } from '../components/Toast';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
@@ -72,6 +73,7 @@ function AdminHeader({ source, session, onSignedOut }: AdminHeaderProps) {
   return (
     <header className={styles.header}>
       <Link to="/admin" className={styles.brand}>
+        <BrandSymbol isDrawing={false} />
         House of Rekha <span>Admin</span>
       </Link>
       {session && (

@@ -7,7 +7,7 @@ html:has(.page) {
 
 .banner {
   padding: 8px var(--page-space);
-  background: var(--sand);
+  background: var(--soft-strong);
   font-size: 0.9rem;
   text-align: center;
 }
@@ -25,19 +25,23 @@ html:has(.page) {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: inherit;
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 600;
+  letter-spacing: var(--label-spacing);
   text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
 }
 
 .brand span {
-  margin-left: 6px;
   color: var(--text-muted);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
 }
 
 .quietButton {
@@ -45,15 +49,14 @@ html:has(.page) {
   margin-right: -12px; /* The text ends where the page ends. */
   padding: 8px 12px;
   border: 0;
-  border-radius: 6px;
   background: none;
   color: inherit;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .quietButton:hover {
-  background: var(--cream);
+  background: var(--soft);
 }
 
 .page {
@@ -64,7 +67,7 @@ html:has(.page) {
 }
 
 .page h1 {
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-size: var(--text-title);
   overflow-wrap: anywhere;
 }
 
@@ -112,7 +115,7 @@ html:has(.page) {
 }
 
 .failure {
-  color: #a61b1b;
+  color: var(--error);
 }
 
 .failure:empty {
@@ -133,19 +136,18 @@ html:has(.page) {
   align-items: center;
   min-height: 44px;
   padding: 8px 12px;
-  border-radius: 6px;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .filter a:hover {
-  background: var(--cream);
+  background: var(--soft);
 }
 
 .filter a[aria-current] {
-  background: var(--sand);
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
 }
 
 .list {
@@ -160,12 +162,11 @@ html:has(.page) {
   align-items: center;
   gap: 4px 20px;
   padding: 10px 12px;
-  border-radius: 10px;
 }
 
 .row:hover,
 .row:focus-within {
-  background: var(--cream);
+  background: var(--soft);
 }
 
 .thumbnail {
@@ -173,8 +174,7 @@ html:has(.page) {
   place-items: center;
   width: 56px;
   height: 72px;
-  border-radius: 6px;
-  background: var(--sand);
+  background: var(--soft-strong);
   font-size: 0.75rem;
   text-align: center;
   object-fit: cover;
@@ -185,24 +185,24 @@ html:has(.page) {
   display: inline-block;
   padding: 4px 0;
   color: inherit;
-  font-weight: 600;
-  text-decoration-color: #999;
+  font-weight: 500;
+  text-decoration-color: var(--line);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
 
 .state {
-  color: var(--burgundy);
+  color: var(--black);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .stock a {
   display: inline-block;
   padding: 4px 0;
   color: inherit;
-  text-decoration-color: #999;
+  text-decoration-color: var(--line);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
@@ -235,11 +235,10 @@ html:has(.page) {
   margin-right: 12px;
   padding: 8px 16px;
   border: 0;
-  border-radius: 6px;
-  background: var(--sand);
+  background: var(--soft-strong);
   color: var(--black);
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -248,8 +247,7 @@ html:has(.page) {
   place-items: center;
   width: 120px;
   height: 160px;
-  border-radius: 10px;
-  background: var(--sand);
+  background: var(--soft-strong);
   font-size: 0.9rem;
   object-fit: cover;
   object-position: top;
@@ -265,7 +263,7 @@ html:has(.page) {
 
 .choices legend {
   padding: 0;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .choices label {
@@ -284,6 +282,11 @@ html:has(.page) {
 }
 
 @media (max-width: 600px) {
+  .brand {
+    gap: 8px;
+    font-size: var(--text-label);
+  }
+
   .filter {
     margin: 0 -8px 12px;
   }
