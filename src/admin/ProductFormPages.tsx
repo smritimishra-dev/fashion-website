@@ -1,9 +1,10 @@
 import { type ChangeEvent, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { CheckedForm } from '../components/CheckedForm';
 import { FormField } from '../components/FormField';
 import { useToast } from '../components/Toast';
-import type { CatalogueProduct, ProductDetails } from '../data/catalogue';
+import { type CatalogueProduct, getPossibleDepartments, readDepartment } from '../data/catalogue';
+import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
 import { useAdmin } from './adminContext';
@@ -17,6 +18,7 @@ export function AddProductPage() {
   const { source } = useAdmin();
   const navigate = useNavigate();
   const showToast = useToast();
+  const [searchParams] = useSearchParams();
 
   async function add(values: ProductValues, photo: File | null) {
     const products = await source.listProducts();
@@ -32,7 +34,11 @@ export function AddProductPage() {
       <BackLink />
       <h1>Add a product</h1>
       <p className={styles.intro}>After saving, you count its stock.</p>
-      <ProductForm submitLabel="Add Product" onSave={add} />
+      <ProductForm
+        department={readDepartment(searchParams.get('department'))}
+        submitLabel="Add Product"
+        onSave={add}
+      />
     </div>
   );
 }
@@ -57,6 +63,7 @@ export function EditProductPage() {
           <h1>{product.name}</h1>
           <ProductForm
             product={product}
+            department={product.department}
             submitLabel="Save Product"
             onSave={(values, photo) => save(product, values, photo)}
           />
@@ -68,12 +75,14 @@ export function EditProductPage() {
 
 interface ProductFormProps {
   /** Empty fields when there is no product yet. */
-  product?: ProductDetails;
+  product?: CatalogueProduct;
+  /** Chosen at first. Null when the admin still has to choose. */
+  department: Department | null;
   submitLabel: string;
   onSave: (values: ProductValues, photo: File | null) => Promise<void>;
 }
 
-function ProductForm({ product, submitLabel, onSave }: ProductFormProps) {
+function ProductForm({ product, department, submitLabel, onSave }: ProductFormProps) {
   const { source } = useAdmin();
   const { submit, isSaving, failure } = useSubmit();
   const [preview, setPreview] = useState<string | null>(null);
@@ -104,6 +113,7 @@ function ProductForm({ product, submitLabel, onSave }: ProductFormProps) {
     return true;
   }
 
+  const departments = product ? getPossibleDepartments(product) : DEPARTMENTS;
   const photoUrl = preview ?? (product?.image ? source.getPhotoUrl(product.image) : null);
 
   return (
@@ -115,6 +125,27 @@ function ProductForm({ product, submitLabel, onSave }: ProductFormProps) {
     >
       {(errors) => (
         <>
+          <div>
+            <FormField name="department" label="Department" error={errors.department}>
+              {(control) => (
+                <select {...control} defaultValue={department ?? ''}>
+                  {!department && <option value="">Choose…</option>}
+                  {departments.map((option) => (
+                    <option key={option} value={option}>
+                      {DEPARTMENT_NAMES[option]}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </FormField>
+            {departments.length < DEPARTMENTS.length && (
+              <p className={styles.muted}>
+                {department === 'couture'
+                  ? 'It stays in Couture, because its stock is kept in S to XXL.'
+                  : 'It cannot move to Couture, because its stock is not kept in S to XXL.'}
+              </p>
+            )}
+          </div>
           <div className={styles.photoField}>
             {photoUrl ? (
               <img src={photoUrl} alt="The photo of this product" className={styles.photo} />

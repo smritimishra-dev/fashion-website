@@ -1,8 +1,33 @@
 // The catalogue as the database keeps it: products that can be hidden, and their stock.
+import { DEPARTMENTS, type Department } from './departments';
 import { type Product, SIZES, type Size } from './products';
 
-/** Pieces of each size. */
-export type Quantities = Readonly<Record<Size, number>>;
+export const ONE_SIZE = 'One size';
+export type StockSize = Size | typeof ONE_SIZE;
+
+/** The department of all products in products.ts. */
+export const BUILT_IN_DEPARTMENT: Department = 'couture';
+
+const ONLY_ONE_SIZE: readonly StockSize[] = [ONE_SIZE];
+
+/** The sizes in which the products of a department are counted. */
+export function getSizes(department: Department): readonly StockSize[] {
+  return department === 'couture' ? SIZES : ONLY_ONE_SIZE;
+}
+
+/** Counted stock has to fit, so a product with stock can only move to a department with the same sizes. */
+export function getPossibleDepartments(product: CatalogueProduct): readonly Department[] {
+  if (!product.stock) return DEPARTMENTS;
+  return DEPARTMENTS.filter((department) => getSizes(department) === getSizes(product.department));
+}
+
+/** Null when the text is not a department. */
+export function readDepartment(text: string | null): Department | null {
+  return DEPARTMENTS.find((department) => department === text) ?? null;
+}
+
+/** Pieces of each size that the department has. */
+export type Quantities = Readonly<Partial<Record<StockSize, number>>>;
 
 export interface Stock {
   readonly quantities: Quantities;
@@ -13,6 +38,7 @@ export interface Stock {
 /** What an admin can change. */
 export interface ProductDetails {
   readonly name: string;
+  readonly department: Department;
   /** Whole rupees. */
   readonly price: number;
   /** Only a hidden product can be without a photo. */
@@ -48,6 +74,7 @@ export interface StockRow {
 /** The columns of the "products" table that an admin can change. */
 export interface ProductDetailsRow {
   readonly name: string;
+  readonly department: Department;
   readonly price: number;
   readonly image: string | null;
   readonly description: string;
@@ -68,6 +95,7 @@ export interface ProductRow extends ProductDetailsRow {
 export function toDetailsRow(details: ProductDetails): ProductDetailsRow {
   return {
     name: details.name,
+    department: details.department,
     price: details.price,
     image: details.image,
     description: details.description,
@@ -81,20 +109,21 @@ export function toDetailsRow(details: ProductDetails): ProductDetailsRow {
 }
 
 /** A count with a missing size is not a count, so it is never shown as zero. */
-function readStock(rows: readonly StockRow[]): Stock | null {
-  const quantities: Partial<Record<Size, number>> = {};
-  for (const size of SIZES) {
+function readStock(department: Department, rows: readonly StockRow[]): Stock | null {
+  const quantities: Partial<Record<StockSize, number>> = {};
+  for (const size of getSizes(department)) {
     const row = rows.find((other) => other.size === size);
     if (!row) return null;
     quantities[size] = row.quantity;
   }
-  return { quantities: quantities as Quantities, isSample: rows.some((row) => row.is_sample) };
+  return { quantities, isSample: rows.some((row) => row.is_sample) };
 }
 
 export function readProductRow(row: ProductRow): CatalogueProduct {
   return {
     id: row.id,
     name: row.name,
+    department: row.department,
     price: row.price,
     image: row.image,
     description: row.description,
@@ -104,7 +133,7 @@ export function readProductRow(row: ProductRow): CatalogueProduct {
     newIn: row.new_in,
     signature: row.signature,
     hidden: row.hidden,
-    stock: readStock(row.stock),
+    stock: readStock(row.department, row.stock),
   };
 }
 
@@ -113,6 +142,7 @@ export function fromBuiltIn(product: Product, stock: Stock | null): CataloguePro
   return {
     id: product.id,
     name: product.name,
+    department: BUILT_IN_DEPARTMENT,
     price: product.price,
     image: product.image,
     description: product.description,

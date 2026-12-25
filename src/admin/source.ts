@@ -11,6 +11,8 @@ export type FailureReason =
   | 'signed-out'
   | 'not-allowed'
   | 'id-taken'
+  /** The sizes of the stock and the department do not belong together. */
+  | 'wrong-sizes'
   /** No connection, or anything else that went wrong. */
   | 'unavailable';
 

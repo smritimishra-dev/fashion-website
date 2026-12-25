@@ -8,6 +8,7 @@ const PROJECT = 'https://example.test';
 const COUNT = { S: 1, M: 2, L: 3, XL: 4, XXL: 5 };
 const DETAILS = {
   name: 'Silk Saree',
+  department: 'couture' as const,
   price: 45000,
   image: null,
   description: 'Red silk',
@@ -73,6 +74,7 @@ test('refusals of the database get the right words', async () => {
     [401, 'PGRST303', 'signed-out'],
     [403, '42501', 'not-allowed'],
     [409, '23505', 'id-taken'],
+    [409, '23503', 'wrong-sizes'],
     [500, 'XX000', 'unavailable'],
   ] as const;
   for (const [status, code, reason] of cases) {

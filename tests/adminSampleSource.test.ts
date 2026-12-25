@@ -55,6 +55,26 @@ test('an admin adds, hides and counts a product', async () => {
   expect(await source.listProducts()).toHaveLength(PRODUCTS.length + 1);
 });
 
+test('sizes that do not fit the department are refused', async () => {
+  const source = await openAs('admin@example.com');
+  const { id: coutureId, stock: _, ...details } = (await source.listProducts())[0]!;
+  const wrongSizes = new SourceError('wrong-sizes');
+  await expect(source.saveStock(coutureId, { 'One size': 1 })).rejects.toEqual(wrongSizes);
+  await expect(source.saveProduct(coutureId, { ...details, department: 'jewellery' })).rejects.toEqual(wrongSizes);
+
+  // Without stock every department is possible, with one size only the two that share it.
+  await source.addProduct({ ...details, id: 'necklace' });
+  await source.saveProduct('necklace', { ...details, department: 'jewellery' });
+  await expect(source.saveStock('necklace', COUNT)).rejects.toEqual(wrongSizes);
+  await source.saveStock('necklace', { 'One size': 3 });
+  await source.saveProduct('necklace', { ...details, department: 'accessories' });
+  await expect(source.saveProduct('necklace', details)).rejects.toEqual(wrongSizes);
+  expect(await source.getProduct('necklace')).toMatchObject({
+    department: 'accessories',
+    stock: { quantities: { 'One size': 3 } },
+  });
+});
+
 test('the first stock numbers are marked as samples', async () => {
   const products = await (await openAs('admin@example.com')).listProducts();
   expect(products.every((product) => product.stock?.isSample)).toBe(true);

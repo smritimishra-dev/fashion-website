@@ -11,8 +11,10 @@ import {
 } from '../src/admin/forms';
 import { MAX_PHOTO_BYTES, checkPhoto, makePhotoPath } from '../src/admin/photos';
 import { describeStock } from '../src/admin/wording';
+import { SIZES } from '../src/data/products';
 
 const VALUES: ProductValues = {
+  department: 'couture',
   photo: '',
   name: 'Silk Saree',
   price: '₹45,000',
@@ -67,8 +69,24 @@ test('a new id is safe in a link and never taken', () => {
 
 test('every size needs a number, and 0 is a number', () => {
   const values = { S: '0', M: '', L: '2.5', XL: '10000', XXL: '3' };
-  expect(Object.keys(checkStock(values))).toEqual(['M', 'L', 'XL']);
-  expect(readQuantities({ S: '0', M: '1', L: '2', XL: '3', XXL: '4' })).toEqual({ S: 0, M: 1, L: 2, XL: 3, XXL: 4 });
+  expect(Object.keys(checkStock(SIZES, values))).toEqual(['M', 'L', 'XL']);
+  const counted = { S: '0', M: '1', L: '2', XL: '3', XXL: '4' };
+  expect(readQuantities(SIZES, counted)).toEqual({ S: 0, M: 1, L: 2, XL: 3, XXL: 4 });
+});
+
+test('one size needs only one number', () => {
+  expect(checkStock(['One size'], { 'One size': '' })).toHaveProperty('One size');
+  expect(checkStock(['One size'], { 'One size': '0' })).toEqual({});
+  expect(readQuantities(['One size'], { 'One size': '12' })).toEqual({ 'One size': 12 });
+});
+
+test('a product needs one of the three departments', () => {
+  for (const department of ['', 'shoes']) {
+    expect(checkProduct({ ...VALUES, department }, WITH_PHOTO), department).toHaveProperty('department');
+  }
+  const jewellery = { ...VALUES, department: 'jewellery' };
+  expect(checkProduct(jewellery, WITH_PHOTO)).toEqual({});
+  expect(readProductDetails(jewellery, null).department).toBe('jewellery');
 });
 
 test('photos of another type or over the limit are refused', () => {
@@ -87,4 +105,5 @@ test('stock is described in words, and samples are called samples', () => {
   expect(describeStock({ quantities, isSample: false })).toEqual({ total: '7 pieces', soldOut: 'Sold out: S, XL' });
   expect(describeStock({ quantities, isSample: true }).total).toBe('7 sample pieces');
   expect(describeStock({ quantities: none, isSample: false })).toEqual({ total: 'Sold out', soldOut: '' });
+  expect(describeStock({ quantities: { 'One size': 1 }, isSample: false })).toEqual({ total: '1 piece', soldOut: '' });
 });

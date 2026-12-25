@@ -1,5 +1,6 @@
 import { makeSampleQuantities } from '../src/admin/sample/sampleStock';
-import { type Product, SIZES } from '../src/data/products';
+import { BUILT_IN_DEPARTMENT, getSizes } from '../src/data/catalogue';
+import type { Product } from '../src/data/products';
 
 function quote(text: string | undefined): string {
   return text === undefined ? 'null' : `'${text.replaceAll("'", "''")}'`;
@@ -9,6 +10,7 @@ function makeProductRow(product: Product): string {
   const values = [
     quote(product.id),
     quote(product.name),
+    quote(BUILT_IN_DEPARTMENT),
     product.price,
     quote(product.image),
     quote(product.description),
@@ -22,8 +24,10 @@ function makeProductRow(product: Product): string {
 }
 
 function makeStockRows(product: Product, index: number): string[] {
-  const quantities = makeSampleQuantities(index);
-  return SIZES.map((size) => `  (${quote(product.id)}, ${quote(size)}, ${quantities[size]}, true)`);
+  const quantities = makeSampleQuantities(BUILT_IN_DEPARTMENT, index);
+  return getSizes(BUILT_IN_DEPARTMENT).map(
+    (size) => `  (${quote(product.id)}, ${quote(size)}, ${quantities[size]}, true)`,
+  );
 }
 
 /**
@@ -35,7 +39,7 @@ export function makeSeed(products: readonly Product[]): string {
 -- Running it again adds what is missing and never overwrites a change.
 
 insert into public.products
-  (id, name, price, image, description, colour, fabric, occasion, new_in, signature)
+  (id, name, department, price, image, description, colour, fabric, occasion, new_in, signature)
 values
 ${products.map(makeProductRow).join(',\n')}
 on conflict (id) do nothing;

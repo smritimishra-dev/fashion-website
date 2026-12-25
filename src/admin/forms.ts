@@ -1,5 +1,5 @@
-import type { ProductDetails, Quantities } from '../data/catalogue';
-import { SIZES, type Size } from '../data/products';
+import { type ProductDetails, type Quantities, type StockSize, readDepartment } from '../data/catalogue';
+import type { Department } from '../data/departments';
 import { type FormErrors, type FormValues, checkEmail, checkText, collectErrors } from '../forms/checks';
 
 // Login
@@ -17,6 +17,7 @@ export function checkLogin(values: FormValues<LoginField>): FormErrors<LoginFiel
 // Product
 
 export const PRODUCT_FIELDS = [
+  'department',
   'photo',
   'name',
   'price',
@@ -57,6 +58,7 @@ export function checkProduct(
   const missingPhoto =
     isTicked(values.shown) && !photo.hasPhoto ? 'Add a photo, or untick "Show in the shop" below.' : undefined;
   return collectErrors<ProductField>({
+    department: readDepartment(values.department) ? undefined : 'Choose the department.',
     photo: photo.problem ?? missingPhoto,
     name: checkText(values.name, 'Enter the name.'),
     price: checkPrice(values.price),
@@ -74,6 +76,7 @@ export function checkProduct(
 export function readProductDetails(values: ProductValues, image: string | null): ProductDetails {
   return {
     name: values.name,
+    department: values.department as Department,
     price: readWholeNumber(values.price) ?? 0,
     image,
     description: values.description,
@@ -97,18 +100,19 @@ export function makeProductId(name: string, takenIds: readonly string[]): string
 
 // Stock
 
-export type StockValues = FormValues<Size>;
+/** What was typed for the sizes of the product. */
+export type StockValues = Partial<FormValues<StockSize>>;
 
-export function checkStock(values: StockValues): FormErrors<Size> {
-  const checks = SIZES.map((size) => {
-    const quantity = readWholeNumber(values[size]);
+export function checkStock(sizes: readonly StockSize[], values: StockValues): FormErrors<StockSize> {
+  const checks = sizes.map((size) => {
+    const quantity = readWholeNumber(values[size] ?? '');
     const isFine = quantity !== null && quantity <= MAX_QUANTITY;
     return [size, isFine ? undefined : 'Enter a number. 0 means sold out.'];
   });
-  return collectErrors<Size>(Object.fromEntries(checks) as Record<Size, string | undefined>);
+  return collectErrors<StockSize>(Object.fromEntries(checks) as Record<StockSize, string | undefined>);
 }
 
 /** Only for values that passed checkStock. */
-export function readQuantities(values: StockValues): Quantities {
-  return Object.fromEntries(SIZES.map((size) => [size, readWholeNumber(values[size]) ?? 0])) as Quantities;
+export function readQuantities(sizes: readonly StockSize[], values: StockValues): Quantities {
+  return Object.fromEntries(sizes.map((size) => [size, readWholeNumber(values[size] ?? '') ?? 0]));
 }

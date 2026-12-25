@@ -1,5 +1,11 @@
 // Invented data in memory for development and tests. It is never part of the build.
-import { type CatalogueProduct, fromBuiltIn } from '../../data/catalogue';
+import {
+  BUILT_IN_DEPARTMENT,
+  type CatalogueProduct,
+  fromBuiltIn,
+  getPossibleDepartments,
+  getSizes,
+} from '../../data/catalogue';
 import { PRODUCTS } from '../../data/products';
 import { makePhotoPath } from '../photos';
 import { type AdminSource, type Session, SourceError } from '../source';
@@ -21,7 +27,10 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
     mode === 'empty'
       ? []
       : PRODUCTS.map((product, index) =>
-          fromBuiltIn(product, { quantities: makeSampleQuantities(index), isSample: true }),
+          fromBuiltIn(product, {
+            quantities: makeSampleQuantities(BUILT_IN_DEPARTMENT, index),
+            isSample: true,
+          }),
         );
   const photoUrls = new Map<string, string>();
 
@@ -34,8 +43,13 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
     if (mode === 'error') throw new SourceError('unavailable');
   }
 
+  function find(id: string): CatalogueProduct {
+    const product = products.find((other) => other.id === id);
+    if (!product) throw new SourceError('not-allowed');
+    return product;
+  }
+
   function change(id: string, changes: Partial<CatalogueProduct>): void {
-    if (!products.some((product) => product.id === id)) throw new SourceError('not-allowed');
     products = products.map((product) => (product.id === id ? { ...product, ...changes } : product));
   }
 
@@ -78,10 +92,13 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
     },
     async saveProduct(id, details) {
       await checkAdmin();
+      if (!getPossibleDepartments(find(id)).includes(details.department)) throw new SourceError('wrong-sizes');
       change(id, details);
     },
     async saveStock(id, quantities) {
       await checkAdmin();
+      const sizes: readonly string[] = getSizes(find(id).department);
+      if (!Object.keys(quantities).every((size) => sizes.includes(size))) throw new SourceError('wrong-sizes');
       change(id, { stock: { quantities, isSample: false } });
     },
 

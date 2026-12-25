@@ -5,7 +5,7 @@ import { type AdminSource, type FailureReason, type Session, SourceError } from 
 
 const PHOTO_BUCKET = 'product-photos';
 const PRODUCT_COLUMNS =
-  'id, name, price, image, description, colour, fabric, occasion, new_in, signature, hidden, stock (size, quantity, is_sample)';
+  'id, name, department, price, image, description, colour, fabric, occasion, new_in, signature, hidden, stock (size, quantity, is_sample)';
 const ONE_YEAR_IN_SECONDS = '31536000';
 
 /** The parts of an answer that say what went wrong. */
@@ -20,6 +20,8 @@ function getReason({ error, status }: Answer): FailureReason {
   if (error?.code === 'invalid_credentials') return 'wrong-login';
   if (error?.code === '42501' || status === 403) return 'not-allowed';
   if (error?.code === '23505') return 'id-taken';
+  // The only foreign key that a user can break is size_fits_department.
+  if (error?.code === '23503') return 'wrong-sizes';
   return 'unavailable';
 }
 

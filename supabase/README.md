@@ -15,6 +15,24 @@ PostgreSQL on Supabase. Run the files in this order:
 Nobody can delete a product or change its id through the website. Saved bags and links use the id,
 so a product is hidden instead.
 
+## Departments and sizes
+
+Every product belongs to Couture, Jewellery or Accessories. Couture is counted in S to XXL, the other
+two in "One size". The database refuses a size that does not fit the department.
+
+The department can change as long as it fits the stock that is already there:
+
+- not counted yet: to any department
+- counted in "One size": between Jewellery and Accessories
+- counted in S to XXL: not at all. Hide the product and add it again in the right department.
+
+The sample stock of the seed counts as stock here, so its 24 products stay in Couture.
+
+Both tables work out their kind of size (`sizing`) on their own, and the foreign key
+`size_fits_department` compares them. So the rule also holds when two people save at the same moment.
+
+Not built yet: real sizes for rings and bangles.
+
 ## What visitors learn about stock
 
 The shop has to say "Sold out", but the number of pieces is the business of the shop. So visitors

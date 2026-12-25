@@ -121,6 +121,33 @@ html:has(.page) {
 
 /* Product list */
 
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 -12px 12px;
+}
+
+.filter a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.filter a:hover {
+  background: var(--cream);
+}
+
+.filter a[aria-current] {
+  background: var(--sand);
+  color: var(--black);
+}
+
 .list {
   display: grid;
   gap: 4px;
@@ -257,6 +284,14 @@ html:has(.page) {
 }
 
 @media (max-width: 600px) {
+  .filter {
+    margin: 0 -8px 12px;
+  }
+
+  .filter a {
+    padding: 8px;
+  }
+
   .row {
     grid-template-columns: 56px minmax(0, 1fr);
     align-items: start;
