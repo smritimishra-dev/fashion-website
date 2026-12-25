@@ -1,0 +1,119 @@
+// The real library with invented answers. The access rules themselves need the real database.
+import { createClient } from '@supabase/supabase-js';
+import { expect, test } from 'vitest';
+import { SourceError } from '../src/admin/source';
+import { connectSupabase, createSupabaseSource } from '../src/admin/supabaseSource';
+
+const PROJECT = 'https://example.test';
+const COUNT = { S: 1, M: 2, L: 3, XL: 4, XXL: 5 };
+const DETAILS = {
+  name: 'Silk Saree',
+  department: 'couture' as const,
+  price: 45000,
+  image: null,
+  description: 'Red silk',
+  colour: 'Red',
+  fabric: '',
+  occasion: '',
+  newIn: false,
+  signature: false,
+  hidden: true,
+};
+const LOGIN = {
+  access_token: 'invented',
+  refresh_token: 'invented',
+  token_type: 'bearer',
+  expires_in: 3600,
+  user: { id: 'user-1', email: 'admin@example.com' },
+};
+
+/** Answers every request in order and remembers what was asked. */
+function connect(...answers: [status: number, body: unknown][]) {
+  const requests: { method: string; path: string; body: unknown }[] = [];
+  const fakeFetch = async (input: string | URL | Request, init?: RequestInit) => {
+    const { pathname, search } = new URL(String(input));
+    const body = typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body;
+    requests.push({ method: init?.method ?? 'GET', path: decodeURIComponent(pathname + search), body });
+    const answer = answers.shift();
+    if (!answer) throw new TypeError('No connection');
+    return new Response(answer[0] === 204 ? null : JSON.stringify(answer[1]), { status: answer[0] });
+  };
+  const client = createClient(PROJECT, 'sb_publishable_invented', {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: fakeFetch },
+  });
+  return { source: createSupabaseSource(client), requests };
+}
+
+test('only a user with a row in "admins" is an admin', async () => {
+  const admin = connect([200, LOGIN], [200, [{ user_id: 'user-1' }]]);
+  expect(await admin.source.signIn('admin@example.com', ' secret ')).toEqual({
+    email: 'admin@example.com',
+    isAdmin: true,
+  });
+  expect(admin.requests[0]?.body).toMatchObject({ password: ' secret ' });
+  expect(admin.requests[1]?.path).toContain('user_id=eq.user-1');
+
+  const other = connect([200, LOGIN], [200, []]);
+  expect(await other.source.signIn('visitor@example.com', 'x')).toMatchObject({ isAdmin: false });
+});
+
+test('a wrong login is not mixed up with a missing connection', async () => {
+  const wrong = connect([400, { error_code: 'invalid_credentials', msg: 'Invalid login credentials' }]);
+  await expect(wrong.source.signIn('admin@example.com', 'x')).rejects.toEqual(new SourceError('wrong-login'));
+  await expect(connect().source.signIn('admin@example.com', 'x')).rejects.toEqual(new SourceError('unavailable'));
+});
+
+test('nobody is logged in at first', async () => {
+  expect(await connect().source.getSession()).toBeNull();
+});
+
+test('refusals of the database get the right words', async () => {
+  const cases = [
+    [401, '42501', 'signed-out'],
+    [401, 'PGRST303', 'signed-out'],
+    [403, '42501', 'not-allowed'],
+    [409, '23505', 'id-taken'],
+    [409, '23503', 'wrong-sizes'],
+    [500, 'XX000', 'unavailable'],
+  ] as const;
+  for (const [status, code, reason] of cases) {
+    const { source } = connect([status, { code, message: '', details: null, hint: null }]);
+    await expect(source.addProduct({ id: 'silk-saree', ...DETAILS }), code).rejects.toEqual(new SourceError(reason));
+  }
+});
+
+test('an update that changes no row counts as refused', async () => {
+  await expect(connect([200, []]).source.saveProduct('silk-saree', DETAILS)).rejects.toEqual(
+    new SourceError('not-allowed'),
+  );
+  const { source, requests } = connect([200, [{ id: 'silk-saree' }]]);
+  await source.saveProduct('silk-saree', DETAILS);
+  expect(requests[0]).toMatchObject({ method: 'PATCH', body: { fabric: null, new_in: false } });
+  // The database gives nobody the right to change the id, so it must not be sent.
+  expect(requests[0]?.body).not.toHaveProperty('id');
+});
+
+test('all sizes are saved in one step', async () => {
+  const { source, requests } = connect([204, null]);
+  await source.saveStock('silk-saree', COUNT);
+  expect(requests).toMatchObject([
+    { method: 'POST', path: '/rest/v1/rpc/save_stock', body: { target_product: 'silk-saree', quantities: COUNT } },
+  ]);
+});
+
+test('photos go to their own folder, and a refused photo is not saved', async () => {
+  const photo = new File(['x'], 'my photo.png', { type: 'image/png' });
+  const good = connect([200, { Id: '1', Key: 'x' }]);
+  const image = await good.source.uploadPhoto('silk-saree', photo);
+  expect(image).toMatch(/^silk-saree\/[0-9a-f-]{36}\.png$/);
+  expect(good.source.getPhotoUrl(image)).toBe(`${PROJECT}/storage/v1/object/public/product-photos/${image}`);
+  expect(good.source.getPhotoUrl('/assets/explore 1.jpg')).toBe('/assets/explore 1.jpg');
+
+  const refused = connect([400, { statusCode: '403', error: 'Unauthorized', message: 'row-level security' }]);
+  await expect(refused.source.uploadPhoto('silk-saree', photo)).rejects.toEqual(new SourceError('not-allowed'));
+});
+
+test('the secret key is refused', () => {
+  expect(() => connectSupabase(PROJECT, 'sb_secret_invented')).toThrow('secret key');
+});
