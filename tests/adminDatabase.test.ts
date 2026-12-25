@@ -26,6 +26,14 @@ test('the database and the app have the same sizes and photo limits', () => {
   expect(photosSql).toContain(`${MAX_PHOTO_BYTES}, array[${PHOTO_TYPES.map((type) => `'${type}'`).join(', ')}]`);
 });
 
+test('visitors learn yes or no about a size, never the number', () => {
+  const [, availability = ''] = catalogueSql.split('create function public.get_availability()');
+  expect(availability).toContain('returns table (product_id text, size text, is_available boolean)');
+  expect(availability).toContain('where not product.hidden and not stock.is_sample;');
+  // Row access is not enough: anon must not get any right on the table itself.
+  expect(catalogueSql).not.toMatch(/on public\.stock to [^;]*anon/);
+});
+
 const ROW = {
   id: 'silk-saree',
   name: 'Silk Saree',

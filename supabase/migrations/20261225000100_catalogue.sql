@@ -93,7 +93,7 @@ grant insert (id, name, price, image, description, colour, fabric, occasion, new
 grant update (name, price, image, description, colour, fabric, occasion, new_in, signature, hidden)
   on public.products to authenticated;
 
--- Visitors get no stock numbers.
+-- Visitors get no stock numbers, only the yes or no of get_availability below.
 grant select on public.stock to authenticated;
 grant insert (product_id, size, quantity, is_sample) on public.stock to authenticated;
 grant update (quantity, is_sample) on public.stock to authenticated;
@@ -160,3 +160,25 @@ $$;
 
 revoke execute on function public.save_stock(text, jsonb) from public, anon;
 grant execute on function public.save_stock(text, jsonb) to authenticated;
+
+-- Availability for the shop --------------------------------------------------
+
+-- Tells everybody whether a size can be bought, but never how many pieces there are.
+-- It runs with the rights of its owner, because visitors cannot read the stock table.
+-- So it takes no input, and it leaves out hidden products and invented sample numbers.
+-- A size without an answer was not counted: the shop must not call it sold out.
+create function public.get_availability()
+returns table (product_id text, size text, is_available boolean)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select stock.product_id, stock.size, stock.quantity > 0
+  from public.stock as stock
+  join public.products as product on product.id = stock.product_id
+  where not product.hidden and not stock.is_sample;
+$$;
+
+revoke execute on function public.get_availability() from public;
+grant execute on function public.get_availability() to anon, authenticated;
