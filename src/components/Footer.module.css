@@ -1,26 +1,25 @@
 .footer {
   padding: 48px var(--page-space) 24px;
-  background: #111;
+  background: var(--black);
   color: var(--white);
-  font-size: 0.95rem;
 }
 
 .groups {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 24px 32px;
-  max-width: var(--page-width);
+  max-width: calc(var(--page-width) - 2 * var(--page-space));
   margin: 0 auto 32px;
 }
 
 .groups h2 {
   margin-bottom: 8px;
-  font-size: 1.05rem;
+  font-size: 1.25rem;
 }
 
 .groups a {
   display: inline-block;
-  padding: 8px 0;
+  padding: 9px 0;
   color: #ccc;
   text-decoration: none;
 }
@@ -33,26 +32,8 @@
 }
 
 .note {
-  max-width: var(--page-width);
+  max-width: calc(var(--page-width) - 2 * var(--page-space));
   margin: 0 auto;
-  padding-top: 20px;
-  border-top: 1px solid #333;
-  color: #aaa;
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .footer {
-  background: var(--black);
-  font-size: 1rem;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .groups h2 {
-  font-size: 1.25rem;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .note {
-  border-top: 0;
-  color: #cbbfc0;
-  text-align: left;
+  color: #ccc;
+  font-size: 0.875rem;
 }

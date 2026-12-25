@@ -1,37 +1,47 @@
-.page {
-  max-width: 960px;
+.page h1 {
+  margin-bottom: clamp(24px, 3vw, 40px);
+  font-size: var(--text-page);
+  line-height: 0.95;
 }
 
-.page h1 {
-  margin-bottom: 28px;
-  font-size: clamp(2rem, 5vw, 3rem);
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px clamp(32px, 6vw, 96px);
+}
+
+.lines {
+  display: grid;
+  gap: 24px;
 }
 
 .line {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr) auto;
-  gap: 20px;
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  gap: 24px;
 }
 
 .photo {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 10px;
+  background: var(--soft);
 }
 
 .text h2 {
-  font-size: 1.2rem;
+  font-size: 1.75rem;
 }
 
 .text h2 a {
+  display: inline-block;
+  margin-block: -7px;
+  padding-block: 7px;
   color: inherit;
   text-decoration: none;
 }
 
 .text h2 a:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .text p {
@@ -43,7 +53,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .remove {
@@ -51,21 +61,25 @@
   padding: 0 4px;
   border: 0;
   background: none;
-  color: #a61b1b;
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
+.remove:hover {
+  color: var(--accent);
+}
+
 .lineTotal {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: var(--text-large);
+  font-weight: 600;
 }
 
 .summary {
-  max-width: 420px;
-  margin-left: auto;
-  padding: 24px 0 0;
-  border-top: 2px solid var(--black);
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--soft);
 }
 
 .summary dl {
@@ -89,20 +103,31 @@
 
 .total {
   margin-top: 6px;
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
+/* Room for the longer message, so nothing moves when it appears. */
 .note {
+  min-height: 3lh;
   margin-top: 12px;
   color: var(--text-muted);
-  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    position: static;
+  }
 }
 
 @media (max-width: 600px) {
   .line {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 16px;
   }
 
   .lineTotal {

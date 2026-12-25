@@ -8,7 +8,7 @@
 
 .page h1 {
   grid-column: 1 / -1;
-  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+  font-size: var(--text-page);
   line-height: 0.9;
   overflow-wrap: anywhere;
 }
@@ -35,7 +35,7 @@
 
 .about {
   grid-area: 2 / 1;
-  font-size: 1.125rem;
+  font-size: var(--text-large);
 }
 
 .about dl {

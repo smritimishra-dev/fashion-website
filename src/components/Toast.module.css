@@ -12,29 +12,20 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   padding: 14px 22px;
-  border-radius: 10px;
   background: var(--black);
-  box-shadow: 0 8px 30px rgb(0 0 0 / 30%);
   color: var(--white);
   pointer-events: auto;
 }
 
 .toast a {
-  color: var(--gold);
+  color: inherit;
   font-weight: 600;
+  text-underline-offset: 4px;
 }
 
-/* Directions A and B: above the Add to Bag bar on phones. */
+/* Above the bar with the bag button on the product page. */
 @media (max-width: 860px) {
-  :global(:is([data-design='a'], [data-design='b'])) .region {
+  .region {
     bottom: 92px;
   }
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .toast {
-  border-radius: var(--radius);
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .toast a {
-  color: var(--white);
 }

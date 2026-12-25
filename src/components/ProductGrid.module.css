@@ -1,18 +1,22 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 36px) clamp(12px, 2vw, 28px);
+  gap: clamp(24px, 3vw, 40px) clamp(12px, 2vw, 28px);
 }
 
+/* The photo stays clear: the heart is next to the name. */
 .card {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
 }
 
 .media {
-  aspect-ratio: 3 / 4;
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 12px;
-  background: #f0f0f0;
+  background: var(--soft);
 }
 
 .media img {
@@ -24,11 +28,12 @@
 }
 
 .text {
-  padding: 12px 4px 0;
+  padding-top: 12px;
 }
 
 .text h3 {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-size: var(--text-large);
+  font-stretch: 100%;
 }
 
 .text a {
@@ -40,7 +45,6 @@
 .text a::after {
   position: absolute;
   inset: 0;
-  border-radius: 12px;
   content: '';
 }
 
@@ -55,66 +59,20 @@
 
 .colour {
   color: var(--text-muted);
-  font-size: 0.85rem;
 }
 
 .price {
-  margin-top: 4px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Above the link that covers the card. */
 .wishlist {
-  position: absolute;
-  top: 8px;
-  right: 8px;
   z-index: 1;
+  margin: 2px -12px 0 0;
 }
 
 @media (max-width: 860px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-/* Directions A and B: a clear photo, with the heart next to the name. */
-:global(:is([data-design='a'], [data-design='b'])) .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .media {
-  grid-column: 1 / -1;
-  aspect-ratio: 2 / 3;
-  border-radius: 0;
-  background: var(--soft);
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .text {
-  padding: 12px 0 0;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .text h3 {
-  font-size: 1.25rem;
-}
-
-:global([data-design='b']) .text h3 {
-  font-size: 1.1rem;
-  font-stretch: 100%;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .colour {
-  font-size: 1rem;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .price {
-  margin-top: 0;
-  font-weight: 500;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .wishlist {
-  position: relative;
-  inset: auto;
-  margin: 2px -12px 0 0;
 }

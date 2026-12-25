@@ -1,8 +1,7 @@
 .picker {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #8a7a6f;
-  border-radius: 999px;
+  background: var(--soft);
 }
 
 .picker button {
@@ -24,10 +23,4 @@
   min-width: 28px;
   font-weight: 600;
   text-align: center;
-}
-
-:global(:is([data-design='a'], [data-design='b'])) .picker {
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--soft);
 }

@@ -32,7 +32,6 @@
   display: grid;
   place-items: center;
   height: 48px;
-  border-radius: var(--radius);
   background: var(--soft);
   font-weight: 500;
 }

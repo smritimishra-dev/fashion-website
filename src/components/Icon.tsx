@@ -4,8 +4,6 @@ const PATHS = {
   bag: 'M5 8h14l1 12.5H4L5 8Zm3.5 2.5V7a3.5 3.5 0 0 1 7 0v3.5',
   menu: 'M3 6h18M3 12h18M3 18h18',
   close: 'm5 5 14 14M19 5 5 19',
-  previous: 'm15 5-7 7 7 7',
-  next: 'm9 5 7 7-7 7',
   pause: 'M9 5v14M15 5v14',
   play: 'M8 5v14l11-7Z',
 } as const;

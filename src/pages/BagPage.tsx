@@ -31,43 +31,45 @@ export function BagPage() {
   return (
     <section className={`section ${styles.page}`}>
       <h1>Shopping Bag</h1>
-      <ul className={styles.lines}>
-        {lines.map((line) => (
-          <li key={`${line.id}/${line.size}`} className={styles.line}>
-            <div className={styles.photo}>
-              <ProductPhoto product={line.product} isDecorative isPriority />
-            </div>
-            <div className={styles.text}>
-              <h2>
-                <Link to={getProductPath(line.product)}>{line.product.name}</Link>
-              </h2>
-              <p>
-                {line.product.colour}, size {line.size}
-              </p>
-              <p>{formatPrice(line.product.price)}</p>
-              <div className={styles.controls}>
-                <QuantityPicker
-                  quantity={line.quantity}
-                  label={`Quantity of ${line.product.name}, ${line.product.colour}, size ${line.size}`}
-                  onChange={(quantity) =>
-                    save(changeQuantity(savedLines, { id: line.id, size: line.size, quantity }))
-                  }
-                />
-                <button
-                  type="button"
-                  className={styles.remove}
-                  aria-label={`Remove ${line.product.name}, ${line.product.colour}, size ${line.size}`}
-                  onClick={() => save(removeLine(savedLines, line))}
-                >
-                  Remove
-                </button>
+      <div className={styles.columns}>
+        <ul className={styles.lines}>
+          {lines.map((line) => (
+            <li key={`${line.id}/${line.size}`} className={styles.line}>
+              <div className={styles.photo}>
+                <ProductPhoto product={line.product} isDecorative isPriority />
               </div>
-            </div>
-            <p className={styles.lineTotal}>{formatPrice(line.total)}</p>
-          </li>
-        ))}
-      </ul>
-      <OrderSummary total={total} />
+              <div className={styles.text}>
+                <h2>
+                  <Link to={getProductPath(line.product)}>{line.product.name}</Link>
+                </h2>
+                <p>
+                  {line.product.colour}, size {line.size}
+                </p>
+                <p>{formatPrice(line.product.price)}</p>
+                <div className={styles.controls}>
+                  <QuantityPicker
+                    quantity={line.quantity}
+                    label={`Quantity of ${line.product.name}, ${line.product.colour}, size ${line.size}`}
+                    onChange={(quantity) =>
+                      save(changeQuantity(savedLines, { id: line.id, size: line.size, quantity }))
+                    }
+                  />
+                  <button
+                    type="button"
+                    className={styles.remove}
+                    aria-label={`Remove ${line.product.name}, ${line.product.colour}, size ${line.size}`}
+                    onClick={() => save(removeLine(savedLines, line))}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+              <p className={styles.lineTotal}>{formatPrice(line.total)}</p>
+            </li>
+          ))}
+        </ul>
+        <OrderSummary total={total} />
+      </div>
     </section>
   );
 }

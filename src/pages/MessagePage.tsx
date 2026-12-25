@@ -14,11 +14,9 @@ export function MessagePage({ title, text }: MessagePageProps) {
   return (
     <section className="section">
       <PageIntro title={title} text={text} />
-      <div className="section-end">
-        <Link to="/explore" className="button">
-          Explore Designs
-        </Link>
-      </div>
+      <Link to="/explore" className="button">
+        Explore Designs
+      </Link>
     </section>
   );
 }

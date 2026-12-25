@@ -1,29 +1,25 @@
 /* The form page: the form itself and, on wide screens, useful details next to it. */
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: start;
-  gap: 24px 48px;
-  max-width: 1040px;
-  margin: 0 auto;
+  gap: 40px clamp(32px, 7vw, 112px);
+  max-width: 1120px;
 }
 
 .narrow {
   max-width: 560px;
-  margin: 0 auto;
 }
 
-.panel {
-  padding: clamp(20px, 4vw, 40px);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--white);
+.aside {
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--soft);
 }
 
 .panel h2,
 .aside h2 {
   margin-bottom: 12px;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
 }
 
 .note {
@@ -56,10 +52,10 @@
 .field textarea {
   width: 100%;
   min-width: 0;
-  min-height: 48px;
+  min-height: 52px;
   padding: 10px 14px;
-  border: 1px solid #8c8c8c;
-  border-radius: 8px;
+  border: 1px solid #857f7f;
+  border-radius: 0;
   background: var(--white);
   color: inherit;
   font: inherit;
@@ -70,12 +66,11 @@
 }
 
 .field [aria-invalid='true'] {
-  border-color: #a61b1b;
+  border-color: var(--error);
 }
 
 .error {
-  color: #a61b1b;
-  font-size: 0.9rem;
+  color: var(--error);
 }
 
 .error:empty {
@@ -84,7 +79,8 @@
 
 .submit {
   width: 100%;
-  min-height: 48px;
+  min-height: 52px;
+  margin-top: 8px;
   border: 0;
 }
 
@@ -94,18 +90,19 @@
 
 .links {
   display: grid;
-  gap: 10px;
+  gap: 6px;
   margin: 24px 0;
 }
 
 .links a,
 .links button {
+  display: flex;
+  align-items: center;
   width: 100%;
-  min-height: 48px;
+  min-height: 52px;
   padding: 10px 16px;
-  border: 1px solid #8c8c8c;
-  border-radius: 8px;
-  background: none;
+  border: 0;
+  background: var(--soft);
   color: inherit;
   font-weight: 600;
   text-align: left;
@@ -115,8 +112,7 @@
 
 .links a:hover,
 .links button:hover {
-  border-color: var(--black);
-  background: var(--paper);
+  background: var(--soft-strong);
 }
 
 @media (max-width: 800px) {

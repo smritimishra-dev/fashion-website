@@ -76,7 +76,7 @@
 }
 
 .names p {
-  font-size: 1.125rem;
+  font-size: var(--text-large);
 }
 
 .photo {
@@ -92,7 +92,7 @@
 .visit p {
   max-width: 44ch;
   margin: 12px 0 28px;
-  font-size: 1.125rem;
+  font-size: var(--text-large);
 }
 
 @media (max-width: 860px) {
