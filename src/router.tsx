@@ -13,6 +13,7 @@ import { InfoPage } from './pages/InfoPage';
 import { NewInPage } from './pages/NewInPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProductPage } from './pages/ProductPage';
+import { SearchPage } from './pages/SearchPage';
 import { SignaturePage } from './pages/SignaturePage';
 import { WishlistPage } from './pages/WishlistPage';
 
@@ -32,6 +33,7 @@ export const router = createBrowserRouter([
           { path: '/explore', element: <Navigate to="/couture" replace /> },
           { path: '/new-in', element: <NewInPage /> },
           { path: '/signature', element: <SignaturePage /> },
+          { path: '/search', element: <SearchPage /> },
           { path: '/products/:productId', element: <ProductPage /> },
           { path: '/bag', element: <BagPage /> },
           { path: '/wishlist', element: <WishlistPage /> },

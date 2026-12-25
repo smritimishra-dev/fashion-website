@@ -1,6 +1,6 @@
 // Product catalogue: the only source of product data for the React pages.
 
-import type { Department } from './departments';
+import { DEPARTMENT_NAMES, type Department } from './departments';
 
 export const SIZES = ['S', 'M', 'L', 'XL', 'XXL'] as const;
 export type Size = (typeof SIZES)[number];
@@ -304,12 +304,33 @@ export function getCollection(name: CollectionName): Product[] {
   return PRODUCTS.filter(COLLECTION_FILTERS[name]);
 }
 
+function getDepartment(product: Product): Department {
+  return product.department ?? 'couture';
+}
+
 export function getDepartmentProducts(department: Department): Product[] {
-  return PRODUCTS.filter((product) => (product.department ?? 'couture') === department);
+  return PRODUCTS.filter((product) => getDepartment(product) === department);
 }
 
 export function getProductsOfType(type: CoutureType): Product[] {
   return PRODUCTS.filter((product) => product.type === type);
+}
+
+function getWords(text: string): string[] {
+  return text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+}
+
+/** Every word must be the start of a word in the name, colour, fabric, type or department. */
+export function searchProducts(query: string): Product[] {
+  // Without the last "s", so "gowns" finds a gown.
+  const wanted = getWords(query).map((word) => word.replace(/(?<=...)s$/, ''));
+  if (wanted.length === 0) return [];
+  return PRODUCTS.filter((product) => {
+    const { name, colour, fabric = '', type } = product;
+    const typeName = type ? COUTURE_TYPE_NAMES[type] : '';
+    const words = getWords([name, colour, fabric, typeName, DEPARTMENT_NAMES[getDepartment(product)]].join(' '));
+    return wanted.every((start) => words.some((word) => word.startsWith(start)));
+  });
 }
 
 /** The products that follow this one in the catalogue, starting again at the top. */

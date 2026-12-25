@@ -12,6 +12,7 @@ import {
   getProductPath,
   getProductsOfType,
   getRelatedProducts,
+  searchProducts,
 } from '../src/data/products';
 
 const PUBLIC_FOLDER = new URL('../public', import.meta.url);
@@ -66,6 +67,19 @@ test('every couture type shows at least one design, and only couture', () => {
     expect(products.length, type).toBeGreaterThan(0);
     for (const product of products) expect(product.department ?? 'couture', product.id).toBe('couture');
   }
+});
+
+test('search finds designs by name, colour, fabric, type and department', () => {
+  const findIds = (query: string) => searchProducts(query).map((product) => product.id);
+  expect(findIds('sarees')).toEqual(['bridal-sarees', 'designer-saree']);
+  expect(findIds('  LAVENDER lehenga ')).toEqual(['floral-lehenga-lavender']);
+  expect(findIds('chiffon')).toEqual(['flow-light-blue']);
+  expect(findIds('gowns')).toEqual(['anarkali-gown', 'golden-tissue-anarkali']);
+  expect(findIds('couture')).toHaveLength(PRODUCTS.length);
+});
+
+test('search shows nothing for an empty text or a word that no design has', () => {
+  for (const query of ['', '  ', '%', 'necklace', 'red necklace']) expect(searchProducts(query), query).toEqual([]);
 });
 
 test('an unknown id is not guessed', () => {
