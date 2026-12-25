@@ -3,15 +3,6 @@ export interface PageLink {
   readonly label: string;
 }
 
-export const MAIN_LINKS: readonly PageLink[] = [
-  { path: '/', label: 'Home' },
-  { path: '/explore', label: 'Explore Designs' },
-  { path: '/new-in', label: 'New In' },
-  { path: '/signature', label: 'Signature Designs' },
-  { path: '/book', label: 'Book Now' },
-  { path: '/contact', label: 'Contact' },
-];
-
 const COMPANY_LINKS: readonly PageLink[] = [
   { path: '/about', label: 'About Us' },
   { path: '/sustainability', label: 'Sustainability' },

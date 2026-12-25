@@ -1,6 +1,6 @@
 # House of Rekha — Luxury Indian Couture E-Commerce & Analytics Portfolio
 
-**House of Rekha** is a demo e-commerce website for a single-brand luxury Indian couture boutique specializing in bridal and occasion wear. The website features bespoke couture collections priced between **₹7,000 and ₹75,000 per piece**, with a product gallery, shopping bag, wishlist and appointment form.
+**House of Rekha** is a demo e-commerce website for a single-brand luxury Indian couture boutique specializing in bridal and occasion wear. The website features bespoke couture collections priced between **₹7,000 and ₹75,000 per piece**, with a product gallery, search, shopping bag, wishlist and appointment form.
 
 This repository combines the front-end web application with a comprehensive **Data Analytics Case Study** created for a **Google Data Analytics Apprenticeship** application.
 
@@ -20,16 +20,23 @@ It is a demo store. The bag, wishlist, profile, booking and contact forms work, 
 
 The site began as plain HTML pages and moved to React one page at a time. Links of the old site still lead to the matching new pages.
 
+### Design
+* A quiet couture look: black, white and off-white, thin capitals, and a clear header over a full-screen film.
+* The product page shows the whole outfit and the bag button without scrolling, on phones, tablets and computers. A click opens the photo large.
+* Motion uses only CSS and browser features, such as View Transitions: a photo in the grid grows into the photo of the product page. Visitors who prefer reduced motion see the pages without it.
+
 ### How the code is organised
 
 | Folder or file | Job |
 | :--- | :--- |
 | [`src/data/products.ts`](src/data/products.ts) | The only source of product data: 24 typed designs |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
-| [`src/components/`](src/components/) | Header, footer, product grid, slideshow and other shared parts |
+| [`src/data/departments.ts`](src/data/departments.ts) | The three departments: Couture, Jewellery, Accessories |
+| [`src/components/`](src/components/) | Header, footer, product grid, photo viewer and other shared parts |
 | [`src/pages/`](src/pages/) | One component for each page |
 | [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
 | [`src/store/`](src/store/) | Rules of the bag and wishlist, and saving them in the browser |
+| [`src/hooks/`](src/hooks/), [`src/utils/`](src/utils/) | Scroll effects, page titles, keyboard focus and other helpers |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos and video |
 | [`tests/`](tests/) | Tests for the catalogue, the old links, the bag, the wishlist and the forms |
@@ -55,11 +62,13 @@ npm run dev
 
 | Address | What it shows |
 | :--- | :--- |
-| `/` | Video, featured designs and a slideshow of the collections |
-| `/explore` | 20 designs |
+| `/` | Film, couture by type, new and signature designs |
+| `/couture` | All 24 designs, also by type, for example `/couture/sarees` |
+| `/jewellery`, `/accessories` | Ready for the first pieces, no products yet |
 | `/new-in` | New arrivals |
-| `/signature` | Four signature designs with a slideshow |
-| `/products/:productId` | Photo, price and details of one design |
+| `/signature` | Four signature designs |
+| `/search` | Search by name, colour, material, type or department |
+| `/products/:productId` | Photo, price, size and details of one design |
 | `/bag`, `/wishlist` | Saved designs, quantities and totals |
 | `/account` | Demo profile, without a password |
 | `/book` | Appointment form that offers only times within the opening hours |
