@@ -1,5 +1,11 @@
 // Invented data in memory for development and tests. It is never part of the build.
-import { type CatalogueProduct, fromBuiltIn, getPossibleDepartments, getSizes } from '../../data/catalogue';
+import {
+  type CatalogueProduct,
+  type ProductDetails,
+  fromBuiltIn,
+  getPossibleDepartments,
+  getSizes,
+} from '../../data/catalogue';
 import { PRODUCTS, getDepartment } from '../../data/products';
 import { makePhotoPath } from '../photos';
 import { type AdminSource, type Session, SourceError } from '../source';
@@ -43,6 +49,10 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
     return product;
   }
 
+  function checkType({ department, type }: ProductDetails): void {
+    if (type && department !== 'couture') throw new SourceError('unavailable');
+  }
+
   function change(id: string, changes: Partial<CatalogueProduct>): void {
     products = products.map((product) => (product.id === id ? { ...product, ...changes } : product));
   }
@@ -82,11 +92,13 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
     async addProduct(product) {
       await checkAdmin();
       if (products.some((other) => other.id === product.id)) throw new SourceError('id-taken');
+      checkType(product);
       products = [...products, { ...product, stock: null }];
     },
     async saveProduct(id, details) {
       await checkAdmin();
       if (!getPossibleDepartments(find(id)).includes(details.department)) throw new SourceError('wrong-sizes');
+      checkType(details);
       change(id, details);
     },
     async saveStock(id, quantities) {

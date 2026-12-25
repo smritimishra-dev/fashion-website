@@ -15,6 +15,7 @@ import { SIZES } from '../src/data/products';
 
 const VALUES: ProductValues = {
   department: 'couture',
+  type: '',
   photo: '',
   name: 'Silk Saree',
   price: '₹45,000',
@@ -43,6 +44,14 @@ test('a product needs a name, price, description and colour', () => {
   expect(checkProduct(VALUES, WITH_PHOTO)).toEqual({});
   const empty = { ...VALUES, name: '', price: '0', description: '', colour: '' };
   expect(Object.keys(checkProduct(empty, WITH_PHOTO))).toEqual(['name', 'price', 'description', 'colour']);
+});
+
+test('the type is optional and only for couture', () => {
+  const lehenga = { ...VALUES, type: 'lehengas' };
+  expect(checkProduct(lehenga, WITH_PHOTO)).toEqual({});
+  expect(readProductDetails(lehenga, null).type).toBe('lehengas');
+  expect(readProductDetails(VALUES, null).type).toBeNull();
+  expect(readProductDetails({ ...lehenga, department: 'jewellery' }, null).type).toBeNull();
 });
 
 test('only a hidden product can be saved without a photo', () => {

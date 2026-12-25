@@ -2,32 +2,32 @@
 -- Running it again adds what is missing and never overwrites a change.
 
 insert into public.products
-  (id, name, department, price, image, description, colour, fabric, occasion, new_in, signature)
+  (id, name, department, type, price, image, description, colour, fabric, occasion, new_in, signature)
 values
-  ('anarkali-kurti', 'Anarkali Kurti', 'couture', 10000, '/assets/explore 1.jpg', 'Classic black anarkali with golden border', 'Black', null, null, false, false),
-  ('jacket-lehenga', 'Jacket Lehenga Set', 'couture', 45000, '/assets/explore 2.jpg', 'Mirror Jacket Lehenga Set', 'Sage Green', null, null, false, false),
-  ('lehenga-choli', 'Lehenga Choli', 'couture', 25000, '/assets/explore 3.jpg', 'Royal Green lehenga with hand-stitched details', 'Royal Green', null, null, false, false),
-  ('bridal-sarees', 'Bridal Sarees', 'couture', 18000, '/assets/explore 4.jpg', 'Elegant golden saree paired with contrasting red blouse', 'Gold and Red', null, 'Bridal', false, false),
-  ('flow-light-blue', 'Flow Of Light Blue', 'couture', 12000, '/assets/explore 5.jpg', 'Blue Chiffon Cape Floor', 'Light Blue', 'Chiffon', null, false, false),
-  ('indo-western-ensemble', 'Indo Western Ensemble', 'couture', 9500, '/assets/explore 6.jpg', 'Pink Silk Zari Collared Embroidered Coat And Pant', 'Pink', 'Silk', null, false, false),
-  ('anarkali-gown', 'Anarkali Gown', 'couture', 11000, '/assets/explore 7.jpg', 'Anarkali Gown with embroidery for parties', 'Royal Blue', null, 'Party', false, false),
-  ('black-printed-anarkali', 'Black Printed Anarkali Suit', 'couture', 36000, '/assets/explore 8.jpg', 'Organza anarkali, featuring exquisite embroidery', 'Black', 'Organza', null, false, false),
-  ('golden-tissue-anarkali', 'Golden Tissue Anarkali Gown', 'couture', 13000, '/assets/explore 9.jpg', 'Hand Embroidered Sequins & Silk Border Detailing', 'Gold', 'Tissue with silk border', null, true, false),
-  ('sharara-salwar', 'Sharara Salwar Suit', 'couture', 7000, '/assets/explore 10.jpg', 'Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set', 'Light Pink', 'Tabby organza', null, true, false),
-  ('plazzo-suit', 'Palazzo Suit Set', 'couture', 8500, '/assets/explore 11.jpg', 'Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set', 'Maroon', 'Chinon silk', 'Festive and party wear', true, false),
-  ('floral-lehenga-lavender', 'Floral Printed Lehenga Choli', 'couture', 30000, '/assets/explore 12.jpg', 'Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set', 'Dark Lavender', 'Organza', null, true, false),
-  ('floral-lehenga-red', 'Floral Printed Lehenga Choli', 'couture', 28000, '/assets/explore 13.jpg', 'Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set', 'Dark Red', 'Organza', null, true, false),
-  ('plazzo-anarkali', 'Palazzo Suit Anarkali Style', 'couture', 40000, '/assets/explore 14.jpg', 'Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta', 'Soft Coral', null, null, true, false),
-  ('arka-cape', 'Arka Cape Set', 'couture', 65000, '/assets/explore 15.jpg', 'Perfect for festive evenings, parties, and modern celebrations', 'Coral Red', null, 'Festive evenings and parties', true, false),
-  ('lehenga-suit', 'Lehenga Suit', 'couture', 50000, '/assets/explore 16.jpg', 'Green tissue sharara with trims border, raw silk kurta and organza dupatta', 'Green', 'Tissue, raw silk and organza', null, true, false),
-  ('indo-western-lehenga', 'Indo Western Lehenga Choli', 'couture', 52000, '/assets/explore 17.jpg', 'Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha', 'Orange', null, 'Wedding and party', false, false),
-  ('indo-western-set', 'Indo Western Set', 'couture', 9000, '/assets/explore 18.jpg', 'Mirror Indo Western Lehenga Choli Pant Designer Wedding Party', 'Teal', null, 'Wedding and party', false, false),
-  ('kurti-sharara', 'Kurti and Sharara Set', 'couture', 12000, '/assets/explore 19.jpg', 'Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara', 'Maroon', null, null, false, false),
-  ('sequin-mini-dress', 'Sequin Mini Dress with Sheer Overlay', 'couture', 75000, '/assets/explore 20.jpg', 'Chic partywear dress with heavy sequin work', 'Gold', null, 'Party', false, false),
-  ('signature-anarkali', 'Signature Anarkali', 'couture', 35000, '/assets/sig-21.jpg', 'Our most iconic design, crafted with intricate embroidery and luxurious fabrics that define timeless elegance', 'Olive Green', null, null, false, true),
-  ('royal-lehenga', 'Royal Lehenga', 'couture', 55000, '/assets/sig-22.jpg', 'Exquisite bridal wear that defines elegance and sophistication for your most special moments', 'Multicolour', null, 'Bridal', false, true),
-  ('designer-saree', 'Designer Saree', 'couture', 25000, '/assets/red saree.jpg', 'A handwoven masterpiece that celebrates the timeless beauty of Indian tradition and craftsmanship', 'Deep Red', null, null, false, true),
-  ('indo-western-fusion', 'Indo-Western Fusion', 'couture', 28000, '/assets/sig-24.jpg', 'A contemporary design that blends traditional craftsmanship with modern aesthetics for the global woman', 'Red', null, null, false, true)
+  ('anarkali-kurti', 'Anarkali Kurti', 'couture', 'anarkalis', 10000, '/assets/explore 1.jpg', 'Classic black anarkali with golden border', 'Black', null, null, false, false),
+  ('jacket-lehenga', 'Jacket Lehenga Set', 'couture', 'lehengas', 45000, '/assets/explore 2.jpg', 'Mirror Jacket Lehenga Set', 'Sage Green', null, null, false, false),
+  ('lehenga-choli', 'Lehenga Choli', 'couture', 'lehengas', 25000, '/assets/explore 3.jpg', 'Royal Green lehenga with hand-stitched details', 'Royal Green', null, null, false, false),
+  ('bridal-sarees', 'Bridal Sarees', 'couture', 'sarees', 18000, '/assets/explore 4.jpg', 'Elegant golden saree paired with contrasting red blouse', 'Gold and Red', null, 'Bridal', false, false),
+  ('flow-light-blue', 'Flow Of Light Blue', 'couture', null, 12000, '/assets/explore 5.jpg', 'Blue Chiffon Cape Floor', 'Light Blue', 'Chiffon', null, false, false),
+  ('indo-western-ensemble', 'Indo Western Ensemble', 'couture', 'indo-western', 9500, '/assets/explore 6.jpg', 'Pink Silk Zari Collared Embroidered Coat And Pant', 'Pink', 'Silk', null, false, false),
+  ('anarkali-gown', 'Anarkali Gown', 'couture', 'anarkalis', 11000, '/assets/explore 7.jpg', 'Anarkali Gown with embroidery for parties', 'Royal Blue', null, 'Party', false, false),
+  ('black-printed-anarkali', 'Black Printed Anarkali Suit', 'couture', 'anarkalis', 36000, '/assets/explore 8.jpg', 'Organza anarkali, featuring exquisite embroidery', 'Black', 'Organza', null, false, false),
+  ('golden-tissue-anarkali', 'Golden Tissue Anarkali Gown', 'couture', 'anarkalis', 13000, '/assets/explore 9.jpg', 'Hand Embroidered Sequins & Silk Border Detailing', 'Gold', 'Tissue with silk border', null, true, false),
+  ('sharara-salwar', 'Sharara Salwar Suit', 'couture', 'suits', 7000, '/assets/explore 10.jpg', 'Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set', 'Light Pink', 'Tabby organza', null, true, false),
+  ('plazzo-suit', 'Palazzo Suit Set', 'couture', 'suits', 8500, '/assets/explore 11.jpg', 'Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set', 'Maroon', 'Chinon silk', 'Festive and party wear', true, false),
+  ('floral-lehenga-lavender', 'Floral Printed Lehenga Choli', 'couture', 'lehengas', 30000, '/assets/explore 12.jpg', 'Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set', 'Dark Lavender', 'Organza', null, true, false),
+  ('floral-lehenga-red', 'Floral Printed Lehenga Choli', 'couture', 'lehengas', 28000, '/assets/explore 13.jpg', 'Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set', 'Dark Red', 'Organza', null, true, false),
+  ('plazzo-anarkali', 'Palazzo Suit Anarkali Style', 'couture', 'suits', 40000, '/assets/explore 14.jpg', 'Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta', 'Soft Coral', null, null, true, false),
+  ('arka-cape', 'Arka Cape Set', 'couture', null, 65000, '/assets/explore 15.jpg', 'Perfect for festive evenings, parties, and modern celebrations', 'Coral Red', null, 'Festive evenings and parties', true, false),
+  ('lehenga-suit', 'Lehenga Suit', 'couture', 'suits', 50000, '/assets/explore 16.jpg', 'Green tissue sharara with trims border, raw silk kurta and organza dupatta', 'Green', 'Tissue, raw silk and organza', null, true, false),
+  ('indo-western-lehenga', 'Indo Western Lehenga Choli', 'couture', 'lehengas', 52000, '/assets/explore 17.jpg', 'Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha', 'Orange', null, 'Wedding and party', false, false),
+  ('indo-western-set', 'Indo Western Set', 'couture', 'indo-western', 9000, '/assets/explore 18.jpg', 'Mirror Indo Western Lehenga Choli Pant Designer Wedding Party', 'Teal', null, 'Wedding and party', false, false),
+  ('kurti-sharara', 'Kurti and Sharara Set', 'couture', 'suits', 12000, '/assets/explore 19.jpg', 'Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara', 'Maroon', null, null, false, false),
+  ('sequin-mini-dress', 'Sequin Mini Dress with Sheer Overlay', 'couture', null, 75000, '/assets/explore 20.jpg', 'Chic partywear dress with heavy sequin work', 'Gold', null, 'Party', false, false),
+  ('signature-anarkali', 'Signature Anarkali', 'couture', 'anarkalis', 35000, '/assets/sig-21.jpg', 'Our most iconic design, crafted with intricate embroidery and luxurious fabrics that define timeless elegance', 'Olive Green', null, null, false, true),
+  ('royal-lehenga', 'Royal Lehenga', 'couture', 'lehengas', 55000, '/assets/sig-22.jpg', 'Exquisite bridal wear that defines elegance and sophistication for your most special moments', 'Multicolour', null, 'Bridal', false, true),
+  ('designer-saree', 'Designer Saree', 'couture', 'sarees', 25000, '/assets/red saree.jpg', 'A handwoven masterpiece that celebrates the timeless beauty of Indian tradition and craftsmanship', 'Deep Red', null, null, false, true),
+  ('indo-western-fusion', 'Indo-Western Fusion', 'couture', 'indo-western', 28000, '/assets/sig-24.jpg', 'A contemporary design that blends traditional craftsmanship with modern aesthetics for the global woman', 'Red', null, null, false, true)
 on conflict (id) do nothing;
 
 -- SAMPLE DATA: these numbers are invented. They are not a real count.

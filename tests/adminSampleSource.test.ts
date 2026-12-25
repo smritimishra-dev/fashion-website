@@ -57,7 +57,8 @@ test('an admin adds, hides and counts a product', async () => {
 
 test('sizes that do not fit the department are refused', async () => {
   const source = await openAs('admin@example.com');
-  const { id: coutureId, stock: _, ...details } = (await source.listProducts())[0]!;
+  const { id: coutureId, stock: _, ...first } = (await source.listProducts())[0]!;
+  const details = { ...first, type: null };
   const wrongSizes = new SourceError('wrong-sizes');
   await expect(source.saveStock(coutureId, { 'One size': 1 })).rejects.toEqual(wrongSizes);
   await expect(source.saveProduct(coutureId, { ...details, department: 'jewellery' })).rejects.toEqual(wrongSizes);
@@ -73,6 +74,16 @@ test('sizes that do not fit the department are refused', async () => {
     department: 'accessories',
     stock: { quantities: { 'One size': 3 } },
   });
+});
+
+test('only couture can have a type', async () => {
+  const source = await openAs('admin@example.com');
+  const { stock: _, ...details } = (await source.listProducts())[0]!;
+  expect(details.type).toBe('anarkalis');
+  const necklace = { ...details, id: 'necklace', department: 'jewellery' as const };
+  await expect(source.addProduct(necklace)).rejects.toEqual(new SourceError('unavailable'));
+  await source.addProduct({ ...necklace, type: null });
+  await expect(source.saveProduct('necklace', necklace)).rejects.toEqual(new SourceError('unavailable'));
 });
 
 test('the first stock numbers are marked as samples', async () => {

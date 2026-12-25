@@ -1,4 +1,4 @@
-import { type ProductDetails, type Quantities, type StockSize, readDepartment } from '../data/catalogue';
+import { type ProductDetails, type Quantities, type StockSize, readCoutureType, readDepartment } from '../data/catalogue';
 import type { Department } from '../data/departments';
 import { type FormErrors, type FormValues, checkEmail, checkText, collectErrors } from '../forms/checks';
 
@@ -18,6 +18,7 @@ export function checkLogin(values: FormValues<LoginField>): FormErrors<LoginFiel
 
 export const PRODUCT_FIELDS = [
   'department',
+  'type',
   'photo',
   'name',
   'price',
@@ -59,6 +60,7 @@ export function checkProduct(
     isTicked(values.shown) && !photo.hasPhoto ? 'Add a photo, or untick "Show in the shop" below.' : undefined;
   return collectErrors<ProductField>({
     department: readDepartment(values.department) ? undefined : 'Choose the department.',
+    type: undefined,
     photo: photo.problem ?? missingPhoto,
     name: checkText(values.name, 'Enter the name.'),
     price: checkPrice(values.price),
@@ -77,6 +79,7 @@ export function readProductDetails(values: ProductValues, image: string | null):
   return {
     name: values.name,
     department: values.department as Department,
+    type: values.department === 'couture' ? readCoutureType(values.type) : null,
     price: readWholeNumber(values.price) ?? 0,
     image,
     description: values.description,

@@ -5,6 +5,7 @@ import { FormField } from '../components/FormField';
 import { useToast } from '../components/Toast';
 import { type CatalogueProduct, getPossibleDepartments, readDepartment } from '../data/catalogue';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
+import { COUTURE_TYPES, COUTURE_TYPE_NAMES } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
 import { useAdmin } from './adminContext';
@@ -82,9 +83,10 @@ interface ProductFormProps {
   onSave: (values: ProductValues, photo: File | null) => Promise<void>;
 }
 
-function ProductForm({ product, department, submitLabel, onSave }: ProductFormProps) {
+function ProductForm({ product, department: firstDepartment, submitLabel, onSave }: ProductFormProps) {
   const { source } = useAdmin();
   const { submit, isSaving, failure } = useSubmit();
+  const [department, setDepartment] = useState(firstDepartment);
   const [preview, setPreview] = useState<string | null>(null);
   // A ref, because the form checks the fields before React shows the new photo.
   const photoRef = useRef<File | null>(null);
@@ -128,8 +130,12 @@ function ProductForm({ product, department, submitLabel, onSave }: ProductFormPr
           <div>
             <FormField name="department" label="Department" error={errors.department}>
               {(control) => (
-                <select {...control} defaultValue={department ?? ''}>
-                  {!department && <option value="">Choose…</option>}
+                <select
+                  {...control}
+                  value={department ?? ''}
+                  onChange={(event) => setDepartment(readDepartment(event.target.value))}
+                >
+                  {!firstDepartment && <option value="">Choose…</option>}
                   {departments.map((option) => (
                     <option key={option} value={option}>
                       {DEPARTMENT_NAMES[option]}
@@ -146,6 +152,20 @@ function ProductForm({ product, department, submitLabel, onSave }: ProductFormPr
               </p>
             )}
           </div>
+          {department === 'couture' && (
+            <FormField name="type" label="Type (optional)">
+              {(control) => (
+                <select {...control} defaultValue={product?.type ?? ''}>
+                  <option value="">No type</option>
+                  {COUTURE_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {COUTURE_TYPE_NAMES[type]}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </FormField>
+          )}
           <div className={styles.photoField}>
             {photoUrl ? (
               <img src={photoUrl} alt="The photo of this product" className={styles.photo} />

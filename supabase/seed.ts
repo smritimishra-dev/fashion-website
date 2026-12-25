@@ -11,6 +11,7 @@ function makeProductRow(product: Product): string {
     quote(product.id),
     quote(product.name),
     quote(getDepartment(product)),
+    quote(product.type),
     product.price,
     quote(product.image),
     quote(product.description),
@@ -40,7 +41,7 @@ export function makeSeed(products: readonly Product[]): string {
 -- Running it again adds what is missing and never overwrites a change.
 
 insert into public.products
-  (id, name, department, price, image, description, colour, fabric, occasion, new_in, signature)
+  (id, name, department, type, price, image, description, colour, fabric, occasion, new_in, signature)
 values
 ${products.map(makeProductRow).join(',\n')}
 on conflict (id) do nothing;

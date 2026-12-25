@@ -2,18 +2,32 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { MAX_PHOTO_BYTES, PHOTO_TYPES } from '../src/admin/photos';
-import { ONE_SIZE, getSizes, readProductRow, toDetailsRow } from '../src/data/catalogue';
+import { ONE_SIZE, fromBuiltIn, getSizes, readProductRow, toDetailsRow } from '../src/data/catalogue';
 import { DEPARTMENTS } from '../src/data/departments';
-import { PRODUCTS, SIZES } from '../src/data/products';
+import { COUTURE_TYPES, PRODUCTS, SIZES } from '../src/data/products';
 import { makeSeed } from '../supabase/seed';
 
-const readMigration = (name: string) =>
-  readFileSync(new URL(`../supabase/migrations/${name}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-const catalogueSql = readMigration('20261225000100_catalogue.sql');
-const photosSql = readMigration('20261225000200_product_photos.sql');
+const readSql = (name: string) =>
+  readFileSync(new URL(`../supabase/${name}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const catalogueSql = readSql('migrations/20261225000100_catalogue.sql');
+const photosSql = readSql('migrations/20261225000200_product_photos.sql');
 
 test('seed.sql has the current catalogue', async () => {
   await expect(makeSeed(PRODUCTS)).toMatchFileSnapshot('../supabase/seed.sql');
+});
+
+test('the checks for the live project expect the right numbers', () => {
+  const countRules = (sql: string) => sql.match(/^create policy/gm)?.length;
+  expect(readSql('checks/1_catalogue.sql')).toContain(`schemaname = 'public'), '${countRules(catalogueSql)}')`);
+  expect(readSql('checks/2_product_photos.sql')).toContain(`product photos'), '${countRules(photosSql)}')`);
+  expect(readSql('checks/2_product_photos.sql')).toContain(`'${MAX_PHOTO_BYTES}'`);
+
+  const seedCheck = readSql('checks/3_seed.sql');
+  const products = PRODUCTS.map((product) => fromBuiltIn(product, null));
+  const stockRows = products.flatMap((product) => getSizes(product.department));
+  expect(seedCheck).toContain(`from public.products), '${products.length}')`);
+  expect(seedCheck).toContain(`where type is null), '${products.filter((product) => !product.type).length}')`);
+  expect(seedCheck).toContain(`where is_sample), '${stockRows.length}')`);
 });
 
 test('every table has row level security', () => {
@@ -24,8 +38,10 @@ test('every table has row level security', () => {
 
 const quoteAll = (texts: readonly string[]) => texts.map((text) => `'${text}'`).join(', ');
 
-test('the database and the app have the same departments, sizes and photo limits', () => {
+test('the database and the app have the same departments, types, sizes and photo limits', () => {
   expect(catalogueSql).toContain(`department in (${quoteAll(DEPARTMENTS)})`);
+  expect(catalogueSql).toContain(`type in (${quoteAll(COUTURE_TYPES)})`);
+  expect(catalogueSql).toContain("check (type is null or department = 'couture')");
   expect(catalogueSql).toContain(`size in (${quoteAll([...SIZES, ONE_SIZE])})`);
   expect(photosSql).toContain(`${MAX_PHOTO_BYTES}, array[${quoteAll(PHOTO_TYPES)}]`);
 });
@@ -52,6 +68,7 @@ const ROW = {
   id: 'silk-saree',
   name: 'Silk Saree',
   department: 'couture' as const,
+  type: 'sarees' as const,
   price: 45000,
   image: null,
   description: 'Red silk',
@@ -74,6 +91,14 @@ test('a row becomes a product and the same row again', () => {
 test('an incomplete count is not shown as sold out', () => {
   expect(readProductRow({ ...ROW, stock: [] }).stock).toBeNull();
   expect(readProductRow({ ...ROW, stock: STOCK_ROWS.slice(1) }).stock).toBeNull();
+});
+
+test('admins may write every column that the app sends', () => {
+  const columns = Object.keys(toDetailsRow(readProductRow({ ...ROW, stock: [] }))).sort();
+  const readGrant = (command: string) =>
+    new RegExp(`grant ${command}\\s+\\(([^)]+)\\)\\s+on public\\.products`).exec(catalogueSql)?.[1]?.split(', ').sort();
+  expect(readGrant('update')).toEqual(columns);
+  expect(readGrant('insert')).toEqual([...columns, 'id'].sort());
 });
 
 test('jewellery and accessories have one number', () => {

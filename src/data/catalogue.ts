@@ -1,6 +1,6 @@
 // The catalogue as the database keeps it: products that can be hidden, and their stock.
 import { DEPARTMENTS, type Department } from './departments';
-import { type Product, SIZES, type Size, getDepartment } from './products';
+import { COUTURE_TYPES, type CoutureType, type Product, SIZES, type Size, getDepartment } from './products';
 
 export const ONE_SIZE = 'One size';
 export type StockSize = Size | typeof ONE_SIZE;
@@ -23,6 +23,11 @@ export function readDepartment(text: string | null): Department | null {
   return DEPARTMENTS.find((department) => department === text) ?? null;
 }
 
+/** Null when the text is not a type of couture. */
+export function readCoutureType(text: string | null): CoutureType | null {
+  return COUTURE_TYPES.find((type) => type === text) ?? null;
+}
+
 /** Pieces of each size that the department has. */
 export type Quantities = Readonly<Partial<Record<StockSize, number>>>;
 
@@ -36,6 +41,8 @@ export interface Stock {
 export interface ProductDetails {
   readonly name: string;
   readonly department: Department;
+  /** Only for couture, and null when it is not known. */
+  readonly type: CoutureType | null;
   /** Whole rupees. */
   readonly price: number;
   /** Only a hidden product can be without a photo. */
@@ -72,6 +79,7 @@ export interface StockRow {
 export interface ProductDetailsRow {
   readonly name: string;
   readonly department: Department;
+  readonly type: CoutureType | null;
   readonly price: number;
   readonly image: string | null;
   readonly description: string;
@@ -93,6 +101,7 @@ export function toDetailsRow(details: ProductDetails): ProductDetailsRow {
   return {
     name: details.name,
     department: details.department,
+    type: details.type,
     price: details.price,
     image: details.image,
     description: details.description,
@@ -121,6 +130,7 @@ export function readProductRow(row: ProductRow): CatalogueProduct {
     id: row.id,
     name: row.name,
     department: row.department,
+    type: row.type,
     price: row.price,
     image: row.image,
     description: row.description,
@@ -140,6 +150,7 @@ export function fromBuiltIn(product: Product, stock: Stock | null): CataloguePro
     id: product.id,
     name: product.name,
     department: getDepartment(product),
+    type: product.type ?? null,
     price: product.price,
     image: product.image,
     description: product.description,

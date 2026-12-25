@@ -9,6 +9,7 @@ const COUNT = { S: 1, M: 2, L: 3, XL: 4, XXL: 5 };
 const DETAILS = {
   name: 'Silk Saree',
   department: 'couture' as const,
+  type: 'sarees' as const,
   price: 45000,
   image: null,
   description: 'Red silk',
@@ -89,7 +90,7 @@ test('an update that changes no row counts as refused', async () => {
   );
   const { source, requests } = connect([200, [{ id: 'silk-saree' }]]);
   await source.saveProduct('silk-saree', DETAILS);
-  expect(requests[0]).toMatchObject({ method: 'PATCH', body: { fabric: null, new_in: false } });
+  expect(requests[0]).toMatchObject({ method: 'PATCH', body: { type: 'sarees', fabric: null, new_in: false } });
   // The database gives nobody the right to change the id, so it must not be sent.
   expect(requests[0]?.body).not.toHaveProperty('id');
 });
