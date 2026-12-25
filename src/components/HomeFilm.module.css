@@ -1,0 +1,36 @@
+.film {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #2a1512;
+}
+
+/* The people in the film stand a little left of the middle. */
+.film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 44% 30%;
+}
+
+.film button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 0;
+  background: rgb(0 0 0 / 70%);
+  color: var(--white);
+}
+
+.film button:hover {
+  background: #000;
+}
+
+.film button:focus-visible {
+  outline-offset: -5px;
+}

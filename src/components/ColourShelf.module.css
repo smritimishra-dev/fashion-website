@@ -3,7 +3,9 @@
 
   display: flex;
   gap: 6px;
-  /* The hidden texts of the closed designs reach past the last one. */
+  /* The hidden texts of the closed designs reach past the last one. The extra space is for the focus outline. */
+  margin-inline: -6px;
+  padding-inline: 6px;
   overflow-x: clip;
 }
 
@@ -66,44 +68,33 @@
   color: var(--accent);
 }
 
-/* No room for a row of narrow photos: fabrics lie on top of each other instead. */
+/* Not enough room for all of them: the shelf slides sideways, and every design shows from head to hem. */
 @media (max-width: 860px) {
   .shelf {
-    flex-direction: column;
-    gap: 4px;
+    --shelf-height: 330px;
+
+    margin-inline: calc(-1 * var(--page-space));
+    padding-inline: var(--page-space);
+    overflow-x: auto;
+    scroll-padding-inline: var(--page-space);
   }
 
   .shelf li,
   .shelf li[data-open='true'] {
-    flex: none;
+    flex: 0 0 132px;
   }
 
-  .shelf a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 12px;
+  .shelf a:focus-visible {
+    outline-offset: -3px;
   }
 
-  .photo {
-    order: 1;
-    height: 88px;
-  }
-
-  .photo img {
-    object-position: 50% 62%;
+  .shelf li[data-open='true'] .colour {
+    color: inherit;
   }
 
   .text {
     height: auto;
-    padding: 0;
-  }
-
-  .shelf li .colour,
-  .shelf li[data-open='true'] .colour {
-    color: inherit;
-    font-size: 1.25rem;
-    font-stretch: 100%;
+    padding-bottom: 12px;
   }
 
   .shelf li .more {

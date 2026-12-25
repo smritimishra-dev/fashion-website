@@ -1,39 +1,32 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
+import { HomeFilm } from '../components/HomeFilm';
 import { ProductGrid } from '../components/ProductGrid';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { getPhotoShape } from '../components/photoShape';
-import { PRODUCTS, type Product, formatPrice, getCollection, getProduct, getProductPath } from '../data/products';
+import { PRODUCTS, formatPrice, getCollection, getProduct, getProductPath } from '../data/products';
 import styles from './HomePageA.module.css';
 
-function pick(...ids: string[]): Product[] {
-  return ids.map(getProduct).filter((product) => product !== null);
-}
-
-const [LEFT, RIGHT] = pick('floral-lehenga-lavender', 'anarkali-kurti');
-const NEW_IN = pick('golden-tissue-anarkali', 'floral-lehenga-red', 'plazzo-anarkali', 'lehenga-suit');
+const NEW_IN = ['golden-tissue-anarkali', 'floral-lehenga-lavender', 'plazzo-anarkali', 'lehenga-suit']
+  .map(getProduct)
+  .filter((product) => product !== null);
 const LOWEST_PRICE = Math.min(...PRODUCTS.map((product) => product.price));
 
 export function HomePageA() {
   return (
     <>
-      {/* Opens like an invitation card: two photos as the doors, the message between them. */}
-      <section className={styles.invitation} aria-labelledby="home-title">
-        <div className={styles.message}>
+      {/* An invitation card that lies on the film. */}
+      <section aria-labelledby="home-title">
+        <div className={styles.film}>
+          <HomeFilm />
+        </div>
+        <div className={styles.card}>
           <h1 id="home-title">For the wedding, and every evening around it</h1>
           <p>Lehengas, sarees and anarkalis from {formatPrice(LOWEST_PRICE)}</p>
           <Link to="/explore" className="button button-light">
             See all designs
           </Link>
         </div>
-        {[LEFT, RIGHT].map(
-          (product) =>
-            product && (
-              <Link key={product.id} to={getProductPath(product)} className={styles.door}>
-                <ProductPhoto product={product} isPriority />
-              </Link>
-            ),
-        )}
       </section>
 
       <section className="section" aria-labelledby="new-title">

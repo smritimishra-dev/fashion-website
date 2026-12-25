@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ColourShelf } from '../components/ColourShelf';
+import { HomeFilm } from '../components/HomeFilm';
 import { ProductGrid } from '../components/ProductGrid';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { formatPrice, getCollection, getProduct, getProductPath } from '../data/products';
@@ -10,13 +11,20 @@ const NEW_IN = ['arka-cape', 'lehenga-suit', 'sharara-salwar'].map(getProduct).f
 export function HomePageB() {
   return (
     <>
-      <section className={`section ${styles.start}`} aria-labelledby="home-title">
-        <div className={styles.heading}>
+      {/* The headline leads from the film to the shelf right below it. */}
+      <section className={styles.start} aria-labelledby="home-title">
+        <div className={styles.message}>
           <h1 id="home-title">Start with the colour</h1>
           <Link to="/explore" className="button">
             See all designs
           </Link>
         </div>
+        <div className={styles.film}>
+          <HomeFilm />
+        </div>
+      </section>
+
+      <section className={`section ${styles.shelf}`} aria-label="Designs by colour">
         <ColourShelf isFirstOnPage />
       </section>
 

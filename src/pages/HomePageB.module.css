@@ -1,10 +1,31 @@
 .start {
-  padding-top: clamp(20px, 3vw, 36px);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2fr);
+  height: clamp(340px, 52svh, 600px);
+  background: var(--black);
+  color: var(--white);
 }
 
-.start h1 {
-  font-size: clamp(3rem, 8vw, 6.5rem);
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 2.5vw, 36px) var(--page-space);
+}
+
+.message h1 {
+  font-size: clamp(3rem, min(8vw, 14svh), 7rem);
   line-height: 0.9;
+}
+
+.message a:focus-visible {
+  outline-color: var(--white);
+}
+
+.shelf {
+  padding-block: clamp(20px, 3vw, 32px) 24px;
 }
 
 .heading {
@@ -75,6 +96,17 @@
 }
 
 @media (max-width: 860px) {
+  .start {
+    grid-template: auto / minmax(0, 1fr);
+    height: auto;
+  }
+
+  /* The film stays first, the message leads to the shelf. */
+  .film {
+    order: -1;
+    height: clamp(230px, 36svh, 420px);
+  }
+
   .three > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -202,7 +202,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--accent);
-  font-size: 1.5rem;
+  font-size: clamp(0.95rem, 4.8vw, 1.5rem);
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
@@ -210,7 +210,7 @@
 
 :global([data-design='b']) .brand {
   color: var(--black);
-  font-size: 1.6rem;
+  font-size: clamp(1.1rem, 5.6vw, 1.6rem);
   font-weight: 700;
   font-stretch: 75%;
 }

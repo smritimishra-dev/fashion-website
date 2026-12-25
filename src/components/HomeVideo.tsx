@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { useCanAutoplay } from '../hooks/useCanAutoplay';
 import styles from './HomeVideo.module.css';
-
-// Not every browser has this, and TypeScript does not know it.
-function prefersLessData(): boolean {
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-  return Boolean(connection?.saveData);
-}
 
 /** Plays by itself only when the visitor accepts motion and data use. */
 export function HomeVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const canAutoplay = !usePrefersReducedMotion() && !prefersLessData();
+  const canAutoplay = useCanAutoplay();
   const [isBlocked, setIsBlocked] = useState(false);
 
   useEffect(() => {
