@@ -3,18 +3,20 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { getPathForLegacyUrl } from '../src/data/legacyPaths';
 import {
+  COUTURE_TYPES,
   PRODUCTS,
   formatPrice,
   getCollection,
+  getDepartmentProducts,
   getProduct,
   getProductPath,
+  getProductsOfType,
   getRelatedProducts,
 } from '../src/data/products';
 
 const PUBLIC_FOLDER = new URL('../public', import.meta.url);
 
-test('the catalogue has the 20 explore products and the 4 signature pieces', () => {
-  expect(getCollection('explore')).toHaveLength(20);
+test('the catalogue has 24 products, 4 of them signature pieces', () => {
   expect(getCollection('signature')).toHaveLength(4);
   expect(PRODUCTS).toHaveLength(24);
 });
@@ -50,6 +52,20 @@ test('New In shows a part of the catalogue', () => {
   const newIn = getCollection('new-in');
   expect(newIn.length).toBeGreaterThan(0);
   expect(newIn.length).toBeLessThan(PRODUCTS.length);
+});
+
+test('a product without a department belongs to couture', () => {
+  const withoutDepartment = PRODUCTS.filter((product) => !product.department);
+  expect(withoutDepartment.length).toBeGreaterThan(0);
+  expect(getDepartmentProducts('couture')).toEqual(expect.arrayContaining(withoutDepartment));
+});
+
+test('every couture type shows at least one design, and only couture', () => {
+  for (const type of COUTURE_TYPES) {
+    const products = getProductsOfType(type);
+    expect(products.length, type).toBeGreaterThan(0);
+    for (const product of products) expect(product.department ?? 'couture', product.id).toBe('couture');
+  }
 });
 
 test('an unknown id is not guessed', () => {

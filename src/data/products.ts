@@ -1,7 +1,21 @@
 // Product catalogue: the only source of product data for the React pages.
 
+import type { Department } from './departments';
+
 export const SIZES = ['S', 'M', 'L', 'XL', 'XXL'] as const;
 export type Size = (typeof SIZES)[number];
+
+/** Kinds of couture, as they appear in the address: /couture/lehengas. */
+export const COUTURE_TYPES = ['lehengas', 'sarees', 'anarkalis', 'suits', 'indo-western'] as const;
+export type CoutureType = (typeof COUTURE_TYPES)[number];
+
+export const COUTURE_TYPE_NAMES: Readonly<Record<CoutureType, string>> = {
+  lehengas: 'Lehengas',
+  sarees: 'Sarees',
+  anarkalis: 'Anarkalis',
+  suits: 'Suits',
+  'indo-western': 'Indo-Western',
+};
 
 export interface Product {
   /** Used in links and in saved bags. Never change it. */
@@ -18,13 +32,17 @@ export interface Product {
   readonly fabric?: string;
   /** Only when the name or description gives it. */
   readonly occasion?: string;
+  /** Couture when it is missing. */
+  readonly department?: Department;
+  /** Only when the name or description gives it. */
+  readonly type?: CoutureType;
   /** Also shown on New In. */
   readonly newIn?: boolean;
-  /** Shown on Signature Designs instead of Explore. */
+  /** Also shown on Signature. */
   readonly signature?: boolean;
 }
 
-export type CollectionName = 'explore' | 'new-in' | 'signature';
+export type CollectionName = 'new-in' | 'signature';
 
 export const PRODUCTS: readonly Product[] = [
   {
@@ -34,6 +52,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 1.jpg',
     description: 'Classic black anarkali with golden border',
     colour: 'Black',
+    type: 'anarkalis',
   },
   {
     id: 'jacket-lehenga',
@@ -42,6 +61,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 2.jpg',
     description: 'Mirror Jacket Lehenga Set',
     colour: 'Sage Green',
+    type: 'lehengas',
   },
   {
     id: 'lehenga-choli',
@@ -50,6 +70,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 3.jpg',
     description: 'Royal Green lehenga with hand-stitched details',
     colour: 'Royal Green',
+    type: 'lehengas',
   },
   {
     id: 'bridal-sarees',
@@ -58,6 +79,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 4.jpg',
     description: 'Elegant golden saree paired with contrasting red blouse',
     colour: 'Gold and Red',
+    type: 'sarees',
     occasion: 'Bridal',
   },
   {
@@ -76,6 +98,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 6.jpg',
     description: 'Pink Silk Zari Collared Embroidered Coat And Pant',
     colour: 'Pink',
+    type: 'indo-western',
     fabric: 'Silk',
   },
   {
@@ -85,6 +108,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 7.jpg',
     description: 'Anarkali Gown with embroidery for parties',
     colour: 'Royal Blue',
+    type: 'anarkalis',
     occasion: 'Party',
   },
   {
@@ -94,6 +118,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 8.jpg',
     description: 'Organza anarkali, featuring exquisite embroidery',
     colour: 'Black',
+    type: 'anarkalis',
     fabric: 'Organza',
   },
   {
@@ -103,6 +128,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 9.jpg',
     description: 'Hand Embroidered Sequins & Silk Border Detailing',
     colour: 'Gold',
+    type: 'anarkalis',
     fabric: 'Tissue with silk border',
     newIn: true,
   },
@@ -113,6 +139,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 10.jpg',
     description: 'Tabby Organza in Light Pink Laced Sharara Kurti Dupatta Set',
     colour: 'Light Pink',
+    type: 'suits',
     fabric: 'Tabby organza',
     newIn: true,
   },
@@ -123,6 +150,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 11.jpg',
     description: 'Festive Special Chinon Silk Partywear Designer Gown With Palazzo & Dupatta Set',
     colour: 'Maroon',
+    type: 'suits',
     fabric: 'Chinon silk',
     occasion: 'Festive and party wear',
     newIn: true,
@@ -134,6 +162,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 12.jpg',
     description: 'Dark Lavender Organza Floral Printed & Cutdana Embroidered Lehenga Set',
     colour: 'Dark Lavender',
+    type: 'lehengas',
     fabric: 'Organza',
     newIn: true,
   },
@@ -144,6 +173,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 13.jpg',
     description: 'Dark Red Organza Floral Printed & Cutdana Embroidered Lehenga Set',
     colour: 'Dark Red',
+    type: 'lehengas',
     fabric: 'Organza',
     newIn: true,
   },
@@ -154,6 +184,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 14.jpg',
     description: 'Soft coral pishwas with gold florals, embellished sharara, and ornate dupatta',
     colour: 'Soft Coral',
+    type: 'suits',
     newIn: true,
   },
   {
@@ -173,6 +204,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 16.jpg',
     description: 'Green tissue sharara with trims border, raw silk kurta and organza dupatta',
     colour: 'Green',
+    type: 'suits',
     fabric: 'Tissue, raw silk and organza',
     newIn: true,
   },
@@ -183,6 +215,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 17.jpg',
     description: 'Mirror Indo Western Lehenga Choli Designer Wedding Party Lengha',
     colour: 'Orange',
+    type: 'lehengas',
     occasion: 'Wedding and party',
   },
   {
@@ -192,6 +225,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 18.jpg',
     description: 'Mirror Indo Western Lehenga Choli Pant Designer Wedding Party',
     colour: 'Teal',
+    type: 'indo-western',
     occasion: 'Wedding and party',
   },
   {
@@ -201,6 +235,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/explore 19.jpg',
     description: 'Maroon V Neck Embroidered Kurti With Embroidered Bustier & Sharara',
     colour: 'Maroon',
+    type: 'suits',
   },
   {
     id: 'sequin-mini-dress',
@@ -218,6 +253,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/sig-21.jpg',
     description: 'Our most iconic design, crafted with intricate embroidery and luxurious fabrics that define timeless elegance',
     colour: 'Olive Green',
+    type: 'anarkalis',
     signature: true,
   },
   {
@@ -227,6 +263,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/sig-22.jpg',
     description: 'Exquisite bridal wear that defines elegance and sophistication for your most special moments',
     colour: 'Multicolour',
+    type: 'lehengas',
     occasion: 'Bridal',
     signature: true,
   },
@@ -237,6 +274,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/red saree.jpg',
     description: 'A handwoven masterpiece that celebrates the timeless beauty of Indian tradition and craftsmanship',
     colour: 'Deep Red',
+    type: 'sarees',
     signature: true,
   },
   {
@@ -246,6 +284,7 @@ export const PRODUCTS: readonly Product[] = [
     image: '/assets/sig-24.jpg',
     description: 'A contemporary design that blends traditional craftsmanship with modern aesthetics for the global woman',
     colour: 'Red',
+    type: 'indo-western',
     signature: true,
   },
 ];
@@ -257,13 +296,20 @@ export function getProduct(id: string | null | undefined): Product | null {
 }
 
 const COLLECTION_FILTERS: Record<CollectionName, (product: Product) => boolean> = {
-  explore: (product) => !product.signature,
   'new-in': (product) => Boolean(product.newIn),
   signature: (product) => Boolean(product.signature),
 };
 
 export function getCollection(name: CollectionName): Product[] {
   return PRODUCTS.filter(COLLECTION_FILTERS[name]);
+}
+
+export function getDepartmentProducts(department: Department): Product[] {
+  return PRODUCTS.filter((product) => (product.department ?? 'couture') === department);
+}
+
+export function getProductsOfType(type: CoutureType): Product[] {
+  return PRODUCTS.filter((product) => product.type === type);
 }
 
 /** The products that follow this one in the catalogue, starting again at the top. */
