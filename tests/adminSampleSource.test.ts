@@ -1,0 +1,61 @@
+import { expect, test } from 'vitest';
+import { createSampleSource } from '../src/admin/sample/sampleSource';
+import { SourceError } from '../src/admin/source';
+import { PRODUCTS } from '../src/data/products';
+
+const COUNT = { S: 1, M: 1, L: 1, XL: 1, XXL: 1 };
+
+async function openAs(email: string, mode: string | null = null) {
+  const source = createSampleSource(mode, 0);
+  await source.signIn(email, 'sample');
+  return source;
+}
+
+test('a wrong login is refused', async () => {
+  const source = createSampleSource(null, 0);
+  await expect(source.signIn('admin@example.com', 'wrong')).rejects.toEqual(new SourceError('wrong-login'));
+  expect(await source.getSession()).toBeNull();
+});
+
+test('without a login or without admin rights nothing can be read or changed', async () => {
+  const loggedOut = await openAs('admin@example.com');
+  await loggedOut.signOut();
+  const visitor = await openAs('visitor@example.com');
+
+  for (const [source, reason] of [[loggedOut, 'signed-out'], [visitor, 'not-allowed']] as const) {
+    const { id, ...details } = { ...(await (await openAs('admin@example.com')).listProducts())[0]! };
+    const attempts = [
+      source.listProducts(),
+      source.getProduct(id),
+      source.addProduct({ ...details, id: 'new-product' }),
+      source.saveProduct(id, details),
+      source.saveStock(id, COUNT),
+      source.uploadPhoto(id, new File(['x'], 'x.png', { type: 'image/png' })),
+    ];
+    for (const result of await Promise.allSettled(attempts)) {
+      expect(result).toMatchObject({ status: 'rejected', reason: { reason } });
+    }
+  }
+});
+
+test('an admin adds, hides and counts a product', async () => {
+  const source = await openAs('admin@example.com');
+  const { id: firstId, stock: _, ...details } = (await source.listProducts())[0]!;
+
+  await source.addProduct({ ...details, id: 'new-product' });
+  expect(await source.getProduct('new-product')).toMatchObject({ stock: null });
+  await expect(source.addProduct({ ...details, id: firstId })).rejects.toEqual(new SourceError('id-taken'));
+
+  await source.saveProduct('new-product', { ...details, hidden: true });
+  await source.saveStock('new-product', COUNT);
+  expect(await source.getProduct('new-product')).toMatchObject({
+    hidden: true,
+    stock: { quantities: COUNT, isSample: false },
+  });
+  expect(await source.listProducts()).toHaveLength(PRODUCTS.length + 1);
+});
+
+test('the first stock numbers are marked as samples', async () => {
+  const products = await (await openAs('admin@example.com')).listProducts();
+  expect(products.every((product) => product.stock?.isSample)).toBe(true);
+});
