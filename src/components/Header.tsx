@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { DEPARTMENTS, DEPARTMENT_NAMES } from '../data/departments';
+import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
 import type { PageLink } from '../data/navigation';
-import { COUTURE_TYPES, COUTURE_TYPE_NAMES, getCouturePath } from '../data/products';
+import { getCouturePath } from '../data/products';
 import { bag, countPieces } from '../store/bag';
 import { useSavedValue } from '../store/useSavedValue';
 import { wishlist } from '../store/wishlist';
+import { BrandSymbol } from './BrandSymbol';
 import styles from './Header.module.css';
 import { Icon, type IconName } from './Icon';
 
 const MENU_LINKS: readonly PageLink[] = [
   { path: '/new-in', label: 'New In' },
-  ...COUTURE_TYPES.map((type) => ({ path: getCouturePath(type), label: COUTURE_TYPE_NAMES[type] })),
+  { path: getCouturePath(), label: 'Explore' },
   { path: '/signature', label: 'Signature' },
-  { path: '/book', label: 'Appointment' },
+  { path: '/book', label: 'Book' },
+  { path: '/contact', label: 'Contact' },
 ];
 
 const SCROLLED_AFTER_PX = 12;
@@ -31,18 +33,31 @@ function useIsScrolled(): boolean {
   return isScrolled;
 }
 
+/** Home belongs to couture, the present shop. */
+function getCurrentDepartment(pathname: string): Department | undefined {
+  if (pathname === '/') return 'couture';
+  return DEPARTMENTS.find((department) => pathname.split('/')[1] === department);
+}
+
 interface CountLinkProps {
   to: string;
   label: string;
   icon: IconName;
   count: number;
+  isWideOnly?: boolean;
   onClick: () => void;
 }
 
-function CountLink({ to, label, icon, count, onClick }: CountLinkProps) {
+function CountLink({ to, label, icon, count, isWideOnly = false, onClick }: CountLinkProps) {
   const fullLabel = count > 0 ? `${label}, ${count} ${count === 1 ? 'item' : 'items'}` : label;
   return (
-    <Link to={to} className={styles.tool} aria-label={fullLabel} title={label} onClick={onClick}>
+    <Link
+      to={to}
+      className={`${styles.tool} ${isWideOnly ? styles.wide : ''}`}
+      aria-label={fullLabel}
+      title={label}
+      onClick={onClick}
+    >
       <Icon name={icon} />
       {count > 0 && <span className={styles.count}>{count > 99 ? '99+' : count}</span>}
     </Link>
@@ -51,7 +66,8 @@ function CountLink({ to, label, icon, count, onClick }: CountLinkProps) {
 
 export function Header() {
   const isScrolled = useIsScrolled();
-  const isHome = useLocation().pathname === '/';
+  const { pathname } = useLocation();
+  const currentDepartment = getCurrentDepartment(pathname);
   const bagCount = countPieces(useSavedValue(bag));
   const wishlistCount = useSavedValue(wishlist).length;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -87,7 +103,7 @@ export function Header() {
       ref={headerRef}
       className={styles.header}
       // On Home the header starts as white text on the film.
-      data-clear={isHome && !isScrolled && !isMenuOpen}
+      data-clear={pathname === '/' && !isScrolled && !isMenuOpen}
     >
       <button
         ref={menuButtonRef}
@@ -102,17 +118,26 @@ export function Header() {
       </button>
       <nav className={styles.departments} aria-label="Departments">
         {DEPARTMENTS.map((department) => (
-          <NavLink key={department} to={`/${department}`} onClick={closeMenu}>
+          <Link
+            key={department}
+            to={`/${department}`}
+            aria-current={department === currentDepartment ? 'true' : undefined}
+            onClick={closeMenu}
+          >
             {DEPARTMENT_NAMES[department]}
-          </NavLink>
+          </Link>
         ))}
       </nav>
       <Link to="/" className={styles.brand} onClick={closeMenu}>
-        House of Rekha
+        <BrandSymbol />
+        <span>House of Rekha</span>
       </Link>
       <div className={styles.tools}>
-        <CountLink to="/wishlist" label="Wishlist" icon="heart" count={wishlistCount} onClick={closeMenu} />
-        <Link to="/account" className={`${styles.tool} ${styles.account}`} aria-label="Account" title="Account">
+        <Link to="/search" className={styles.tool} aria-label="Search" title="Search" onClick={closeMenu}>
+          <Icon name="search" />
+        </Link>
+        <CountLink to="/wishlist" label="Wishlist" icon="heart" count={wishlistCount} isWideOnly onClick={closeMenu} />
+        <Link to="/account" className={`${styles.tool} ${styles.wide}`} aria-label="Account" title="Account">
           <Icon name="user" />
         </Link>
         <CountLink to="/bag" label="Shopping bag" icon="bag" count={bagCount} onClick={closeMenu} />
@@ -123,9 +148,14 @@ export function Header() {
             {link.label}
           </NavLink>
         ))}
-        <NavLink to="/account" onClick={closeMenu}>
-          Account
-        </NavLink>
+        <div className={styles.onlyInSmallMenu}>
+          <NavLink to="/wishlist" onClick={closeMenu}>
+            Wishlist{wishlistCount > 0 && ` (${wishlistCount})`}
+          </NavLink>
+          <NavLink to="/account" onClick={closeMenu}>
+            Account
+          </NavLink>
+        </div>
       </nav>
     </header>
   );

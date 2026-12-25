@@ -24,6 +24,7 @@ export function HomeFilm() {
   // Null until the visitor uses the button, or the browser refuses to start the film.
   const [choice, setChoice] = useState<boolean | null>(null);
   const isPlaying = choice ?? canAutoplay;
+  const label = isPlaying ? 'Pause film' : 'Play film';
 
   useEffect(() => {
     const video = videoRef.current;
@@ -51,9 +52,8 @@ export function HomeFilm() {
         preload="none"
         aria-label="Fashion film without sound"
       />
-      <button type="button" onClick={() => setChoice(!isPlaying)}>
+      <button type="button" aria-label={label} title={label} onClick={() => setChoice(!isPlaying)}>
         <Icon name={isPlaying ? 'pause' : 'play'} />
-        {isPlaying ? 'Pause film' : 'Play film'}
       </button>
     </div>
   );

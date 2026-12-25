@@ -1,13 +1,13 @@
-/* Row 1: departments, name, tools. Row 2: menu. */
+/* Row 1: departments, symbol with the name, tools. Row 2: menu. */
 .header {
   position: sticky;
   top: 0;
   z-index: 10;
   display: grid;
-  grid-template: 60px 44px / minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template: 80px 44px / minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   height: var(--header-height);
-  padding: 0 calc(var(--page-space) - 10px);
+  padding: 0 var(--page-space);
   background: var(--white);
   transition:
     background-color 0.25s ease,
@@ -20,17 +20,24 @@
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
   color: inherit;
-  font-size: 1.5rem;
-  letter-spacing: 0.2em;
-  /* The space after the last letter would move the name to the left. */
-  margin-right: -0.2em;
+  letter-spacing: 0.16em;
+  line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.brand svg {
+  height: 42px;
+}
+
+/* The space after the last letter would move the name to the left. */
+.brand span {
+  margin-right: -0.16em;
 }
 
 .departments,
@@ -41,29 +48,41 @@
   text-transform: uppercase;
 }
 
-.menu {
-  grid-column: 1 / -1;
-  justify-content: center;
-}
-
 .departments a,
 .menu a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 10px;
   color: inherit;
   text-decoration: none;
   text-underline-offset: 8px;
 }
 
+.departments a {
+  padding: 0 14px;
+}
+
+.departments a[aria-current] {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* A quiet grey that keeps white text readable on every picture of the film. */
+.header[data-clear='true'] .departments a[aria-current] {
+  background: rgb(84 78 74 / 85%);
+}
+
+.menu {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
 .menu a {
-  padding: 0 clamp(8px, 1.2vw, 18px);
+  padding: 0 clamp(14px, 1.8vw, 28px);
 }
 
 .departments a:hover,
 .menu a:hover,
-.departments a[aria-current='page'],
 .menu a[aria-current='page'] {
   text-decoration: underline;
 }
@@ -75,7 +94,9 @@
 
 .tools {
   display: flex;
+  gap: clamp(0px, 0.6vw, 12px);
   justify-self: end;
+  margin-right: -10px;
 }
 
 .tool {
@@ -115,16 +136,15 @@
   color: var(--black);
 }
 
-/* The account is an icon on wide screens and the last link of the menu on small ones. */
 .menuButton,
-.menu a:last-child {
+.onlyInSmallMenu {
   display: none;
 }
 
-/* Row 1: menu button, name, tools. Row 2: departments. The menu opens below. */
+/* Row 1: menu button, symbol with the name, search and bag. Row 2: departments. The menu opens below. */
 @media (max-width: 860px) {
   .header {
-    grid-template: 56px 44px / minmax(auto, 1fr) auto minmax(auto, 1fr);
+    grid-template: 64px 44px / minmax(auto, 1fr) auto minmax(auto, 1fr);
     padding: 0 6px;
   }
 
@@ -132,30 +152,32 @@
     display: inline-flex;
   }
 
-  .account {
-    display: none;
-  }
-
   .brand {
     grid-area: 1 / 2;
-    font-size: clamp(0.8rem, 4.6vw, 1.375rem);
-    letter-spacing: 0.1em;
-    margin-right: -0.1em;
+    font-size: 0.75rem;
+  }
+
+  .brand svg {
+    height: 34px;
   }
 
   .tools {
     grid-area: 1 / 3;
+    margin-right: 0;
+  }
+
+  .wide {
+    display: none;
   }
 
   .departments {
     grid-area: 2 / 1 / auto / -1;
     justify-content: center;
-    gap: clamp(0px, 2vw, 16px);
     letter-spacing: clamp(0.05em, 0.4vw, var(--label-spacing));
   }
 
   .departments a {
-    padding: 0 clamp(6px, 2.4vw, 10px);
+    padding: 0 clamp(8px, 3.2vw, 20px);
   }
 
   .menu {
@@ -175,9 +197,11 @@
     display: flex;
   }
 
-  .menu a,
-  .menu a:last-child {
-    display: inline-flex;
+  .onlyInSmallMenu {
+    display: contents;
+  }
+
+  .menu a {
     align-self: start;
     min-height: 48px;
     padding: 0;

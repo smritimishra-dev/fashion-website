@@ -17,9 +17,15 @@
     --text-label: 0.8125rem; /* menu, buttons and other small capitals */
     --label-spacing: 0.12em;
 
-    --header-height: 104px;
+    --header-height: 124px;
     --page-width: 1440px;
     --page-space: clamp(16px, 3vw, 40px);
+  }
+
+  @media (max-width: 860px) {
+    :root {
+      --header-height: 108px;
+    }
   }
 
   *,
@@ -125,9 +131,10 @@
     outline-color: var(--black);
   }
 
+  /* Off-white, for buttons on a picture. */
   .button-light {
-    border-color: var(--white);
-    background: var(--white);
+    border-color: var(--soft);
+    background: var(--soft);
     color: var(--black);
   }
 

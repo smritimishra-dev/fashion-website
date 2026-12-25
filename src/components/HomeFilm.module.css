@@ -18,7 +18,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(rgb(0 0 0 / 62%), rgb(0 0 0 / 50%) var(--header-height), transparent 260px),
+    linear-gradient(rgb(0 0 0 / 64%), rgb(0 0 0 / 55%) var(--header-height), transparent 280px),
     linear-gradient(to top, rgb(0 0 0 / 65%), rgb(0 0 0 / 50%) 200px, transparent 360px);
   content: '';
   pointer-events: none;
@@ -26,30 +26,15 @@
 
 .film button {
   position: absolute;
-  right: var(--page-space);
+  right: calc(var(--page-space) - 12px);
   bottom: clamp(24px, 4vw, 48px);
   z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--white);
-}
-
-.film button:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-/* Away from the title, which needs the whole width here. */
-@media (max-width: 860px) {
-  .film button {
-    top: var(--header-height);
-    right: 8px;
-    bottom: auto;
-    background: rgb(0 0 0 / 45%);
-  }
 }

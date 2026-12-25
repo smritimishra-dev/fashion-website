@@ -1,7 +1,7 @@
 /* The film starts at the top edge, under the clear header. */
 .start {
   position: relative;
-  height: clamp(480px, 94svh, 940px);
+  height: max(100svh, 480px);
   margin-top: calc(-1 * var(--header-height));
   color: var(--white);
 }
@@ -98,10 +98,6 @@
 }
 
 @media (max-width: 860px) {
-  .start {
-    height: clamp(440px, 84svh, 760px);
-  }
-
   .types {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

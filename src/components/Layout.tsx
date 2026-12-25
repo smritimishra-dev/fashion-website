@@ -3,6 +3,7 @@ import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { getPathForLegacyUrl } from '../data/legacyPaths';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { LogoSwitch } from './LogoSwitch';
 import { ToastProvider } from './Toast';
 
 const SCROLL_STORAGE_KEY = 'scroll-positions';
@@ -27,11 +28,13 @@ export function Layout() {
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
 
-  // After a page change, keyboard and screen reader users start at the new content.
+  // After a page change, keyboard and screen reader users start at the new content,
+  // or at the field that the page is about.
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
-    mainRef.current?.focus({ preventScroll: true });
+    const field = mainRef.current?.querySelector<HTMLElement>('[data-first-focus]');
+    (field ?? mainRef.current)?.focus({ preventScroll: true });
   }, [pathname]);
 
   const newPath = getPathForLegacyUrl(pathname, search);
@@ -44,6 +47,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <LogoSwitch />
       <ScrollRestoration storageKey={SCROLL_STORAGE_KEY} />
     </ToastProvider>
   );
