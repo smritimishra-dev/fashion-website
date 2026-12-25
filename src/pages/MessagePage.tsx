@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './MessagePage.module.css';

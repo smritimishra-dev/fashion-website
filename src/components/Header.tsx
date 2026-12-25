@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
 import type { PageLink } from '../data/navigation';
 import { getCouturePath } from '../data/products';
@@ -9,6 +9,7 @@ import { wishlist } from '../store/wishlist';
 import { BrandSymbol } from './BrandSymbol';
 import styles from './Header.module.css';
 import { Icon, type IconName } from './Icon';
+import { Link, NavLink } from './Link';
 
 const MENU_LINKS: readonly PageLink[] = [
   { path: '/new-in', label: 'New In' },
@@ -19,18 +20,44 @@ const MENU_LINKS: readonly PageLink[] = [
 ];
 
 const SCROLLED_AFTER_PX = 12;
+const HIDDEN_AFTER_PX = 240;
+const SMALLEST_MOVE_PX = 8;
 
-function useIsScrolled(): boolean {
-  const [isScrolled, setIsScrolled] = useState(false);
+interface ScrollState {
+  pathname: string;
+  isScrolled: boolean;
+  isGoingDown: boolean;
+  /** Nobody has scrolled on this page yet. */
+  isNewPage: boolean;
+}
+
+/** The header leaves while the visitor scrolls down and returns with the first move up. */
+function useScrollState(pathname: string): ScrollState {
+  const newPage: ScrollState = { pathname, isScrolled: false, isGoingDown: false, isNewPage: true };
+  const [state, setState] = useState(newPage);
 
   useEffect(() => {
-    const update = () => setIsScrolled(window.scrollY > SCROLLED_AFTER_PX);
-    update();
+    // Not zero after Back, which returns to the earlier position.
+    let lastY = window.scrollY;
+    setState({ pathname, isScrolled: lastY > SCROLLED_AFTER_PX, isGoingDown: false, isNewPage: true });
+
+    const update = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < SMALLEST_MOVE_PX) return;
+      const isScrolled = y > SCROLLED_AFTER_PX;
+      const isGoingDown = y > lastY && y > HIDDEN_AFTER_PX;
+      lastY = y;
+      setState((old) =>
+        old.isScrolled === isScrolled && old.isGoingDown === isGoingDown && !old.isNewPage
+          ? old
+          : { pathname, isScrolled, isGoingDown, isNewPage: false },
+      );
+    };
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
-  }, []);
+  }, [pathname]);
 
-  return isScrolled;
+  return state.pathname === pathname ? state : newPage;
 }
 
 /** Home belongs to couture, the present shop. */
@@ -50,6 +77,9 @@ interface CountLinkProps {
 
 function CountLink({ to, label, icon, count, isWideOnly = false, onClick }: CountLinkProps) {
   const fullLabel = count > 0 ? `${label}, ${count} ${count === 1 ? 'item' : 'items'}` : label;
+  // Not when the page opens, only when something is added or removed.
+  const [firstCount] = useState(count);
+
   return (
     <Link
       to={to}
@@ -59,14 +89,19 @@ function CountLink({ to, label, icon, count, isWideOnly = false, onClick }: Coun
       onClick={onClick}
     >
       <Icon name={icon} />
-      {count > 0 && <span className={styles.count}>{count > 99 ? '99+' : count}</span>}
+      {count > 0 && (
+        <span key={count} className={styles.count} data-changed={count !== firstCount}>
+          {count > 99 ? '99+' : count}
+        </span>
+      )}
     </Link>
   );
 }
 
 export function Header() {
-  const isScrolled = useIsScrolled();
   const { pathname } = useLocation();
+  const { isScrolled, isGoingDown, isNewPage } = useScrollState(pathname);
+  const [isOpening] = useState(pathname === '/');
   const currentDepartment = getCurrentDepartment(pathname);
   const bagCount = countPieces(useSavedValue(bag));
   const wishlistCount = useSavedValue(wishlist).length;
@@ -104,6 +139,8 @@ export function Header() {
       className={styles.header}
       // On Home the header starts as white text on the film.
       data-clear={pathname === '/' && !isScrolled && !isMenuOpen}
+      data-away={isGoingDown && !isMenuOpen}
+      data-new-page={isNewPage && !isMenuOpen}
     >
       <button
         ref={menuButtonRef}
@@ -121,6 +158,7 @@ export function Header() {
           <Link
             key={department}
             to={`/${department}`}
+            className="line-link"
             aria-current={department === currentDepartment ? 'true' : undefined}
             onClick={closeMenu}
           >
@@ -129,7 +167,7 @@ export function Header() {
         ))}
       </nav>
       <Link to="/" className={styles.brand} onClick={closeMenu}>
-        <BrandSymbol />
+        <BrandSymbol isDrawing={isOpening} />
         <span>House of Rekha</span>
       </Link>
       <div className={styles.tools}>
@@ -144,15 +182,15 @@ export function Header() {
       </div>
       <nav id="main-navigation" className={styles.menu} data-open={isMenuOpen} aria-label="Main navigation">
         {MENU_LINKS.map((link) => (
-          <NavLink key={link.path} to={link.path} onClick={closeMenu}>
+          <NavLink key={link.path} to={link.path} className="line-link" onClick={closeMenu}>
             {link.label}
           </NavLink>
         ))}
         <div className={styles.onlyInSmallMenu}>
-          <NavLink to="/wishlist" onClick={closeMenu}>
+          <NavLink to="/wishlist" className="line-link" onClick={closeMenu}>
             Wishlist{wishlistCount > 0 && ` (${wishlistCount})`}
           </NavLink>
-          <NavLink to="/account" onClick={closeMenu}>
+          <NavLink to="/account" className="line-link" onClick={closeMenu}>
             Account
           </NavLink>
         </div>

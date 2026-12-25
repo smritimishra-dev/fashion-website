@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { getPathForLegacyUrl } from '../data/legacyPaths';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import { catchEarlyClicks } from '../utils/catchEarlyClicks';
 import { Footer } from './Footer';
 import { Header } from './Header';
-import { LogoSwitch } from './LogoSwitch';
 import { ToastProvider } from './Toast';
 
 const SCROLL_STORAGE_KEY = 'scroll-positions';
@@ -27,6 +28,8 @@ export function Layout() {
   const { pathname, search } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
+  useScrollReveal(mainRef, pathname);
+  useEffect(catchEarlyClicks, []);
 
   // After a page change, keyboard and screen reader users start at the new content,
   // or at the field that the page is about.
@@ -47,7 +50,6 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <LogoSwitch />
       <ScrollRestoration storageKey={SCROLL_STORAGE_KEY} />
     </ToastProvider>
   );

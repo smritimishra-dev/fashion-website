@@ -8,15 +8,41 @@
   align-items: center;
   height: var(--header-height);
   padding: 0 var(--page-space);
-  background: var(--white);
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+    color var(--time-medium) var(--ease),
+    transform var(--time-medium) var(--ease);
+  view-transition-name: header;
+}
+
+/* The white behind the header, as a layer that can fade. */
+.header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--white);
+  content: '';
+  transition: opacity var(--time-medium) var(--ease);
 }
 
 .header[data-clear='true'] {
-  background: transparent;
   color: var(--white);
+}
+
+.header[data-clear='true']::before {
+  opacity: 0;
+}
+
+/* On a new page the header is in its place at once. The page change is the only movement. */
+.header[data-new-page='true'],
+.header[data-new-page='true']::before {
+  transition: none;
+}
+
+/* Never while the keyboard is in the header. */
+@media (prefers-reduced-motion: no-preference) {
+  .header[data-away='true']:not(:focus-within) {
+    transform: translateY(-100%);
+  }
 }
 
 .brand {
@@ -33,6 +59,35 @@
 
 .brand svg {
   height: 42px;
+}
+
+/* On the first page the line of the symbol draws itself, then the name appears. */
+.brand mask path {
+  animation: draw-symbol var(--time-slow) var(--ease) backwards;
+}
+
+.brand mask path:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.brand mask path:nth-child(3) {
+  animation-delay: 420ms;
+}
+
+.brand svg:has(mask) + span {
+  animation: appear-name var(--time-slow) var(--ease) 260ms backwards;
+}
+
+@keyframes draw-symbol {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear-name {
+  from {
+    opacity: 0;
+  }
 }
 
 /* The space after the last letter would move the name to the left. */
@@ -55,11 +110,18 @@
   min-height: 44px;
   color: inherit;
   text-decoration: none;
-  text-underline-offset: 8px;
 }
 
 .departments a {
-  padding: 0 14px;
+  --line-inset: 14px;
+
+  padding: 0 var(--line-inset);
+  transition: background-color var(--time-quick) var(--ease);
+}
+
+/* The box already marks the current department. */
+.departments a[aria-current]::after {
+  display: none;
 }
 
 .departments a[aria-current] {
@@ -78,13 +140,9 @@
 }
 
 .menu a {
-  padding: 0 clamp(14px, 1.8vw, 28px);
-}
+  --line-inset: clamp(14px, 1.8vw, 28px);
 
-.departments a:hover,
-.menu a:hover,
-.menu a[aria-current='page'] {
-  text-decoration: underline;
+  padding: 0 var(--line-inset);
 }
 
 .departments a:focus-visible,
@@ -112,6 +170,14 @@
   color: inherit;
 }
 
+.tool svg {
+  transition: transform var(--time-quick) var(--ease);
+}
+
+.tool:active svg {
+  transform: scale(0.88);
+}
+
 .tool:focus-visible {
   outline-offset: -3px;
 }
@@ -129,6 +195,21 @@
   font-weight: 500;
   line-height: 18px;
   text-align: center;
+}
+
+.count[data-changed='true'] {
+  animation: count-changed var(--time-medium) var(--ease);
+}
+
+@keyframes count-changed {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  60% {
+    transform: scale(1.18);
+  }
 }
 
 .header[data-clear='true'] .count {
@@ -177,24 +258,30 @@
   }
 
   .departments a {
-    padding: 0 clamp(8px, 3.2vw, 20px);
+    --line-inset: clamp(8px, 3.2vw, 20px);
   }
 
   .menu {
     position: absolute;
     inset: 100% 0 auto;
     grid-area: auto; /* from edge to edge, not only the width of the rows */
-    display: none;
     flex-direction: column;
     max-height: calc(100svh - 100%);
     padding: 8px 16px 24px;
     overflow-y: auto;
     background: var(--white);
     box-shadow: 0 16px 24px rgb(0 0 0 / 12%);
+    visibility: hidden; /* and out of reach for the keyboard */
+    clip-path: inset(0 0 100%);
+    transition:
+      clip-path var(--time-quick) var(--ease),
+      visibility 0s var(--time-quick);
   }
 
   .menu[data-open='true'] {
-    display: flex;
+    visibility: visible;
+    clip-path: inset(0 0 -40px); /* with room for the shadow */
+    transition: clip-path var(--time-medium) var(--ease);
   }
 
   .onlyInSmallMenu {
@@ -202,8 +289,9 @@
   }
 
   .menu a {
+    --line-inset: 0px;
+
     align-self: start;
     min-height: 48px;
-    padding: 0;
   }
 }

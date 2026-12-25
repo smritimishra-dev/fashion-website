@@ -20,7 +20,7 @@ export function WishlistPage() {
   return (
     <section className="section">
       <PageIntro title="Your Wishlist" text="Saved in this browser" />
-      <ProductGrid products={products} isFirstOnPage />
+      <ProductGrid products={products} isFirstOnPage isWishlist />
     </section>
   );
 }

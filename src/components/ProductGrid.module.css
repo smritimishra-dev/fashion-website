@@ -4,6 +4,16 @@
   gap: clamp(32px, 4vw, 56px) clamp(8px, 1.4vw, 20px);
 }
 
+/* Fewer designs than columns stand in the middle, in the same size. */
+@media (width > 860px) {
+  .grid[data-short='true'] {
+    --gap: clamp(8px, 1.4vw, 20px);
+
+    grid-template-columns: repeat(auto-fit, calc((100% - 3 * var(--gap)) / 4));
+    justify-content: center;
+  }
+}
+
 .card {
   position: relative;
 }
@@ -15,11 +25,13 @@
 }
 
 .media img {
-  transition: transform 0.6s ease;
+  transition:
+    opacity var(--time-slow) var(--ease),
+    transform calc(2 * var(--time-slow)) var(--ease);
 }
 
 .card:hover .media img {
-  transform: scale(1.02);
+  transform: scale(var(--zoom));
 }
 
 .text {

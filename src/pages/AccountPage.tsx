@@ -1,9 +1,9 @@
 import { flushSync } from 'react-dom';
-import { Link } from 'react-router';
 import { CheckedForm } from '../components/CheckedForm';
 import { DetailList } from '../components/DetailList';
 import styles from '../components/Form.module.css';
 import { FormField } from '../components/FormField';
+import { Link } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
 import { NOT_SAVED, useToast } from '../components/Toast';
 import {

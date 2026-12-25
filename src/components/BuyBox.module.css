@@ -1,10 +1,26 @@
 .sizes {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+.options {
+  --gap: 6px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+/* The black tile that glides to the chosen size. */
+.chosen {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc((100% - 4 * var(--gap)) / 5);
+  background: var(--black);
+  transform: translateX(calc(var(--index) * (100% + var(--gap))));
+  transition: transform var(--time-quick) var(--ease);
 }
 
 .sizes legend {
@@ -27,25 +43,27 @@
   cursor: pointer;
 }
 
-.sizes span {
+.options label span {
+  position: relative;
   display: grid;
   place-items: center;
   height: 46px;
   border: 1px solid var(--line);
+  transition: color var(--time-quick) var(--ease);
 }
 
-.sizes label:hover span {
+.options label:hover span {
   border-color: var(--black);
   background: var(--soft);
 }
 
-.sizes input:checked + span {
+.options input:checked + span {
   border-color: var(--black);
-  background: var(--black);
+  background: none;
   color: var(--white);
 }
 
-.sizes input:focus-visible + span {
+.options input:focus-visible + span {
   outline: 2px solid var(--black);
   outline-offset: 3px;
 }

@@ -7,6 +7,11 @@
 .photo {
   object-fit: cover;
   object-position: center 20%;
+  transition: opacity var(--time-slow) var(--ease);
+}
+
+.photo[data-loading='true'] {
+  opacity: 0;
 }
 
 .missing {

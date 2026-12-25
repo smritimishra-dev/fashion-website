@@ -1,5 +1,6 @@
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
 import { HomeFilm } from '../components/HomeFilm';
+import { Link } from '../components/Link';
 import { ProductGrid } from '../components/ProductGrid';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { COUTURE_TYPE_NAMES, type CoutureType, getCouturePath, getProduct } from '../data/products';
@@ -20,14 +21,21 @@ const NEW_IN = ['arka-cape', 'golden-tissue-anarkali', 'plazzo-anarkali', 'flora
 
 const SIGNATURE_PRODUCT = getProduct('royal-lehenga');
 
+// The title appears once in a visit, not every time the visitor comes back to Home.
+let hasOpened = false;
+
 export function HomePage() {
   usePageTitle();
+  const [isOpening] = useState(!hasOpened);
+  useEffect(() => {
+    hasOpened = true;
+  }, []);
 
   return (
     <>
       <section className={styles.start} aria-labelledby="home-title">
         <HomeFilm />
-        <div className={styles.message}>
+        <div className={styles.message} data-opening={isOpening}>
           <h1 id="home-title">Dressed for the celebration</h1>
           <Link to="/couture" className="button button-light">
             View couture
@@ -39,7 +47,7 @@ export function HomePage() {
         {TYPE_PHOTOS.map(({ type, productId }) => {
           const product = getProduct(productId);
           return (
-            <Link key={type} to={getCouturePath(type)}>
+            <Link key={type} to={getCouturePath(type)} data-reveal>
               {product && <ProductPhoto product={product} isDecorative />}
               <span>{COUTURE_TYPE_NAMES[type]}</span>
             </Link>
@@ -48,7 +56,7 @@ export function HomePage() {
       </nav>
 
       <section className="section" aria-labelledby="new-title">
-        <div className={styles.heading}>
+        <div className={styles.heading} data-reveal>
           <h2 id="new-title">New In</h2>
           <Link to="/new-in" className="text-link">
             See everything new
@@ -58,10 +66,10 @@ export function HomePage() {
       </section>
 
       <section className={styles.signature} aria-labelledby="signature-title">
-        <div className={styles.photo}>
+        <div className={styles.photo} data-reveal>
           {SIGNATURE_PRODUCT && <ProductPhoto product={SIGNATURE_PRODUCT} />}
         </div>
-        <div className={styles.text}>
+        <div className={styles.text} data-reveal>
           <h2 id="signature-title">Signature</h2>
           <p>Four pieces that define the house.</p>
           <Link to="/signature" className="button">
@@ -70,7 +78,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className={`section ${styles.text}`} aria-labelledby="visit-title">
+      <section className={`section ${styles.text}`} data-reveal aria-labelledby="visit-title">
         <h2 id="visit-title">By appointment</h2>
         <p>An hour for a custom design, alterations, styling or a bridal consultation.</p>
         <Link to="/book" className="button">

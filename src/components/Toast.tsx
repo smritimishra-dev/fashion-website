@@ -1,5 +1,5 @@
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link } from './Link';
 import styles from './Toast.module.css';
 
 const VISIBLE_MS = 4000;
@@ -22,12 +22,16 @@ export function useToast(): ShowToast {
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastContent | null>(null);
+  const [isLeaving, setIsLeaving] = useState(false);
   // A new object every time, so the same message twice also starts a new timer.
-  const showToast = useCallback((content: ToastContent) => setToast({ ...content }), []);
+  const showToast = useCallback((content: ToastContent) => {
+    setIsLeaving(false);
+    setToast({ ...content });
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => setToast(null), VISIBLE_MS);
+    const timer = setTimeout(() => setIsLeaving(true), VISIBLE_MS);
     return () => clearTimeout(timer);
   }, [toast]);
 
@@ -37,7 +41,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {/* Always on the page: screen readers only announce changes inside an existing region. */}
       <div role="status" className={styles.region}>
         {toast && (
-          <p className={styles.toast}>
+          <p
+            className={styles.toast}
+            data-leaving={isLeaving}
+            onAnimationEnd={() => isLeaving && setToast(null)}
+          >
             {toast.text}
             {toast.link && (
               <Link to={toast.link.to} onClick={() => setToast(null)}>

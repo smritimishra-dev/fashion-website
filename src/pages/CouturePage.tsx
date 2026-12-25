@@ -1,4 +1,5 @@
-import { NavLink, useParams } from 'react-router';
+import { useParams } from 'react-router';
+import { NavLink } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
 import { ProductGrid } from '../components/ProductGrid';
 import {
@@ -30,11 +31,11 @@ function CoutureList({ title, products }: { title: string; products: readonly Pr
     <section className="section">
       <PageIntro title={title} text={`${products.length} designs`} />
       <nav className={styles.types} aria-label="Couture by type">
-        <NavLink to={getCouturePath()} end>
+        <NavLink to={getCouturePath()} className="line-link" end>
           All
         </NavLink>
         {COUTURE_TYPES.map((type) => (
-          <NavLink key={type} to={getCouturePath(type)}>
+          <NavLink key={type} to={getCouturePath(type)} className="line-link">
             {COUTURE_TYPE_NAMES[type]}
           </NavLink>
         ))}

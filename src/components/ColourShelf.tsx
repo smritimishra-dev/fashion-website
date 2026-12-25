@@ -1,7 +1,7 @@
 import { type CSSProperties, useState } from 'react';
-import { Link } from 'react-router';
 import { formatPrice, getProduct, getProductPath } from '../data/products';
 import styles from './ColourShelf.module.css';
+import { Link } from './Link';
 import { ProductPhoto } from './ProductPhoto';
 
 /** From light to dark along the colour circle. "focus" is where the garment is in the photo, from the left. */

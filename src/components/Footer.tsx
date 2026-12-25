@@ -1,6 +1,6 @@
-import { NavLink } from 'react-router';
 import { FOOTER_GROUPS } from '../data/navigation';
 import styles from './Footer.module.css';
+import { NavLink } from './Link';
 
 export function Footer() {
   return (
@@ -12,7 +12,7 @@ export function Footer() {
             <ul>
               {group.links.map((link) => (
                 <li key={link.path}>
-                  <NavLink to={link.path} end>
+                  <NavLink to={link.path} className="line-link" end>
                     {link.label}
                   </NavLink>
                 </li>

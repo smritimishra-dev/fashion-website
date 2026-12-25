@@ -15,6 +15,17 @@
   background: var(--black);
   color: var(--white);
   pointer-events: auto;
+  animation: global(appear) var(--time-quick) var(--ease);
+}
+
+.toast[data-leaving='true'] {
+  animation: leave var(--time-quick) var(--ease) forwards;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
 }
 
 .toast a {

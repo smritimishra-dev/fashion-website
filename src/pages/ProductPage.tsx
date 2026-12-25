@@ -1,9 +1,10 @@
-import { Link, useParams } from 'react-router';
+import { useParams, useViewTransitionState } from 'react-router';
 import { BuyBox } from '../components/BuyBox';
 import { ColourShelf } from '../components/ColourShelf';
+import { Link } from '../components/Link';
 import { ProductPhoto } from '../components/ProductPhoto';
-import { getPhotoSize } from '../components/photoSize';
-import { type Product, formatPrice, getProduct } from '../data/products';
+import { getPhotoSize, getPhotoTransition } from '../components/photoSize';
+import { type Product, formatPrice, getProduct, getProductPath } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { NotFoundPage } from './NotFoundPage';
 import styles from './ProductPage.module.css';
@@ -12,7 +13,7 @@ import styles from './ProductPage.module.css';
 function getDetails({ colour, fabric, occasion }: Product) {
   return [
     { label: 'Colour', value: colour },
-    { label: 'Fabric', value: fabric },
+    { label: 'Material', value: fabric },
     { label: 'Occasion', value: occasion },
   ].filter((detail) => detail.value);
 }
@@ -26,11 +27,12 @@ export function ProductPage() {
 
 function ProductDetails({ product }: { product: Product }) {
   usePageTitle(product.name);
+  const isChanging = useViewTransitionState(getProductPath(product));
 
   return (
     <>
       <article className={`section ${styles.page}`}>
-        <div className={styles.photo} style={getPhotoSize(product)}>
+        <div className={styles.photo} style={{ ...getPhotoSize(product), ...(isChanging && getPhotoTransition(product)) }}>
           <ProductPhoto product={product} isPriority />
         </div>
         <div className={styles.info}>
@@ -53,7 +55,7 @@ function ProductDetails({ product }: { product: Product }) {
           </div>
         </div>
       </article>
-      <section className="section" aria-labelledby="colours-title">
+      <section className="section" data-reveal aria-labelledby="colours-title">
         <h2 id="colours-title" className={styles.shelfTitle}>
           Try another colour
         </h2>

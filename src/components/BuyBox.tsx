@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { type Product, SIZES, type Size } from '../data/products';
 import { addLine } from '../store/addLine';
 import { bag } from '../store/bag';
@@ -27,18 +27,21 @@ export function BuyBox({ product }: { product: Product }) {
     <>
       <fieldset className={styles.sizes}>
         <legend>Size</legend>
-        {SIZES.map((option) => (
-          <label key={option}>
-            <input
-              type="radio"
-              name="size"
-              value={option}
-              checked={option === size}
-              onChange={() => setSize(option)}
-            />
-            <span>{option}</span>
-          </label>
-        ))}
+        <div className={styles.options}>
+          <span className={styles.chosen} style={{ '--index': SIZES.indexOf(size) } as CSSProperties} />
+          {SIZES.map((option) => (
+            <label key={option}>
+              <input
+                type="radio"
+                name="size"
+                value={option}
+                checked={option === size}
+                onChange={() => setSize(option)}
+              />
+              <span>{option}</span>
+            </label>
+          ))}
+        </div>
       </fieldset>
       <div className={styles.actions}>
         <QuantityPicker quantity={quantity} label="Quantity" onChange={setQuantity} />

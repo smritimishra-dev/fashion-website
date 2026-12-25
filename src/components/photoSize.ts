@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Product } from '../data/products';
 
 const MAX_HEIGHT = 840;
@@ -13,4 +14,9 @@ const WIDE_PHOTOS: Readonly<Record<string, number>> = {
 export function getPhotoSize(product: Product) {
   const shape = WIDE_PHOTOS[product.image] ?? PORTRAIT;
   return { aspectRatio: shape, maxWidth: MAX_HEIGHT * shape };
+}
+
+/** The same name on two pages: the photo in the grid grows into the photo of the product page. */
+export function getPhotoTransition(product: Product): CSSProperties {
+  return { viewTransitionName: `photo-${product.id}`, viewTransitionClass: 'photo' };
 }

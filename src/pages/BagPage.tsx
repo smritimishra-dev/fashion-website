@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link } from '../components/Link';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { QuantityPicker } from '../components/QuantityPicker';
 import { NOT_SAVED, useToast } from '../components/Toast';
@@ -9,6 +9,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { bag, changeQuantity, priceLines, removeLine } from '../store/bag';
 import type { BagLine } from '../store/bagLine';
 import { useSavedValue } from '../store/useSavedValue';
+import { changeSmoothly } from '../utils/changeSmoothly';
 import styles from './BagPage.module.css';
 import { MessagePage } from './MessagePage';
 
@@ -34,13 +35,17 @@ export function BagPage() {
       <div className={styles.columns}>
         <ul className={styles.lines}>
           {lines.map((line) => (
-            <li key={`${line.id}/${line.size}`} className={styles.line}>
+            <li
+              key={`${line.id}/${line.size}`}
+              className={styles.line}
+              style={{ viewTransitionName: `bag-${line.id}-${line.size}` }}
+            >
               <div className={styles.photo}>
                 <ProductPhoto product={line.product} isDecorative isPriority />
               </div>
               <div className={styles.text}>
                 <h2>
-                  <Link to={getProductPath(line.product)}>{line.product.name}</Link>
+                  <Link to={getProductPath(line.product)} className="line-link">{line.product.name}</Link>
                 </h2>
                 <p>
                   {line.product.colour}, size {line.size}
@@ -51,14 +56,14 @@ export function BagPage() {
                     quantity={line.quantity}
                     label={`Quantity of ${line.product.name}, ${line.product.colour}, size ${line.size}`}
                     onChange={(quantity) =>
-                      save(changeQuantity(savedLines, { id: line.id, size: line.size, quantity }))
+                      save(changeQuantity(bag.get(), { id: line.id, size: line.size, quantity }))
                     }
                   />
                   <button
                     type="button"
                     className={styles.remove}
                     aria-label={`Remove ${line.product.name}, ${line.product.colour}, size ${line.size}`}
-                    onClick={() => save(removeLine(savedLines, line))}
+                    onClick={() => changeSmoothly(() => save(removeLine(bag.get(), line)))}
                   >
                     Remove
                   </button>

@@ -17,6 +17,15 @@
     --text-label: 0.8125rem; /* menu, buttons and other small capitals */
     --label-spacing: 0.12em;
 
+    /* All movement uses these: feedback, page changes, and photos and sections that appear. */
+    --time-quick: 200ms;
+    --time-medium: 340ms;
+    --time-slow: 560ms;
+    --ease: cubic-bezier(0.25, 0.6, 0.2, 1);
+    --rise: 20px;
+    --zoom: 1.035;
+    --press: 0.97;
+
     --header-height: 124px;
     --page-width: 1440px;
     --page-space: clamp(16px, 3vw, 40px);
@@ -25,6 +34,14 @@
   @media (max-width: 860px) {
     :root {
       --header-height: 108px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --rise: 0px;
+      --zoom: 1;
+      --press: 1;
     }
   }
 
@@ -117,8 +134,13 @@
     text-decoration: none;
     text-transform: uppercase;
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+      background-color var(--time-quick) var(--ease),
+      color var(--time-quick) var(--ease),
+      transform var(--time-quick) var(--ease);
+  }
+
+  .button:active {
+    transform: scale(var(--press));
   }
 
   .button:hover {
@@ -155,12 +177,69 @@
     font-size: var(--text-label);
     font-weight: 500;
     letter-spacing: var(--label-spacing);
+    text-decoration: none;
     text-transform: uppercase;
-    text-underline-offset: 6px;
   }
 
-  .text-link:hover {
-    text-decoration-thickness: 2px;
+  /* A thin line under the text. It draws itself on hover and stays under the current page. */
+  .line-link,
+  .text-link {
+    position: relative;
+  }
+
+  .line-link::after,
+  .text-link::after {
+    position: absolute;
+    top: calc(50% + 0.8em);
+    right: var(--line-inset, 0);
+    left: var(--line-inset, 0);
+    border-bottom: 1px solid currentColor;
+    content: '';
+    transform-origin: right;
+    transition: transform var(--time-medium) var(--ease);
+  }
+
+  .line-link::after {
+    transform: scaleX(0);
+  }
+
+  .line-link:hover::after,
+  .line-link[aria-current='page']::after {
+    transform: none;
+    transform-origin: left;
+  }
+
+  .text-link:hover::after {
+    transform-origin: left;
+    animation: draw-line var(--time-medium) var(--ease);
+  }
+
+  @keyframes draw-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise));
+    }
+  }
+
+  /* Set by useScrollReveal, only for what is still below the screen. */
+  [data-reveal='waiting'] {
+    opacity: 0;
+  }
+
+  [data-reveal='shown'] {
+    animation: appear var(--time-slow) var(--ease) calc(var(--step, 0) * 45ms) backwards;
+  }
+
+  @media print {
+    [data-reveal='waiting'] {
+      opacity: 1;
+    }
   }
 
   .visually-hidden {
@@ -178,6 +257,31 @@
     *::before,
     *::after {
       transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+    }
+  }
+
+  /* From page to page. The header and an opened photo have their own layer. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--time-medium);
+    animation-timing-function: var(--ease);
+  }
+
+  /* The photo in the grid and on the product page can have different shapes. */
+  ::view-transition-old(.photo),
+  ::view-transition-new(.photo) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
     }
   }
 }

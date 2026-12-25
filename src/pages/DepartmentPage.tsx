@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
 import { ProductGrid } from '../components/ProductGrid';
 import { DEPARTMENT_NAMES, type Department } from '../data/departments';
