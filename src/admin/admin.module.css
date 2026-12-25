@@ -1,4 +1,10 @@
 /* A quiet working look: white space and soft fills instead of boxes and lines. */
+
+/* Keeps the place of the scrollbar free, so short and long pages start at the same left edge. */
+html:has(.page) {
+  scrollbar-gutter: stable;
+}
+
 .banner {
   padding: 8px var(--page-space);
   background: var(--sand);
@@ -36,6 +42,7 @@
 
 .quietButton {
   min-height: 44px;
+  margin-right: -12px; /* The text ends where the page ends. */
   padding: 8px 12px;
   border: 0;
   border-radius: 6px;
@@ -152,6 +159,8 @@
   padding: 4px 0;
   color: inherit;
   font-weight: 600;
+  text-decoration-color: #999;
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
@@ -166,6 +175,8 @@
   display: inline-block;
   padding: 4px 0;
   color: inherit;
+  text-decoration-color: #999;
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
@@ -182,6 +193,27 @@
   grid-template-columns: 120px minmax(0, 1fr);
   align-items: center;
   gap: 20px;
+}
+
+.photoField input {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.9rem;
+}
+
+.photoField input::file-selector-button {
+  min-height: 44px;
+  margin-right: 12px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--sand);
+  color: var(--black);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .photo {
@@ -229,6 +261,10 @@
     grid-template-columns: 56px minmax(0, 1fr);
     align-items: start;
     gap: 0 16px;
+  }
+
+  .thumbnail {
+    grid-row: span 2;
   }
 
   .stock {

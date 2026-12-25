@@ -121,9 +121,12 @@ function ProductForm({ product, submitLabel, onSave }: ProductFormProps) {
             ) : (
               <span className={styles.photo}>No photo</span>
             )}
-            <FormField name="photo" label={product?.image ? 'New photo (JPG, PNG or WebP, up to 5 MB)' : 'Photo (JPG, PNG or WebP, up to 5 MB)'} error={errors.photo}>
-              {(control) => <input {...control} type="file" accept={PHOTO_TYPES.join(',')} onChange={choosePhoto} />}
-            </FormField>
+            <div>
+              <FormField name="photo" label={product?.image ? 'New photo' : 'Photo'} error={errors.photo}>
+                {(control) => <input {...control} type="file" accept={PHOTO_TYPES.join(',')} onChange={choosePhoto} />}
+              </FormField>
+              <p className={styles.muted}>JPG, PNG or WebP, up to 5 MB</p>
+            </div>
           </div>
           <FormField name="name" label="Name" error={errors.name}>
             {(control) => <input {...control} type="text" autoComplete="off" defaultValue={product?.name} />}
