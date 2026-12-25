@@ -76,3 +76,45 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Directions A and B: a clear photo, with the heart next to the name. */
+:global(:is([data-design='a'], [data-design='b'])) .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+}
+
+:global(:is([data-design='a'], [data-design='b'])) .media {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 3;
+  border-radius: 0;
+  background: var(--soft);
+}
+
+:global(:is([data-design='a'], [data-design='b'])) .text {
+  padding: 12px 0 0;
+}
+
+:global(:is([data-design='a'], [data-design='b'])) .text h3 {
+  font-size: 1.25rem;
+}
+
+:global([data-design='b']) .text h3 {
+  font-size: 1.1rem;
+  font-stretch: 100%;
+}
+
+:global(:is([data-design='a'], [data-design='b'])) .colour {
+  font-size: 1rem;
+}
+
+:global(:is([data-design='a'], [data-design='b'])) .price {
+  margin-top: 0;
+  font-weight: 500;
+}
+
+:global(:is([data-design='a'], [data-design='b'])) .wishlist {
+  position: relative;
+  inset: auto;
+  margin: 2px -12px 0 0;
+}

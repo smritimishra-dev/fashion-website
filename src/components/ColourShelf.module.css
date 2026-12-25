@@ -1,0 +1,119 @@
+.shelf {
+  --shelf-height: clamp(320px, 52svh, 460px);
+
+  display: flex;
+  gap: 6px;
+  /* The hidden texts of the closed designs reach past the last one. */
+  overflow-x: clip;
+}
+
+.shelf li {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.35s ease-out;
+}
+
+/* Wide enough for a whole portrait photo, so the photo does not change its size while opening. */
+.shelf li[data-open='true'] {
+  flex: 0 0 calc(var(--shelf-height) * 2 / 3);
+}
+
+.shelf a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.photo {
+  height: var(--shelf-height);
+  overflow: hidden;
+  background: var(--soft);
+}
+
+/* Slightly taller than its frame: one photo has a dark line at its lower edge. */
+.photo img {
+  height: 102%;
+  object-position: var(--focus) 30%;
+}
+
+/* A fixed height: opening another design does not move the page. */
+.text {
+  position: relative;
+  height: 84px;
+  padding-top: 10px;
+  line-height: 1.25;
+}
+
+.colour {
+  font-weight: 600;
+  font-stretch: 85%;
+}
+
+.more {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: calc(var(--shelf-height) * 2 / 3);
+  opacity: 0;
+}
+
+.shelf li[data-open='true'] .more {
+  opacity: 1;
+  transition: opacity 0.2s ease 0.15s;
+}
+
+.shelf li[data-open='true'] .colour {
+  color: var(--accent);
+}
+
+/* No room for a row of narrow photos: fabrics lie on top of each other instead. */
+@media (max-width: 860px) {
+  .shelf {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .shelf li,
+  .shelf li[data-open='true'] {
+    flex: none;
+  }
+
+  .shelf a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  .photo {
+    order: 1;
+    height: 88px;
+  }
+
+  .photo img {
+    object-position: 50% 62%;
+  }
+
+  .text {
+    height: auto;
+    padding: 0;
+  }
+
+  .shelf li .colour,
+  .shelf li[data-open='true'] .colour {
+    color: inherit;
+    font-size: 1.25rem;
+    font-stretch: 100%;
+  }
+
+  .shelf li .more {
+    position: static;
+    width: auto;
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  .price {
+    display: none;
+  }
+}

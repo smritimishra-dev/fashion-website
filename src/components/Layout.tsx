@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { getPathForLegacyUrl } from '../data/legacyPaths';
+import { DesignSwitch } from './DesignSwitch';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ToastProvider } from './Toast';
@@ -39,6 +40,7 @@ export function Layout() {
 
   return (
     <ToastProvider>
+      <DesignSwitch />
       <Header />
       <main ref={mainRef} tabIndex={-1}>
         <Outlet />

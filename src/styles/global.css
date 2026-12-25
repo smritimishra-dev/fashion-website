@@ -1,138 +1,224 @@
-:root {
-  --black: #1a1a1a;
-  --white: #fff;
-  --paper: #fafafa;
-  --line: #e5e5e5;
-  --text-muted: #666;
-  --gold: #d4af37;
-  --gold-text: #80651a; /* gold with readable contrast on white */
-  --burgundy: #4a0814;
-  --sand: #e6d7c3;
-  --cream: #faf3e8;
+/* In a layer, so the style file of a component always wins, whatever is loaded first. */
+@layer base {
+  :root {
+    --black: #1a1a1a;
+    --white: #fff;
+    --paper: #fafafa;
+    --line: #e5e5e5;
+    --text-muted: #666;
+    --gold: #d4af37;
+    --gold-text: #80651a; /* gold with readable contrast on white */
+    --burgundy: #4a0814;
+    --sand: #e6d7c3;
+    --cream: #faf3e8;
 
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Montserrat', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
 
-  --page-width: 1320px;
-  --page-space: clamp(16px, 3vw, 32px);
-  --shadow: 0 4px 20px rgb(0 0 0 / 10%);
-}
+    --page-width: 1320px;
+    --page-space: clamp(16px, 3vw, 32px);
+    --shadow: 0 4px 20px rgb(0 0 0 / 10%);
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--black);
-  font-family: var(--font-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-main {
-  flex: 1 0 auto;
-}
-
-main:focus {
-  outline: none;
-}
-
-h1,
-h2,
-h3 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-p {
-  margin: 0;
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-img,
-video {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-.section {
-  width: 100%;
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: clamp(32px, 6vw, 72px) var(--page-space);
-}
-
-.section-end {
-  margin-top: 40px;
-  text-align: center;
-}
-
-.section-end p {
-  margin-bottom: 20px;
-  font-size: 1.1rem;
-}
-
-.button {
-  display: inline-block;
-  padding: 12px 26px;
-  border-radius: 6px;
-  background: var(--black);
-  color: var(--white);
-  font-weight: 600;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.button:hover {
-  opacity: 0.85;
-}
-
-.button-light {
-  background: var(--white);
-  color: var(--black);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--black);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1 0 auto;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .section {
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 72px) var(--page-space);
+  }
+
+  .section-end {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  .section-end p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 6px;
+    background: var(--black);
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .button:hover {
+    opacity: 0.85;
+  }
+
+  .button-light {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* The two design directions. The chosen one replaces the values at the top. */
+  :root[data-design='a'],
+  :root[data-design='b'] {
+    --paper: #fff;
+    --radius: 0;
+    --header-height: 72px;
+    --page-width: 1440px;
+  }
+
+  :root[data-design='a'] {
+    --black: #2a1014;
+    --accent: #4a0814;
+    --soft: #f7efec;
+    --soft-strong: #efe1dc;
+    --text-muted: #6b5356;
+    --font-heading: 'Halant', serif;
+    --font-body: 'Hind', sans-serif;
+    --heading-weight: 400;
+    --heading-width: 100%;
+    --text-title: clamp(2rem, 3.4vw, 2.75rem);
+  }
+
+  :root[data-design='b'] {
+    --black: #161414;
+    --accent: #b0125b;
+    --soft: #f2f0ee;
+    --soft-strong: #e4e0dc;
+    --text-muted: #5d5858;
+    --font-heading: 'Anek Latin', sans-serif;
+    --font-body: 'Anek Latin', sans-serif;
+    --heading-weight: 600;
+    --heading-width: 75%;
+    --text-title: clamp(2.25rem, 4.4vw, 3.5rem);
+  }
+
+  [data-design='a'] :is(h1, h2, h3),
+  [data-design='b'] :is(h1, h2, h3) {
+    font-weight: var(--heading-weight);
+    font-stretch: var(--heading-width);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  :is([data-design='a'], [data-design='b']) .button {
+    padding: 15px 28px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    text-align: center;
+  }
+
+  /* The text colour of a button is often the colour of the page around it. */
+  :is([data-design='a'], [data-design='b']) .button:focus-visible {
+    outline-color: var(--accent);
+  }
+
+  :is([data-design='a'], [data-design='b']) .button-light:focus-visible {
+    outline-color: var(--white);
+  }
+
+  :is([data-design='a'], [data-design='b']) .button:hover {
+    background: var(--black);
+    opacity: 1;
+  }
+
+  :is([data-design='a'], [data-design='b']) .button-light {
+    background: var(--white);
+    color: var(--accent);
+  }
+
+  :is([data-design='a'], [data-design='b']) .button-light:hover {
+    background: var(--soft);
+    color: var(--accent);
+  }
+
+  :is([data-design='a'], [data-design='b']) .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+    font-weight: 500;
+    text-underline-offset: 5px;
   }
 }

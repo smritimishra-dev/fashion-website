@@ -1,0 +1,79 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 2.5vw, 32px) clamp(24px, 4vw, 64px);
+  padding-top: clamp(16px, 2.5vw, 32px);
+}
+
+.page h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.photo {
+  grid-area: 2 / 2;
+  max-height: calc(100svh - var(--header-height) - 140px);
+  justify-self: center;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.buy {
+  grid-area: 2 / 3;
+}
+
+.price {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.about {
+  grid-area: 2 / 1;
+  font-size: 1.125rem;
+}
+
+.about dl {
+  margin: 24px 0;
+}
+
+.about dl div {
+  margin-bottom: 12px;
+}
+
+.about dt {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.about dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.shelfTitle {
+  margin-bottom: clamp(20px, 3vw, 36px);
+  font-size: var(--text-title);
+}
+
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo,
+  .buy,
+  .about {
+    grid-area: auto;
+  }
+
+  .photo {
+    width: 100%;
+    max-height: 58svh;
+  }
+}

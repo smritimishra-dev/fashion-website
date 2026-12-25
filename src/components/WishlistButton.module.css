@@ -23,3 +23,24 @@
 .button[aria-pressed='true'] svg {
   fill: currentColor;
 }
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.textButton:hover {
+  color: var(--accent);
+}
+
+.textButton[data-saved='true'] svg {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
