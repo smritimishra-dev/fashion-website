@@ -1,0 +1,55 @@
+// What the admin pages need from the place where the data is kept.
+import type { CatalogueProduct, NewProduct, ProductDetails, Quantities } from '../data/catalogue';
+
+export interface Session {
+  readonly email: string;
+  readonly isAdmin: boolean;
+}
+
+export type FailureReason =
+  | 'wrong-login'
+  | 'signed-out'
+  | 'not-allowed'
+  | 'id-taken'
+  /** No connection, or anything else that went wrong. */
+  | 'unavailable';
+
+export class SourceError extends Error {
+  readonly reason: FailureReason;
+
+  constructor(reason: FailureReason) {
+    super(reason);
+    this.reason = reason;
+  }
+}
+
+export function getFailureReason(error: unknown): FailureReason {
+  return error instanceof SourceError ? error.reason : 'unavailable';
+}
+
+/** Every function fails with a SourceError. */
+export interface AdminSource {
+  /** Null when nobody is logged in. */
+  getSession(): Promise<Session | null>;
+  signIn(email: string, password: string): Promise<Session>;
+  signOut(): Promise<void>;
+
+  listProducts(): Promise<readonly CatalogueProduct[]>;
+  /** Null when there is no such product. */
+  getProduct(id: string): Promise<CatalogueProduct | null>;
+  addProduct(product: NewProduct): Promise<void>;
+  saveProduct(id: string, details: ProductDetails): Promise<void>;
+  saveStock(id: string, quantities: Quantities): Promise<void>;
+
+  /** Keeps the photo and returns the "image" value for the product. */
+  uploadPhoto(productId: string, photo: File): Promise<string>;
+  getPhotoUrl(image: string): string;
+
+  /** Only for data that is not real. The pages then say so. */
+  readonly sample?: {
+    readonly banner: string;
+    readonly loginHint: string;
+    readonly email: string;
+    readonly password: string;
+  };
+}
