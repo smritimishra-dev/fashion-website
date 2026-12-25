@@ -11,7 +11,6 @@ import {
   getProduct,
   getProductPath,
   getProductsOfType,
-  getRelatedProducts,
   searchProducts,
 } from '../src/data/products';
 
@@ -85,14 +84,6 @@ test('search shows nothing for an empty text or a word that no design has', () =
 test('an unknown id is not guessed', () => {
   for (const id of [null, undefined, '', 'no-such-product', '__proto__']) {
     expect(getProduct(id)).toBeNull();
-  }
-});
-
-test('related products are different and never include the product itself', () => {
-  for (const product of PRODUCTS) {
-    const related = getRelatedProducts(product.id, 4);
-    expect(new Set(related).size).toBe(4);
-    expect(related).not.toContain(product);
   }
 });
 

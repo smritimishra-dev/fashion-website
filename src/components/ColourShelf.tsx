@@ -24,11 +24,10 @@ const FIRST_OPEN = 'floral-lehenga-lavender';
 interface ColourShelfProps {
   /** The design that the visitor already looks at. */
   exceptId?: string;
-  isFirstOnPage?: boolean;
 }
 
 /** Designs side by side like fabrics on a shelf. The one in use opens and shows its full photo. */
-export function ColourShelf({ exceptId, isFirstOnPage = false }: ColourShelfProps) {
+export function ColourShelf({ exceptId }: ColourShelfProps) {
   const items = SHELF.filter((item) => item.id !== exceptId);
   const [openId, setOpenId] = useState<string>(FIRST_OPEN === exceptId ? 'indo-western-ensemble' : FIRST_OPEN);
 
@@ -41,7 +40,7 @@ export function ColourShelf({ exceptId, isFirstOnPage = false }: ColourShelfProp
           <li key={id} data-open={id === openId} style={{ '--focus': focus } as CSSProperties}>
             <Link to={getProductPath(product)} onPointerEnter={() => setOpenId(id)} onFocus={() => setOpenId(id)}>
               <div className={styles.photo}>
-                <ProductPhoto product={product} isDecorative isPriority={isFirstOnPage} />
+                <ProductPhoto product={product} isDecorative />
               </div>
               <div className={styles.text}>
                 <p className={styles.colour}>{product.colour}</p>

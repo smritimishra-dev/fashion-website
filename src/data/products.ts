@@ -333,12 +333,6 @@ export function searchProducts(query: string): Product[] {
   });
 }
 
-/** The products that follow this one in the catalogue, starting again at the top. */
-export function getRelatedProducts(id: string, count: number): Product[] {
-  const index = PRODUCTS.findIndex((product) => product.id === id);
-  return [...PRODUCTS.slice(index + 1), ...PRODUCTS.slice(0, Math.max(index, 0))].slice(0, count);
-}
-
 /** The page with all couture, or with one type of it. */
 export function getCouturePath(type?: CoutureType): string {
   return type ? `/couture/${type}` : '/couture';
