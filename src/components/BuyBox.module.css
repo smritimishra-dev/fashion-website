@@ -10,7 +10,6 @@
 .sizes legend {
   margin-bottom: 8px;
   padding: 0;
-  font-weight: 600;
 }
 
 .sizes label {
@@ -31,22 +30,23 @@
 .sizes span {
   display: grid;
   place-items: center;
-  height: 48px;
-  background: var(--soft);
-  font-weight: 500;
+  height: 46px;
+  border: 1px solid var(--line);
 }
 
 .sizes label:hover span {
-  background: var(--soft-strong);
+  border-color: var(--black);
+  background: var(--soft);
 }
 
 .sizes input:checked + span {
-  background: var(--accent);
+  border-color: var(--black);
+  background: var(--black);
   color: var(--white);
 }
 
 .sizes input:focus-visible + span {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--black);
   outline-offset: 3px;
 }
 
@@ -58,9 +58,7 @@
 
 .add {
   flex: 1;
-  min-height: 52px;
   padding-inline: 12px;
-  border: 0;
 }
 
 /* On phones the button stays in reach while the photo is on screen. */

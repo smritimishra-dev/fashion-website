@@ -1,79 +1,80 @@
+/* A large photo on the left. The quiet column next to it stays in view. */
 .page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(16px, 2.5vw, 32px) clamp(24px, 4vw, 64px);
-  padding-top: clamp(16px, 2.5vw, 32px);
-}
-
-.page h1 {
-  grid-column: 1 / -1;
-  font-size: var(--text-page);
-  line-height: 0.9;
-  overflow-wrap: anywhere;
+  gap: 32px clamp(32px, 6vw, 96px);
+  padding-top: 16px;
 }
 
 .photo {
-  grid-area: 2 / 2;
-  max-height: calc(100svh - var(--header-height) - 140px);
-  justify-self: center;
-  max-width: 100%;
+  justify-self: end;
+  width: 100%;
   overflow: hidden;
   background: var(--soft);
 }
 
-.buy {
-  grid-area: 2 / 3;
+.info {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  max-width: 400px;
+  padding-top: clamp(0px, 3vw, 48px);
+}
+
+.info h1 {
+  font-size: var(--text-title);
+  overflow-wrap: break-word;
 }
 
 .price {
-  margin-bottom: 20px;
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.about {
-  grid-area: 2 / 1;
+  margin: 6px 0 28px;
   font-size: var(--text-large);
 }
 
+.about {
+  margin-top: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--soft-strong);
+}
+
 .about dl {
-  margin: 24px 0;
+  display: grid;
+  gap: 4px;
+  margin: 16px 0;
 }
 
 .about dl div {
-  margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
 }
 
 .about dt {
   color: var(--text-muted);
-  font-size: 1rem;
 }
 
 .about dd {
   margin: 0;
-  font-weight: 600;
 }
 
 .shelfTitle {
-  margin-bottom: clamp(20px, 3vw, 36px);
+  margin-bottom: clamp(24px, 3vw, 40px);
   font-size: var(--text-title);
+  text-align: center;
 }
 
 @media (max-width: 860px) {
   .page {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .photo,
-  .buy,
-  .about {
-    grid-area: auto;
+    gap: 20px;
   }
 
   .photo {
-    width: 100%;
-    max-height: 58svh;
+    justify-self: center;
+  }
+
+  .info {
+    position: static;
+    max-width: none;
+    padding-top: 0;
   }
 }

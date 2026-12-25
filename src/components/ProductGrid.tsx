@@ -25,7 +25,7 @@ export function ProductGrid({ products, isFirstOnPage = false }: ProductGridProp
               <Link to={getProductPath(product)}>{product.name}</Link>
             </h3>
             <p className={styles.colour}>{product.colour}</p>
-            <p className={styles.price}>{formatPrice(product.price)}</p>
+            <p>{formatPrice(product.price)}</p>
           </div>
           <div className={styles.wishlist}>
             <WishlistButton product={product} />

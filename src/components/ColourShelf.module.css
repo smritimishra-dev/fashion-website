@@ -47,8 +47,9 @@
 }
 
 .colour {
-  font-weight: 600;
-  font-stretch: 85%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .more {
@@ -62,10 +63,6 @@
 .shelf li[data-open='true'] .more {
   opacity: 1;
   transition: opacity 0.2s ease 0.15s;
-}
-
-.shelf li[data-open='true'] .colour {
-  color: var(--accent);
 }
 
 /* Not enough room for all of them: the shelf slides sideways, and every design shows from head to hem. */
@@ -86,10 +83,6 @@
 
   .shelf a:focus-visible {
     outline-offset: -3px;
-  }
-
-  .shelf li[data-open='true'] .colour {
-    color: inherit;
   }
 
   .text {

@@ -1,0 +1,28 @@
+/* On wide screens the header shows the same links. */
+.types {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .types {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 20px;
+    margin: -12px 0 24px;
+  }
+
+  .types a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 6px;
+  }
+
+  .types a:hover,
+  .types a[aria-current='page'] {
+    text-decoration: underline;
+  }
+}

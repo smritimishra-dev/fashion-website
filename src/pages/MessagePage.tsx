@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { PageIntro } from '../components/PageIntro';
 import { usePageTitle } from '../hooks/usePageTitle';
+import styles from './MessagePage.module.css';
 
 interface MessagePageProps {
   title: string;
@@ -12,10 +13,10 @@ export function MessagePage({ title, text }: MessagePageProps) {
   usePageTitle(title);
 
   return (
-    <section className="section">
+    <section className={`section ${styles.message}`}>
       <PageIntro title={title} text={text} />
-      <Link to="/explore" className="button">
-        Explore Designs
+      <Link to="/couture" className="button">
+        View couture
       </Link>
     </section>
   );

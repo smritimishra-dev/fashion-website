@@ -1,0 +1,4 @@
+.message {
+  padding-block: clamp(72px, 12vw, 160px);
+  text-align: center;
+}

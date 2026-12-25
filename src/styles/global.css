@@ -1,22 +1,25 @@
 /* In a layer, so the style file of a component always wins, whatever is loaded first. */
 @layer base {
   :root {
-    --black: #161414;
+    --black: #1a1716;
     --white: #fff;
-    --text-muted: #5d5858;
-    --accent: #b0125b;
-    --soft: #f2f0ee;
-    --soft-strong: #e4e0dc;
+    --text-muted: #625b55;
+    --accent: var(--black);
+    --soft: #f6f2ec;
+    --soft-strong: #e9e2d8;
+    --line: #8c847c; /* the edge of fields and size boxes */
     --error: #a61b1b;
 
-    --font: 'Anek Latin', sans-serif;
-    --text-page: clamp(2.5rem, 6.5vw, 5.25rem); /* the title of a page */
-    --text-title: clamp(2.25rem, 4.4vw, 3.5rem); /* the title of a section */
+    --font: 'Jost', sans-serif;
+    --text-page: clamp(1.5rem, 3vw, 2.25rem); /* the title of a page */
+    --text-title: clamp(1.375rem, 2.4vw, 1.875rem); /* the title of a section */
     --text-large: 1.125rem; /* the sentence that belongs to a title */
+    --text-label: 0.8125rem; /* menu, buttons and other small capitals */
+    --label-spacing: 0.12em;
 
-    --header-height: 72px;
+    --header-height: 104px;
     --page-width: 1440px;
-    --page-space: clamp(16px, 3vw, 32px);
+    --page-space: clamp(16px, 3vw, 40px);
   }
 
   *,
@@ -52,9 +55,10 @@
   h2,
   h3 {
     margin: 0;
-    font-weight: 600;
-    font-stretch: 75%;
-    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    text-transform: uppercase;
     text-wrap: balance;
   }
 
@@ -88,36 +92,48 @@
     width: 100%;
     max-width: var(--page-width);
     margin: 0 auto;
-    padding: clamp(32px, 6vw, 72px) var(--page-space);
+    padding: clamp(40px, 6vw, 88px) var(--page-space);
   }
 
   .button {
-    display: inline-block;
-    padding: 15px 28px;
-    background: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 28px;
+    border: 1px solid var(--black);
+    background: var(--black);
     color: var(--white);
-    font-weight: 600;
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: var(--label-spacing);
     text-align: center;
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    text-transform: uppercase;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
 
   .button:hover {
-    background: var(--black);
+    background: var(--white);
+    color: var(--black);
   }
 
   /* The text colour of a button is often the colour of the page around it. */
   .button:focus-visible {
-    outline-color: var(--accent);
+    outline-color: var(--black);
   }
 
   .button-light {
+    border-color: var(--white);
     background: var(--white);
-    color: var(--accent);
+    color: var(--black);
   }
 
   .button-light:hover {
-    background: var(--soft);
+    background: var(--black);
+    color: var(--white);
   }
 
   .button-light:focus-visible {
@@ -128,9 +144,16 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--accent);
+    color: inherit;
+    font-size: var(--text-label);
     font-weight: 500;
-    text-underline-offset: 5px;
+    letter-spacing: var(--label-spacing);
+    text-transform: uppercase;
+    text-underline-offset: 6px;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 2px;
   }
 
   .visually-hidden {

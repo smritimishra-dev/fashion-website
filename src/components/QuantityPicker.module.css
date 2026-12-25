@@ -1,17 +1,21 @@
 .picker {
   display: inline-flex;
   align-items: center;
-  background: var(--soft);
+  border: 1px solid var(--line);
 }
 
 .picker button {
   width: 44px;
-  height: 44px;
+  height: 46px;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
-  font-size: 1.2rem;
+  font-size: 1.125rem;
+}
+
+.picker button:focus-visible {
+  outline-offset: -3px;
 }
 
 .picker button:disabled {
@@ -20,7 +24,6 @@
 }
 
 .picker output {
-  min-width: 28px;
-  font-weight: 600;
+  min-width: 24px;
   text-align: center;
 }

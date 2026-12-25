@@ -1,39 +1,36 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 40px) clamp(12px, 2vw, 28px);
+  gap: clamp(32px, 4vw, 56px) clamp(8px, 1.4vw, 20px);
 }
 
-/* The photo stays clear: the heart is next to the name. */
 .card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
 }
 
 .media {
-  grid-column: 1 / -1;
   aspect-ratio: 2 / 3;
   overflow: hidden;
   background: var(--soft);
 }
 
 .media img {
-  transition: transform 0.4s ease;
+  transition: transform 0.6s ease;
 }
 
 .card:hover .media img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
 .text {
-  padding-top: 12px;
+  padding: 14px 4px 0;
+  text-align: center;
 }
 
 .text h3 {
-  font-size: var(--text-large);
-  font-stretch: 100%;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .text a {
@@ -61,14 +58,19 @@
   color: var(--text-muted);
 }
 
-.price {
-  font-weight: 500;
-}
-
 /* Above the link that covers the card. */
 .wishlist {
+  position: absolute;
+  top: 4px;
+  right: 4px;
   z-index: 1;
-  margin: 2px -12px 0 0;
+}
+
+/* A white disc, so the heart is clear on every photo. */
+.wishlist button {
+  border: 4px solid transparent;
+  border-radius: 50%;
+  background: var(--white) padding-box;
 }
 
 @media (max-width: 860px) {

@@ -318,6 +318,11 @@ export function getRelatedProducts(id: string, count: number): Product[] {
   return [...PRODUCTS.slice(index + 1), ...PRODUCTS.slice(0, Math.max(index, 0))].slice(0, count);
 }
 
+/** The page with all couture, or with one type of it. */
+export function getCouturePath(type?: CoutureType): string {
+  return type ? `/couture/${type}` : '/couture';
+}
+
 export function getProductPath(product: Product): string {
   return `/products/${encodeURIComponent(product.id)}`;
 }

@@ -13,13 +13,16 @@
   color: inherit;
 }
 
-.button:hover,
+.button:hover svg {
+  fill: var(--soft-strong);
+}
+
 .textButton:hover {
-  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 .button[aria-pressed='true'] svg,
 .textButton[data-saved='true'] svg {
-  fill: var(--accent);
-  stroke: var(--accent);
+  fill: currentColor;
 }

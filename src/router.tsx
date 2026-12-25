@@ -1,11 +1,12 @@
-import { createBrowserRouter } from 'react-router';
+import { Navigate, createBrowserRouter } from 'react-router';
 import { Layout } from './components/Layout';
 import { INFO_PAGES } from './data/navigation';
 import { AccountPage } from './pages/AccountPage';
 import { BagPage } from './pages/BagPage';
 import { BookingPage } from './pages/BookingPage';
-import { CollectionPage } from './pages/CollectionPage';
 import { ContactPage } from './pages/ContactPage';
+import { CouturePage } from './pages/CouturePage';
+import { DepartmentPage } from './pages/DepartmentPage';
 import { ErrorPage } from './pages/ErrorPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
@@ -24,7 +25,11 @@ export const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
           { path: '/', element: <HomePage /> },
-          { path: '/explore', element: <CollectionPage /> },
+          { path: '/couture/:type?', element: <CouturePage /> },
+          { path: '/jewellery', element: <DepartmentPage department="jewellery" /> },
+          { path: '/accessories', element: <DepartmentPage department="accessories" /> },
+          // The earlier address of the couture page.
+          { path: '/explore', element: <Navigate to="/couture" replace /> },
           { path: '/new-in', element: <NewInPage /> },
           { path: '/signature', element: <SignaturePage /> },
           { path: '/products/:productId', element: <ProductPage /> },

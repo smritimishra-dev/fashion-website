@@ -13,24 +13,43 @@
   object-position: 44% 30%;
 }
 
+/* Darker edges keep the white header and title readable on every picture of the film. */
+.film::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 62%), rgb(0 0 0 / 50%) var(--header-height), transparent 260px),
+    linear-gradient(to top, rgb(0 0 0 / 65%), rgb(0 0 0 / 50%) 200px, transparent 360px);
+  content: '';
+  pointer-events: none;
+}
+
 .film button {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  right: var(--page-space);
+  bottom: clamp(24px, 4vw, 48px);
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 16px 0 12px;
+  min-height: 48px;
+  padding: 0 8px;
   border: 0;
-  background: rgb(0 0 0 / 70%);
+  background: none;
   color: var(--white);
 }
 
 .film button:hover {
-  background: #000;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
-.film button:focus-visible {
-  outline-offset: -5px;
+/* Away from the title, which needs the whole width here. */
+@media (max-width: 860px) {
+  .film button {
+    top: var(--header-height);
+    right: 8px;
+    bottom: auto;
+    background: rgb(0 0 0 / 45%);
+  }
 }

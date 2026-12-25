@@ -11,6 +11,7 @@
 }
 
 .photo {
+  justify-self: end;
   width: 100%;
   overflow: hidden;
   background: var(--soft);
@@ -25,9 +26,8 @@
 }
 
 .price {
-  margin: 4px 0 16px;
+  margin: 6px 0 16px;
   font-size: var(--text-large);
-  font-weight: 600;
 }
 
 .actions {
@@ -42,5 +42,9 @@
   .pieces li {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  .photo {
+    justify-self: start;
   }
 }
