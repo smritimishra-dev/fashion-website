@@ -2,10 +2,13 @@ import { useParams, useViewTransitionState } from 'react-router';
 import { BuyBox } from '../components/BuyBox';
 import { ColourShelf } from '../components/ColourShelf';
 import { Link } from '../components/Link';
-import { ProductPhoto } from '../components/ProductPhoto';
-import { getPhotoSize, getPhotoTransition } from '../components/photoSize';
+import { PhotoStage } from '../components/PhotoStage';
+import { ViewSwitch } from '../components/ViewSwitch';
+import { WishlistButton } from '../components/WishlistButton';
+import { getPhotoTransition } from '../components/photoSize';
 import { type Product, formatPrice, getProduct, getProductPath } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useProductView } from '../hooks/useProductView';
 import { NotFoundPage } from './NotFoundPage';
 import styles from './ProductPage.module.css';
 
@@ -31,30 +34,38 @@ function ProductDetails({ product }: { product: Product }) {
 
   return (
     <>
-      <article className={`section ${styles.page}`}>
-        <div className={styles.photo} style={{ ...getPhotoSize(product), ...(isChanging && getPhotoTransition(product)) }}>
-          <ProductPhoto product={product} isPriority />
-        </div>
-        <div className={styles.info}>
-          <h1>{product.name}</h1>
-          <p className={styles.price}>{formatPrice(product.price)}</p>
-          <BuyBox product={product} />
-          <div className={styles.about}>
-            <p>{product.description}</p>
-            <dl>
-              {getDetails(product).map(({ label, value }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link to="/book" className="text-link">
-              Book an appointment
-            </Link>
+      <article className={styles.page} data-view={useProductView()}>
+        <div className={styles.first}>
+          <div className={styles.title}>
+            <h1>{product.name}</h1>
+            <p className={styles.price}>{formatPrice(product.price)}</p>
+          </div>
+          <div className={styles.photo}>
+            <PhotoStage product={product} transition={isChanging ? getPhotoTransition(product) : undefined} />
           </div>
         </div>
+        <div className={styles.buy}>
+          <BuyBox product={product} />
+        </div>
+        <div className={styles.more}>
+          <WishlistButton product={product} hasText />
+          <Link to="/book" className="text-link">
+            Book an appointment
+          </Link>
+        </div>
+        <div className={styles.about}>
+          <p>{product.description}</p>
+          <dl>
+            {getDetails(product).map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </article>
+      <ViewSwitch />
       <section className="section" data-reveal aria-labelledby="colours-title">
         <h2 id="colours-title" className={styles.shelfTitle}>
           Try another colour

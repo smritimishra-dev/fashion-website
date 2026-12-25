@@ -6,9 +6,8 @@ import { DEFAULT_SIZE } from '../store/bagLine';
 import styles from './BuyBox.module.css';
 import { QuantityPicker } from './QuantityPicker';
 import { NOT_SAVED, useToast } from './Toast';
-import { WishlistButton } from './WishlistButton';
 
-/** Size, quantity and the two things a visitor can do with a design. */
+/** Size, quantity and the button. The page places the two parts. */
 export function BuyBox({ product }: { product: Product }) {
   const [size, setSize] = useState<Size>(DEFAULT_SIZE);
   const [quantity, setQuantity] = useState(1);
@@ -49,7 +48,6 @@ export function BuyBox({ product }: { product: Product }) {
           Add size {size} to bag
         </button>
       </div>
-      <WishlistButton product={product} hasText />
     </>
   );
 }

@@ -1,0 +1,25 @@
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--stage-space, 20px);
+  background: var(--soft);
+  container-type: size;
+}
+
+/* The largest size in which the whole photo fits, but never so large that a small photo looks blurred. */
+.frame {
+  display: block;
+  width: min(100cqw, 100cqh * var(--shape), 1.4 * var(--pixels));
+  aspect-ratio: var(--shape);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: zoom-in;
+}
+
+.frame:disabled {
+  cursor: auto;
+}

@@ -78,15 +78,3 @@
   flex: 1;
   padding-inline: 12px;
 }
-
-/* On phones the button stays in reach while the photo is on screen. */
-@media (max-width: 860px) {
-  .actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-    margin-inline: calc(-1 * var(--page-space));
-    padding: 12px var(--page-space);
-    background: var(--white);
-  }
-}
