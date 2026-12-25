@@ -17,6 +17,13 @@ import { WishlistPage } from './pages/WishlistPage';
 
 export const router = createBrowserRouter([
   {
+    // Loaded only when somebody opens it, so visitors of the shop never download it.
+    path: '/admin/*',
+    lazy: () => import('./admin/adminRoute').then(({ loadAdminRoute }) => loadAdminRoute()),
+    hydrateFallbackElement: <p className="section">Loading…</p>,
+    errorElement: <ErrorPage />,
+  },
+  {
     element: <Layout />,
     children: [
       {
