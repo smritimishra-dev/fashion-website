@@ -6,3 +6,8 @@ export const DEPARTMENT_NAMES: Readonly<Record<Department, string>> = {
   jewellery: 'Jewellery',
   accessories: 'Accessories',
 };
+
+/** Null when the text is not a department. */
+export function readDepartment(text: unknown): Department | null {
+  return DEPARTMENTS.find((department) => department === text) ?? null;
+}

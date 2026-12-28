@@ -1,6 +1,5 @@
 import { makeSampleQuantities } from '../src/admin/sample/sampleStock';
-import { getSizes } from '../src/data/catalogue';
-import { type Product, getDepartment } from '../src/data/products';
+import { type Product, getDepartment, getSizes } from '../src/data/products';
 
 function quote(text: string | undefined): string {
   return text === undefined ? 'null' : `'${text.replaceAll("'", "''")}'`;

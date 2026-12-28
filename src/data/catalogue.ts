@@ -1,31 +1,11 @@
-// The catalogue as the database keeps it: products that can be hidden, and their stock.
+// The catalogue as the admin pages and the database keep it: products that can be hidden, and their stock.
 import { DEPARTMENTS, type Department } from './departments';
-import { COUTURE_TYPES, type CoutureType, type Product, SIZES, type Size, getDepartment } from './products';
-
-export const ONE_SIZE = 'One size';
-export type StockSize = Size | typeof ONE_SIZE;
-
-const ONLY_ONE_SIZE: readonly StockSize[] = [ONE_SIZE];
-
-/** The sizes in which the products of a department are counted. */
-export function getSizes(department: Department): readonly StockSize[] {
-  return department === 'couture' ? SIZES : ONLY_ONE_SIZE;
-}
+import { type CoutureType, type Product, type StockSize, getDepartment, getSizes } from './products';
 
 /** Counted stock has to fit, so a product with stock can only move to a department with the same sizes. */
 export function getPossibleDepartments(product: CatalogueProduct): readonly Department[] {
   if (!product.stock) return DEPARTMENTS;
   return DEPARTMENTS.filter((department) => getSizes(department) === getSizes(product.department));
-}
-
-/** Null when the text is not a department. */
-export function readDepartment(text: string | null): Department | null {
-  return DEPARTMENTS.find((department) => department === text) ?? null;
-}
-
-/** Null when the text is not a type of couture. */
-export function readCoutureType(text: string | null): CoutureType | null {
-  return COUTURE_TYPES.find((type) => type === text) ?? null;
 }
 
 /** Pieces of each size that the department has. */

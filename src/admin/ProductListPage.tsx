@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { type CatalogueProduct, readDepartment } from '../data/catalogue';
-import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
+import type { CatalogueProduct } from '../data/catalogue';
+import { DEPARTMENTS, DEPARTMENT_NAMES, type Department, readDepartment } from '../data/departments';
 import { formatPrice } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';

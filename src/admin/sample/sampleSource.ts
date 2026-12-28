@@ -4,9 +4,8 @@ import {
   type ProductDetails,
   fromBuiltIn,
   getPossibleDepartments,
-  getSizes,
 } from '../../data/catalogue';
-import { PRODUCTS, getDepartment } from '../../data/products';
+import { PRODUCTS, getDepartment, getSizes } from '../../data/products';
 import { makePhotoPath } from '../photos';
 import { type AdminSource, type Session, SourceError } from '../source';
 import { makeSampleQuantities } from './sampleStock';

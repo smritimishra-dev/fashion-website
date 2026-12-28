@@ -2,9 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { MAX_PHOTO_BYTES, PHOTO_TYPES } from '../src/admin/photos';
-import { ONE_SIZE, fromBuiltIn, getSizes, readProductRow, toDetailsRow } from '../src/data/catalogue';
+import { fromBuiltIn, readProductRow, toDetailsRow } from '../src/data/catalogue';
 import { DEPARTMENTS } from '../src/data/departments';
-import { COUTURE_TYPES, PRODUCTS, SIZES } from '../src/data/products';
+import { COUTURE_TYPES, ONE_SIZE, PRODUCTS, SIZES, getSizes } from '../src/data/products';
 import { makeSeed } from '../supabase/seed';
 
 const readSql = (name: string) =>

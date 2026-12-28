@@ -5,6 +5,17 @@ import { DEPARTMENT_NAMES, type Department } from './departments';
 export const SIZES = ['S', 'M', 'L', 'XL', 'XXL'] as const;
 export type Size = (typeof SIZES)[number];
 
+/** For products without different sizes, such as a necklace or a bag. */
+export const ONE_SIZE = 'One size';
+export type StockSize = Size | typeof ONE_SIZE;
+
+const ONLY_ONE_SIZE: readonly StockSize[] = [ONE_SIZE];
+
+/** The sizes in which the products of a department are counted and sold. */
+export function getSizes(department: Department): readonly StockSize[] {
+  return department === 'couture' ? SIZES : ONLY_ONE_SIZE;
+}
+
 /** Kinds of couture, as they appear in the address: /couture/lehengas. */
 export const COUTURE_TYPES = ['lehengas', 'sarees', 'anarkalis', 'suits', 'indo-western'] as const;
 export type CoutureType = (typeof COUTURE_TYPES)[number];
@@ -16,6 +27,11 @@ export const COUTURE_TYPE_NAMES: Readonly<Record<CoutureType, string>> = {
   suits: 'Suits',
   'indo-western': 'Indo-Western',
 };
+
+/** Null when the text is not a type of couture. */
+export function readCoutureType(text: unknown): CoutureType | null {
+  return COUTURE_TYPES.find((type) => type === text) ?? null;
+}
 
 export interface Product {
   /** Used in links and in saved bags. Never change it. */

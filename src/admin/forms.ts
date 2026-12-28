@@ -1,5 +1,6 @@
-import { type ProductDetails, type Quantities, type StockSize, readCoutureType, readDepartment } from '../data/catalogue';
-import type { Department } from '../data/departments';
+import type { ProductDetails, Quantities } from '../data/catalogue';
+import { type Department, readDepartment } from '../data/departments';
+import { type StockSize, readCoutureType } from '../data/products';
 import { type FormErrors, type FormValues, checkEmail, checkText, collectErrors } from '../forms/checks';
 
 // Login

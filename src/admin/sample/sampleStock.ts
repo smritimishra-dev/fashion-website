@@ -1,5 +1,6 @@
-import { type Quantities, getSizes } from '../../data/catalogue';
+import type { Quantities } from '../../data/catalogue';
 import type { Department } from '../../data/departments';
+import { getSizes } from '../../data/products';
 
 /** Invented numbers from 0 to 5, always the same for the same place in the catalogue. */
 export function makeSampleQuantities(department: Department, productIndex: number): Quantities {
