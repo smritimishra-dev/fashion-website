@@ -23,6 +23,7 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 ### Design
 * A quiet couture look: black, white and off-white, thin capitals, and a clear header over a full-screen film.
 * The product page shows the whole outfit and the bag button without scrolling, on phones, tablets and computers. A click opens the photo large.
+* "Find my size" on the couture pages suggests a size from height and weight or from exact measurements, and shows how every size sits. See [Find my size](#find-my-size).
 * Motion uses only CSS and browser features, such as View Transitions: a photo in the grid grows into the photo of the product page. Visitors who prefer reduced motion see the pages without it.
 
 ### How the code is organised
@@ -31,18 +32,19 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | :--- | :--- |
 | [`src/data/products.ts`](src/data/products.ts) | The 24 built-in designs, and the rules for lists, sizes and search |
 | [`src/data/shopDatabase.ts`](src/data/shopDatabase.ts), [`shopCatalogue.ts`](src/data/shopCatalogue.ts) | Read products and availability from the database and check every row |
+| [`src/data/sizeFinder.ts`](src/data/sizeFinder.ts), [`units.ts`](src/data/units.ts) | The sample size chart, the rule that suggests a size, and the change between units |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/data/departments.ts`](src/data/departments.ts) | The three departments: Couture, Jewellery, Accessories |
 | [`src/components/`](src/components/) | Header, footer, product grid, photo viewer and other shared parts |
 | [`src/pages/`](src/pages/) | One component for each page |
 | [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
-| [`src/store/`](src/store/) | Rules of the bag and wishlist, saving them in the browser, and the one source of products for all shop pages |
+| [`src/store/`](src/store/) | Rules of the bag and wishlist, saving them and the visitor's size in the browser, and the one source of products for all shop pages |
 | [`src/hooks/`](src/hooks/), [`src/utils/`](src/utils/) | Scroll effects, page titles, keyboard focus and other helpers |
 | [`src/admin/`](src/admin/) | Admin pages: login, products, photos and stock |
 | [`supabase/`](supabase/) | Database tables, access rules and first data |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos and video |
-| [`tests/`](tests/) | Tests for the catalogue, the answers of the database, the old links, the bag, the wishlist, the forms and the admin pages |
+| [`tests/`](tests/) | Tests for the catalogue, the size rule, the answers of the database, the old links, the bag, the wishlist, the forms and the admin pages |
 
 ### Run it on your computer
 
@@ -70,6 +72,16 @@ The shop asks the database for products and for what is sold out. It uses plain 
 * Once the database has answered, a hidden design is gone from every list, the bag and the wishlist. It stays saved in the browser and comes back when the design does.
 * "Sold out" appears only where the database says so. A size that nobody has counted is shown as normal.
 
+### Find my size
+
+**The size chart is a sample.** The shop has not given its own chart yet, so the numbers in `src/data/sizeFinder.ts` are invented to be plausible. The panel calls its answer an estimate and offers an appointment for exact measurements.
+
+* **Exact measurements** of bust, waist and hips are compared with the chart. The widest place decides, because a piece can be taken in more easily than let out.
+* **Height and weight** only give a rough idea. Bust, waist and hips are estimated with one formula: they grow with the root of weight divided by height. Its numbers are chosen to suit the sample chart and do not come from measured people. Two people with the same height and weight can need different sizes.
+* Near the middle of two sizes the panel names both. Outside the chart it names none and offers an appointment.
+* A sold out size is never chosen on the product page.
+* Only the chosen size is saved, in the visitor's browser. It is then preselected on every couture page and can be deleted in the panel. Height, weight and measurements are neither saved nor sent.
+
 ---
 
 ## 2. Pages
@@ -90,6 +102,7 @@ The shop asks the database for products and for what is sold out. It uses plain 
 | `/admin` | Admin pages for products and stock, not linked in the shop |
 
 **In progress:**
+* A real size chart from the shop, for "Find my size".
 * Real stock numbers. The first stock in the database is marked as sample data, so nothing is shown as sold out because of it.
 * Publishing the version that reads the database. The build needs the two `VITE_SUPABASE_` values for it.
 * The text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
