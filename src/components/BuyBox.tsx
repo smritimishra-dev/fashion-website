@@ -1,11 +1,15 @@
-import { type CSSProperties, useState } from 'react';
+import { useState } from 'react';
 import { ONE_SIZE, type Product, type StockSize, getDepartment, getSizes } from '../data/products';
 import { type ShopCatalogue, chooseSize, isSizeSoldOut } from '../data/shopCatalogue';
 import { addLine } from '../store/addLine';
 import { bag } from '../store/bag';
 import { DEFAULT_SIZE, describeSize } from '../store/bagLine';
+import { useSavedValue } from '../store/useSavedValue';
+import { yourSize } from '../store/yourSize';
 import styles from './BuyBox.module.css';
 import { QuantityPicker } from './QuantityPicker';
+import { SizeFinder } from './SizeFinder';
+import { SizeOptions } from './SizeOptions';
 import { NOT_SAVED, useToast } from './Toast';
 
 interface BuyBoxProps {
@@ -15,9 +19,12 @@ interface BuyBoxProps {
 
 /** Size, quantity and the button. */
 export function BuyBox({ product, catalogue }: BuyBoxProps) {
-  const [wantedSize, setWantedSize] = useState<StockSize>(DEFAULT_SIZE);
+  const savedSize = useSavedValue(yourSize);
+  // Until the visitor chooses here, the page starts with the saved size.
+  const [wantedSize, setWantedSize] = useState<StockSize | null>(null);
   const sizes = getSizes(getDepartment(product));
-  const size = chooseSize(catalogue, product, wantedSize);
+  const size = chooseSize(catalogue, product, wantedSize ?? savedSize ?? DEFAULT_SIZE);
+  const isYourSizeSoldOut = savedSize !== null && isSizeSoldOut(catalogue, product, savedSize);
   const [quantity, setQuantity] = useState(1);
   const showToast = useToast();
 
@@ -36,31 +43,22 @@ export function BuyBox({ product, catalogue }: BuyBoxProps) {
       {sizes.includes(ONE_SIZE) ? (
         <p>{ONE_SIZE}</p>
       ) : (
-        <fieldset className={styles.sizes}>
-          <legend>Size</legend>
-          <div className={styles.options}>
-            {size && <span className={styles.chosen} style={{ '--index': sizes.indexOf(size) } as CSSProperties} />}
-            {sizes.map((option) => {
-              const isSoldOut = isSizeSoldOut(catalogue, product, option);
-              return (
-                <label key={option}>
-                  <input
-                    type="radio"
-                    name="size"
-                    value={option}
-                    checked={option === size}
-                    disabled={isSoldOut}
-                    onChange={() => setWantedSize(option)}
-                  />
-                  <span>
-                    {option}
-                    {isSoldOut && <small> Sold out</small>}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+        <div className={styles.sizes}>
+          <SizeFinder
+            className={`text-link ${styles.finder}`}
+            isSoldOut={(option) => isSizeSoldOut(catalogue, product, option)}
+            onChoose={setWantedSize}
+          />
+          <SizeOptions
+            name="size"
+            legend="Size"
+            sizes={sizes}
+            value={size}
+            isSoldOut={(option) => isSizeSoldOut(catalogue, product, option)}
+            onChange={setWantedSize}
+          />
+          {isYourSizeSoldOut && <p className={styles.note}>Your size {savedSize} is sold out in this design.</p>}
+        </div>
       )}
       <div className={styles.actions}>
         {size && <QuantityPicker quantity={quantity} label="Quantity" onChange={setQuantity} />}

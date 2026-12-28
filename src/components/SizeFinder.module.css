@@ -1,0 +1,290 @@
+/* A sheet at the right edge. On phones it fills the window and comes from below. */
+.panel {
+  --from: translateX(100%);
+
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(460px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+  transform: var(--from);
+  transition:
+    transform var(--time-medium) var(--ease),
+    overlay var(--time-medium) allow-discrete,
+    display var(--time-medium) allow-discrete;
+}
+
+.panel::backdrop {
+  background: rgb(26 23 22 / 40%);
+  opacity: 0;
+  transition:
+    opacity var(--time-medium) var(--ease),
+    overlay var(--time-medium) allow-discrete,
+    display var(--time-medium) allow-discrete;
+}
+
+.panel[open] {
+  transform: none;
+}
+
+.panel[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .panel[open] {
+    transform: var(--from);
+  }
+
+  .panel[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The free place of the scroll bar continues the panel. */
+:global(html):has(.panel[open]) {
+  background: var(--white);
+}
+
+.content {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 6px 28px;
+}
+
+.header h2 {
+  font-size: var(--text-large);
+}
+
+.header h2:focus {
+  outline: none;
+}
+
+.header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.scroller {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 4px 28px 20px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(142px, 1.1fr);
+  align-items: center;
+  gap: 12px;
+  height: clamp(184px, 27vh, 300px);
+  padding: 14px 20px;
+  background: var(--soft);
+}
+
+.stage svg {
+  min-height: 0;
+}
+
+.answer .kind {
+  margin-bottom: 6px;
+  font-size: var(--text-large);
+}
+
+.letter {
+  font-size: 3.25rem;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.fields {
+  display: grid;
+}
+
+.note {
+  color: var(--text-muted);
+}
+
+.note a {
+  color: var(--black);
+}
+
+.plain {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  border-top: 1px solid var(--soft-strong);
+}
+
+/* Words in a row. The chosen one has a black line below. */
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  padding: 0;
+}
+
+.choice > div {
+  display: flex;
+  border-bottom: 1px solid var(--soft-strong);
+}
+
+.choice label {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: grid;
+  place-items: center;
+  height: 45px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  transition:
+    color var(--time-quick) var(--ease),
+    border-color var(--time-quick) var(--ease);
+}
+
+.choice label:hover span {
+  color: var(--black);
+}
+
+.choice input:checked + span {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--black);
+  outline-offset: -3px;
+}
+
+/* Next to the bust, waist and hips of the form. */
+.fits {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.fits div {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+
+.fits dt {
+  color: var(--text-muted);
+}
+
+.fits dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* From tight on the left to loose on the right. The short line in the middle means as designed. */
+.fits .scale {
+  grid-column: 1 / -1;
+  height: 11px;
+  background:
+    linear-gradient(var(--line), var(--line)) center / 1px 11px no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+
+.scale span {
+  display: block;
+  transition: transform var(--time-medium) var(--ease);
+}
+
+.scale span::before {
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--black);
+  content: '';
+}
+
+.footer {
+  display: grid;
+  gap: 8px;
+  padding: 14px 28px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--soft-strong);
+}
+
+.footer .note {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    --from: translateY(100%);
+  }
+
+  .header {
+    padding-left: 20px;
+  }
+
+  .scroller,
+  .footer {
+    padding-inline: 20px;
+  }
+
+  .stage {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .choice {
+    font-size: 0.875rem;
+  }
+}

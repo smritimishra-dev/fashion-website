@@ -100,7 +100,7 @@
 @media (max-width: 860px), (max-width: 1100px) and (orientation: portrait) {
   .page {
     --stage-space: 10px;
-    --sizes-and-button: 118px;
+    --sizes-and-button: 152px;
 
     display: block;
     min-height: 0;
@@ -110,7 +110,7 @@
   .first {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    height: max(calc(100svh - var(--header-height) - var(--sizes-and-button)), 320px);
+    height: max(calc(100svh - var(--header-height) - var(--sizes-and-button)), 304px);
   }
 
   .photo {
@@ -149,7 +149,7 @@
   }
 
   /* The letters explain the row. Screen readers still hear its name. */
-  .buy legend {
+  .buy > div > fieldset legend {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -158,11 +158,11 @@
   }
 
   .buy {
-    height: var(--sizes-and-button);
+    min-height: var(--sizes-and-button);
   }
 
   /* Leaves room for a button text in two lines on the smallest phones. */
-  .buy > div {
+  .buy > div:last-child {
     margin-top: 10px;
   }
 }
