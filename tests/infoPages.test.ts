@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { matchPath } from 'react-router';
 import { describe, expect, test } from 'vitest';
 import { INFO_CONTENT, type InfoContent } from '../src/data/infoPages';
+import { FOOTER_GROUPS, INFO_PAGES } from '../src/data/navigation';
 import { BOOKING_FIELDS } from '../src/forms/booking';
 import { CONTACT_FIELDS } from '../src/forms/contact';
 import { PROFILE_FIELDS } from '../src/forms/profile';
@@ -26,6 +27,12 @@ function getTexts({ intro, sections, next }: InfoContent): string[] {
 }
 
 describe('footer pages', () => {
+  test('every link of the footer has a page', () => {
+    const footerPaths = FOOTER_GROUPS.flatMap(({ links }) => links.map(({ path }) => path));
+    expect(footerPaths.filter((path) => !(path in INFO_CONTENT)).sort()).toEqual(['/book', '/contact']);
+    expect(Object.keys(INFO_CONTENT).sort()).toEqual(INFO_PAGES.map(({ path }) => path).sort());
+  });
+
   test.each(pages)('%s has sections, and no text is empty or written twice', (_path, content) => {
     expect(content.sections.length).toBeGreaterThan(0);
     for (const { paragraphs } of content.sections) expect(paragraphs.length).toBeGreaterThan(0);

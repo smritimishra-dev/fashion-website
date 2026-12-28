@@ -334,12 +334,48 @@ const TERMS: InfoContent = {
   ],
 };
 
-export const INFO_CONTENT: Readonly<Partial<Record<InfoPath, InfoContent>>> = {
+const CAREERS: InfoContent = {
+  intro: 'There are no open positions',
+  sections: [
+    {
+      heading: 'Working with us',
+      paragraphs: [
+        'House of Rekha is a demo store, so it is not hiring.',
+        'Please do not send an application. The contact form saves only in your browser, and nobody would read it.',
+      ],
+    },
+    {
+      heading: 'While you are here',
+      paragraphs: ['You can read what this store is, or try the appointment form.'],
+    },
+  ],
+  next: [{ path: '/about', label: 'About us' }, BOOKING],
+};
+
+const STOCKISTS: InfoContent = {
+  intro: 'There are no stockists yet',
+  sections: [
+    {
+      heading: 'Where to see the designs',
+      paragraphs: ['No other shop carries House of Rekha. The place to see the designs is this site.'],
+    },
+    {
+      heading: 'Before you travel',
+      paragraphs: ['The address on the Contact page is a sample. There is no shop to visit there.'],
+    },
+  ],
+  next: [COUTURE, CONTACT],
+};
+
+/** Every footer page needs a text here, otherwise the types do not fit. */
+export const INFO_CONTENT: Readonly<Record<InfoPath, InfoContent>> = {
   '/about': ABOUT,
   '/sustainability': SUSTAINABILITY,
   '/couture-process': COUTURE_PROCESS,
+  '/careers': CAREERS,
   '/shipping': SHIPPING,
   '/faq': FAQ,
+  '/stockists': STOCKISTS,
   '/privacy': PRIVACY,
   '/payments': PAYMENTS,
   '/terms': TERMS,

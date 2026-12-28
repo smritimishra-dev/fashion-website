@@ -11,7 +11,6 @@ import { DepartmentPage } from './pages/DepartmentPage';
 import { ErrorPage } from './pages/ErrorPage';
 import { HomePage } from './pages/HomePage';
 import { InfoPage } from './pages/InfoPage';
-import { MessagePage } from './pages/MessagePage';
 import { NewInPage } from './pages/NewInPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProductPage } from './pages/ProductPage';
@@ -49,17 +48,10 @@ export const router = createBrowserRouter([
           { path: '/account', element: <AccountPage /> },
           { path: '/book', element: <BookingPage /> },
           { path: '/contact', element: <ContactPage /> },
-          ...INFO_PAGES.map(({ path, label }) => {
-            const content = INFO_CONTENT[path];
-            return {
-              path,
-              element: content ? (
-                <InfoPage title={label} content={content} />
-              ) : (
-                <MessagePage title={label} text="We are still writing this page." />
-              ),
-            };
-          }),
+          ...INFO_PAGES.map(({ path, label }) => ({
+            path,
+            element: <InfoPage title={label} content={INFO_CONTENT[path]} />,
+          })),
           { path: '*', element: <NotFoundPage /> },
         ],
       },
