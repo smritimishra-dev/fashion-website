@@ -1,6 +1,7 @@
 // The text of the footer pages. To change a sentence, change it here.
 // This is a demo store: write only what is true for this site, and nothing a real shop would have to prove.
 
+import { DEFAULT_SIZE } from '../store/bagLine';
 import type { InfoPath, PageLink } from './navigation';
 import { SIZES } from './products';
 import { OPENING_HOURS } from './shop';
@@ -17,6 +18,8 @@ export interface InfoContent {
   /** One line below the title. */
   readonly intro: string;
   readonly sections: readonly InfoSection[];
+  /** The headings are questions, and a click opens the answer. */
+  readonly isFolded?: boolean;
   /** Where a visitor may want to go from here. */
   readonly next: readonly PageLink[];
 }
@@ -123,8 +126,114 @@ const COUTURE_PROCESS: InfoContent = {
   next: [COUTURE, BOOKING],
 };
 
+const SHIPPING: InfoContent = {
+  intro: 'Nothing is shipped from this demo store',
+  sections: [
+    {
+      heading: 'Orders',
+      paragraphs: ['You cannot order here. The Checkout button in the bag only shows a short note, and no parcel is sent.'],
+    },
+    {
+      heading: 'The line in your bag',
+      paragraphs: ['The bag says that shipping is complimentary. This is part of the demo, not a promise.'],
+    },
+    {
+      heading: 'Delivery and returns',
+      paragraphs: [
+        'We name no delivery times and no rules for returns, because there is no order they could belong to.',
+        'A real store would explain both here before it takes its first order.',
+      ],
+    },
+  ],
+  next: [{ path: '/bag', label: 'Your bag' }, { path: '/faq', label: 'Questions and answers' }],
+};
+
+const PAYMENTS: InfoContent = {
+  intro: 'Nothing to pay, and no fees',
+  sections: [
+    {
+      heading: 'Payment',
+      paragraphs: [
+        'This demo store takes no payment. No page of the shop asks for a card, a bank account or a UPI ID.',
+        'If a page with our name ever asks you for one, please do not enter it.',
+      ],
+    },
+    {
+      heading: 'Prices',
+      paragraphs: [
+        'Prices are shown in Indian rupees. They belong to the demo and are not an offer to sell.',
+        'The total in your bag is the price of each piece times the quantity. Nothing is added, and sold out pieces are not counted.',
+      ],
+    },
+    {
+      heading: 'Appointments',
+      paragraphs: ['The appointment form is free to use. It saves your request only in your browser.'],
+    },
+  ],
+  next: [{ path: '/shipping', label: 'Shipping' }, { path: '/terms', label: 'Terms and conditions' }],
+};
+
+const FAQ: InfoContent = {
+  intro: 'Short answers about this demo store',
+  isFolded: true,
+  sections: [
+    {
+      heading: 'Can I really order something?',
+      paragraphs: [
+        'No. This is a demo store. The Checkout button only shows a note.',
+        'Nothing is ordered or paid, and your bag stays as it is.',
+      ],
+    },
+    {
+      heading: 'Which sizes are there?',
+      paragraphs: [`Couture comes in sizes ${SIZE_RANGE}. Jewellery and accessories come in one size.`],
+    },
+    {
+      heading: 'How does “Find my size” work?',
+      paragraphs: [
+        'You find it on the page of every couture design. Enter your height and weight, or your exact measurements, and it suggests a size.',
+        'It is an estimate from a sample size chart. Exact measurements give a better answer than height and weight.',
+      ],
+    },
+    {
+      heading: 'Why is a size already chosen?',
+      paragraphs: [
+        `Every couture page starts with size ${DEFAULT_SIZE}, or with another size if that is sold out. You can always pick a different one.`,
+        'If you chose a size in “Find my size”, we select that one instead.',
+        'If your saved size is sold out in a design, nothing is selected and you choose yourself.',
+      ],
+    },
+    {
+      heading: 'Will my bag still be there tomorrow?',
+      paragraphs: [
+        'Yes, in the same browser on the same device. The same is true for your wishlist.',
+        'On another device, or after a private window is closed, the bag is empty.',
+      ],
+    },
+    {
+      heading: 'Is my appointment booked?',
+      paragraphs: ['No. The form saves your request in your browser and sends it to nobody. Please do not travel for it.'],
+    },
+    {
+      heading: 'Will somebody answer my message?',
+      paragraphs: ['No. The contact form works in the same way. Your message is saved in your browser and is not sent.'],
+    },
+    {
+      heading: 'How do I delete what I saved?',
+      paragraphs: [
+        'You can empty the bag and the wishlist on their pages, and delete your size in “Find my size”.',
+        'For everything else, delete the data of this website in the settings of your browser.',
+      ],
+    },
+  ],
+  next: [{ path: '/privacy', label: 'Privacy and cookies' }, CONTACT],
+};
+
 export const INFO_CONTENT: Readonly<Partial<Record<InfoPath, InfoContent>>> = {
   '/about': ABOUT,
   '/sustainability': SUSTAINABILITY,
   '/couture-process': COUTURE_PROCESS,
+  '/shipping': SHIPPING,
+  '/faq': FAQ,
+  '/payments': PAYMENTS,
 };

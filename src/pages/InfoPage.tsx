@@ -18,12 +18,16 @@ export function InfoPage({ title, content }: InfoPageProps) {
     <section className="section">
       <PageIntro title={title} text={content.intro} />
       <div className={styles.page}>
-        {content.sections.map((section) => (
-          <section key={section.heading} className={styles.part}>
-            <h2>{section.heading}</h2>
-            <SectionText section={section} />
-          </section>
-        ))}
+        {content.isFolded ? (
+          <Questions sections={content.sections} />
+        ) : (
+          content.sections.map((section) => (
+            <section key={section.heading} className={styles.part}>
+              <h2>{section.heading}</h2>
+              <SectionText section={section} />
+            </section>
+          ))
+        )}
         <ul className={styles.next}>
           {content.next.map(({ path, label }) => (
             <li key={path}>
@@ -35,6 +39,21 @@ export function InfoPage({ title, content }: InfoPageProps) {
         </ul>
       </div>
     </section>
+  );
+}
+
+function Questions({ sections }: { sections: readonly InfoSection[] }) {
+  return (
+    <div className={styles.questions}>
+      {sections.map((section) => (
+        <details key={section.heading}>
+          <summary>
+            <h2>{section.heading}</h2>
+          </summary>
+          <SectionText section={section} />
+        </details>
+      ))}
+    </div>
   );
 }
 

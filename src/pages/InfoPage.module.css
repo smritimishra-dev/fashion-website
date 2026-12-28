@@ -28,6 +28,57 @@
   margin-top: 12px;
 }
 
+.questions {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.questions details {
+  border-bottom: 1px solid var(--soft-strong);
+}
+
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 64px;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A thin plus, and a minus while the answer is open. */
+.questions summary::after {
+  flex: none;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+  content: '+';
+  content: '+' / ''; /* not read out */
+}
+
+.questions [open] > summary::after {
+  content: '\2013';
+  content: '\2013' / '';
+}
+
+/* Questions are sentences, so they are not in capitals. */
+.questions h2 {
+  font-size: var(--text-large);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.questions .text {
+  padding: 4px 0 28px;
+}
+
 .next {
   display: flex;
   flex-wrap: wrap;
