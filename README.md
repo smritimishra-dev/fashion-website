@@ -8,7 +8,9 @@ This repository combines the front-end web application with a comprehensive **Da
 
 ## 1. The Website
 
-**Live site:** [house-of-rekha.vercel.app](https://house-of-rekha.vercel.app)
+[![Checks](https://github.com/smritimishra-dev/fashion-website/actions/workflows/checks.yml/badge.svg?branch=react-app)](https://github.com/smritimishra-dev/fashion-website/actions/workflows/checks.yml)
+
+**Live site:** [house-of-rekha.vercel.app](https://house-of-rekha.vercel.app). It still shows the earlier HTML version; the React version in this branch is not published yet.
 
 It is a demo store. The bag, wishlist, profile, booking and contact forms work, but they save only in the visitor's own browser. No order, payment or message is sent.
 
@@ -61,6 +63,8 @@ npm run dev
 | `npm run typecheck` | Checks the types |
 | `npm run build` | Checks the types and builds the site into `dist/` |
 
+GitHub runs the tests and the build on every push, see [`checks.yml`](.github/workflows/checks.yml).
+
 The database is optional. Without `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`, the shop shows the built-in designs.
 
 ### Where the products come from
@@ -90,7 +94,7 @@ The shop asks the database for products and for what is sold out. It uses plain 
 | :--- | :--- |
 | `/` | Film, couture by type, new and signature designs |
 | `/couture` | All couture designs, also by type, for example `/couture/sarees` |
-| `/jewellery`, `/accessories` | Pieces in one size. The database has none yet |
+| `/jewellery`, `/accessories` | Pieces in one size. Accessories has its first bags in the database, with draft names and prices; jewellery has none yet |
 | `/new-in` | New arrivals |
 | `/signature` | Four signature designs |
 | `/search` | Search by name, colour, material, type or department |
