@@ -37,6 +37,7 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | [`src/data/sizeFinder.ts`](src/data/sizeFinder.ts), [`units.ts`](src/data/units.ts) | The sample size chart, the rule that suggests a size, and the change between units |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/data/departments.ts`](src/data/departments.ts) | The three departments: Couture, Jewellery, Accessories |
+| [`src/data/infoPages.ts`](src/data/infoPages.ts) | The text of the ten footer pages. They share one layout, `InfoPage.tsx` |
 | [`src/components/`](src/components/) | Header, footer, product grid, photo viewer and other shared parts |
 | [`src/pages/`](src/pages/) | One component for each page |
 | [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
@@ -46,7 +47,7 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | [`supabase/`](supabase/) | Database tables, access rules and first data |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos and video |
-| [`tests/`](tests/) | Tests for the catalogue, the size rule, the answers of the database, the old links, the bag, the wishlist, the forms and the admin pages |
+| [`tests/`](tests/) | Tests for the catalogue, the size rule, the answers of the database, the old links, the bag, the wishlist, the forms, the footer pages and the admin pages |
 
 ### Run it on your computer
 
@@ -103,13 +104,16 @@ The shop asks the database for products and for what is sold out. It uses plain 
 | `/account` | Demo profile, without a password |
 | `/book` | Appointment form that offers only times within the opening hours |
 | `/contact` | Contact form and sample contact details |
+| `/about`, `/sustainability`, `/couture-process`, `/careers` | What this demo store is, and what it is not |
+| `/shipping`, `/faq`, `/stockists` | Help: orders, sizes, the bag and saved data |
+| `/privacy`, `/payments`, `/terms` | What the browser saves, prices and plain terms for the demo |
 | `/admin` | Admin pages for products and stock, not linked in the shop |
 
 **In progress:**
 * A real size chart from the shop, for "Find my size".
 * Real stock numbers. The first stock in the database is marked as sample data, so nothing is shown as sold out because of it.
 * Publishing the version that reads the database. The build needs the two `VITE_SUPABASE_` values for it.
-* The text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
+* The footer pages describe the demo store. A real store needs its own privacy policy, terms, and rules for delivery and returns.
 
 ---
 
