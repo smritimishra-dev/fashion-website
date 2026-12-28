@@ -37,8 +37,8 @@ test('the build has no sample data', () => {
   expect(files.filter((file) => file.includes('/src/admin/sample/'))).toEqual([]);
 });
 
-test('visitors of the shop do not download the admin pages', () => {
+test('visitors of the shop download neither the admin pages nor the database library', () => {
   const files = getFirstLoad().flatMap((script) => script.files);
   expect(files.some((file) => file.endsWith('/src/main.tsx'))).toBe(true);
-  expect(files.filter((file) => file.includes('/src/admin/'))).toEqual([]);
+  expect(files.filter((file) => file.includes('/src/admin/') || file.includes('/@supabase/'))).toEqual([]);
 });

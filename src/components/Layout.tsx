@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Navigate, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { getPathForLegacyUrl } from '../data/legacyPaths';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { catalogueStore, useCatalogue } from '../store/useCatalogue';
 import { catchEarlyClicks } from '../utils/catchEarlyClicks';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -28,7 +29,10 @@ export function Layout() {
   const { pathname, search } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
-  useScrollReveal(mainRef, pathname);
+  const isReady = useCatalogue() !== null;
+  // Before the new page is painted.
+  useLayoutEffect(catalogueStore.showLateAnswer, [pathname]);
+  useScrollReveal(mainRef, pathname, isReady);
   useEffect(catchEarlyClicks, []);
 
   // After a page change, keyboard and screen reader users start at the new content,

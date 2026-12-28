@@ -1,26 +1,44 @@
-import { type Product, SIZES, type Size, getProduct } from '../data/products';
+import {
+  ONE_SIZE,
+  type Product,
+  SIZES,
+  type StockSize,
+  getDepartment,
+  getProduct,
+  getSizes,
+  isProductId,
+} from '../data/products';
+import { type ShopCatalogue, isSizeSoldOut } from '../data/shopCatalogue';
 import { addLine } from './addLine';
 import { type BagLine, DEFAULT_SIZE, MAX_QUANTITY, isSameLine } from './bagLine';
 import { createSavedValue } from './savedValue';
 
 export interface PricedBagLine extends BagLine {
   readonly product: Product;
+  /** Differs from the saved size only when that no longer fits the product. */
+  readonly shownSize: StockSize;
+  readonly isSoldOut: boolean;
+  /** Nothing for a line that is sold out. */
   readonly total: number;
 }
 
-function isSize(value: unknown): value is Size {
-  return SIZES.some((size) => size === value);
+const ALL_SIZES: readonly StockSize[] = [...SIZES, ONE_SIZE];
+
+function readSize(value: unknown): StockSize {
+  return ALL_SIZES.find((size) => size === value) ?? DEFAULT_SIZE;
 }
 
-/** Keeps the lines that make sense, whatever is in the browser's storage. */
+/**
+ * Keeps the lines that make sense, whatever is in the browser's storage. A product that the shop
+ * does not know stays saved: maybe the database has not answered, or the product is only hidden.
+ */
 export function parseBag(saved: unknown): readonly BagLine[] {
   if (!Array.isArray(saved)) return [];
   let lines: BagLine[] = [];
   for (const item of saved) {
-    const product = getProduct(item?.id);
     const quantity = Math.min(Math.floor(Number(item?.quantity)), MAX_QUANTITY);
-    if (!product || !(quantity >= 1)) continue;
-    lines = addLine(lines, { id: product.id, size: isSize(item.size) ? item.size : DEFAULT_SIZE, quantity });
+    if (!isProductId(item?.id) || !(quantity >= 1)) continue;
+    lines = addLine(lines, { id: item.id, size: readSize(item.size), quantity });
   }
   return lines;
 }
@@ -37,10 +55,20 @@ export function countPieces(lines: readonly BagLine[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }
 
-export function priceLines(lines: readonly BagLine[]): PricedBagLine[] {
+function fitSize(product: Product, size: StockSize): StockSize {
+  const sizes = getSizes(getDepartment(product));
+  if (sizes.includes(size)) return size;
+  return sizes.includes(DEFAULT_SIZE) ? DEFAULT_SIZE : ONE_SIZE;
+}
+
+/** The lines whose product is in the shop, with its present price. */
+export function priceLines(catalogue: ShopCatalogue, lines: readonly BagLine[]): PricedBagLine[] {
   return lines.flatMap((line) => {
-    const product = getProduct(line.id);
-    return product ? [{ ...line, product, total: product.price * line.quantity }] : [];
+    const product = getProduct(catalogue.products, line.id);
+    if (!product) return [];
+    const shownSize = fitSize(product, line.size);
+    const isSoldOut = isSizeSoldOut(catalogue, product, shownSize);
+    return [{ ...line, product, shownSize, isSoldOut, total: isSoldOut ? 0 : product.price * line.quantity }];
   });
 }
 

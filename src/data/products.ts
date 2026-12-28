@@ -1,4 +1,5 @@
-// Product catalogue: the only source of product data for the React pages.
+// The products that are built into the shop, and what can be asked about a list of products.
+// The pages get their list from useCatalogue, because the database can have a newer one.
 
 import { DEPARTMENT_NAMES, type Department } from './departments';
 
@@ -305,10 +306,19 @@ export const PRODUCTS: readonly Product[] = [
   },
 ];
 
-const productsById = new Map(PRODUCTS.map((product) => [product.id, product]));
+/** The form of an id. It does not say that there is such a product. */
+export function isProductId(value: unknown): value is string {
+  return typeof value === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value);
+}
 
-export function getProduct(id: string | null | undefined): Product | null {
-  return (id && productsById.get(id)) || null;
+export function getProduct(products: readonly Product[], id: string | null | undefined): Product | null {
+  return products.find((product) => product.id === id) ?? null;
+}
+
+/** The wanted products as far as they are in the list, then others from it, until there are enough. */
+export function pickProducts(products: readonly Product[], wantedIds: readonly string[], count: number): Product[] {
+  const wanted = wantedIds.flatMap((id) => getProduct(products, id) ?? []);
+  return [...new Set([...wanted, ...products])].slice(0, count);
 }
 
 const COLLECTION_FILTERS: Record<CollectionName, (product: Product) => boolean> = {
@@ -316,20 +326,20 @@ const COLLECTION_FILTERS: Record<CollectionName, (product: Product) => boolean> 
   signature: (product) => Boolean(product.signature),
 };
 
-export function getCollection(name: CollectionName): Product[] {
-  return PRODUCTS.filter(COLLECTION_FILTERS[name]);
+export function getCollection(products: readonly Product[], name: CollectionName): Product[] {
+  return products.filter(COLLECTION_FILTERS[name]);
 }
 
 export function getDepartment(product: Product): Department {
   return product.department ?? 'couture';
 }
 
-export function getDepartmentProducts(department: Department): Product[] {
-  return PRODUCTS.filter((product) => getDepartment(product) === department);
+export function getDepartmentProducts(products: readonly Product[], department: Department): Product[] {
+  return products.filter((product) => getDepartment(product) === department);
 }
 
-export function getProductsOfType(type: CoutureType): Product[] {
-  return PRODUCTS.filter((product) => product.type === type);
+export function getProductsOfType(products: readonly Product[], type: CoutureType): Product[] {
+  return products.filter((product) => product.type === type);
 }
 
 function getWords(text: string): string[] {
@@ -337,11 +347,11 @@ function getWords(text: string): string[] {
 }
 
 /** Every word must be the start of a word in the name, colour, fabric, type or department. */
-export function searchProducts(query: string): Product[] {
+export function searchProducts(products: readonly Product[], query: string): Product[] {
   // Without the last "s", so "gowns" finds a gown.
   const wanted = getWords(query).map((word) => word.replace(/(?<=...)s$/, ''));
   if (wanted.length === 0) return [];
-  return PRODUCTS.filter((product) => {
+  return products.filter((product) => {
     const { name, colour, fabric = '', type } = product;
     const typeName = type ? COUTURE_TYPE_NAMES[type] : '';
     const words = getWords([name, colour, fabric, typeName, DEPARTMENT_NAMES[getDepartment(product)]].join(' '));
@@ -354,8 +364,18 @@ export function getCouturePath(type?: CoutureType): string {
   return type ? `/couture/${type}` : '/couture';
 }
 
-export function getProductPath(product: Product): string {
+export function getProductPath(product: Pick<Product, 'id'>): string {
   return `/products/${encodeURIComponent(product.id)}`;
+}
+
+export function countDesigns(count: number): string {
+  if (count === 0) return 'No designs at the moment';
+  return count === 1 ? '1 design' : `${count} designs`;
+}
+
+export function getSignatureText(count: number): string {
+  if (count === 0) return 'No pieces at the moment';
+  return count === 4 ? 'Four pieces that define the house' : 'The pieces that define the house';
 }
 
 const rupees = new Intl.NumberFormat('en-IN');

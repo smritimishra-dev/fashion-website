@@ -3,9 +3,20 @@ import { HomeFilm } from '../components/HomeFilm';
 import { Link } from '../components/Link';
 import { ProductGrid } from '../components/ProductGrid';
 import { ProductPhoto } from '../components/ProductPhoto';
-import { COUTURE_TYPE_NAMES, type CoutureType, getCouturePath, getProduct } from '../data/products';
+import {
+  COUTURE_TYPE_NAMES,
+  type CoutureType,
+  getCollection,
+  getCouturePath,
+  getProductsOfType,
+  getSignatureText,
+  pickProducts,
+} from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useCatalogue } from '../store/useCatalogue';
 import styles from './HomePage.module.css';
+
+// The designs that Home would like to show. When one is not in the shop, another one takes its place.
 
 /** Every type shows the photo of one of its own designs. */
 const TYPE_PHOTOS: readonly { type: CoutureType; productId: string }[] = [
@@ -15,11 +26,8 @@ const TYPE_PHOTOS: readonly { type: CoutureType; productId: string }[] = [
   { type: 'suits', productId: 'lehenga-suit' },
 ];
 
-const NEW_IN = ['arka-cape', 'golden-tissue-anarkali', 'plazzo-anarkali', 'floral-lehenga-red']
-  .map(getProduct)
-  .filter((product) => product !== null);
-
-const SIGNATURE_PRODUCT = getProduct('royal-lehenga');
+const NEW_IN = ['arka-cape', 'golden-tissue-anarkali', 'plazzo-anarkali', 'floral-lehenga-red'];
+const SIGNATURE = ['royal-lehenga'];
 
 // The title appears once in a visit, not every time the visitor comes back to Home.
 let hasOpened = false;
@@ -30,6 +38,11 @@ export function HomePage() {
   useEffect(() => {
     hasOpened = true;
   }, []);
+
+  const catalogue = useCatalogue();
+  const newProducts = catalogue && pickProducts(getCollection(catalogue.products, 'new-in'), NEW_IN, NEW_IN.length);
+  const signatureProducts = catalogue && getCollection(catalogue.products, 'signature');
+  const [signatureProduct] = pickProducts(signatureProducts ?? [], SIGNATURE, 1);
 
   return (
     <>
@@ -45,7 +58,7 @@ export function HomePage() {
 
       <nav className={styles.types} aria-label="Couture by type">
         {TYPE_PHOTOS.map(({ type, productId }) => {
-          const product = getProduct(productId);
+          const [product] = catalogue ? pickProducts(getProductsOfType(catalogue.products, type), [productId], 1) : [];
           return (
             <Link key={type} to={getCouturePath(type)} data-reveal>
               {product && <ProductPhoto product={product} isDecorative />}
@@ -62,16 +75,16 @@ export function HomePage() {
             See everything new
           </Link>
         </div>
-        <ProductGrid products={NEW_IN} />
+        <ProductGrid products={newProducts} expectedCount={NEW_IN.length} />
       </section>
 
       <section className={styles.signature} aria-labelledby="signature-title">
         <div className={styles.photo} data-reveal>
-          {SIGNATURE_PRODUCT && <ProductPhoto product={SIGNATURE_PRODUCT} />}
+          {signatureProduct && <ProductPhoto product={signatureProduct} />}
         </div>
         <div className={styles.text} data-reveal>
           <h2 id="signature-title">Signature</h2>
-          <p>Four pieces that define the house.</p>
+          <p>{getSignatureText(signatureProducts?.length ?? 4)}.</p>
           <Link to="/signature" className="button">
             View the pieces
           </Link>

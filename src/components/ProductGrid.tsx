@@ -1,5 +1,7 @@
 import { useViewTransitionState } from 'react-router';
 import { type Product, formatPrice, getProductPath } from '../data/products';
+import { isSoldOut } from '../data/shopCatalogue';
+import { useCatalogue } from '../store/useCatalogue';
 import { Link } from './Link';
 import styles from './ProductGrid.module.css';
 import { ProductPhoto } from './ProductPhoto';
@@ -9,14 +11,23 @@ import { getPhotoTransition } from './photoSize';
 const COLUMNS = 4;
 
 interface ProductGridProps {
-  products: readonly Product[];
+  /** Null while the shop waits for its products. */
+  products: readonly Product[] | null;
+  /** How many places to keep free until then, so the page does not move much. */
+  expectedCount: number;
   /** The grid is the first thing on the page, so its first photos load at once. */
   isFirstOnPage?: boolean;
   /** The heart takes a design out of this grid, and the others close the gap. */
   isWishlist?: boolean;
 }
 
-export function ProductGrid({ products, isFirstOnPage = false, isWishlist = false }: ProductGridProps) {
+export function ProductGrid({
+  products,
+  expectedCount,
+  isFirstOnPage = false,
+  isWishlist = false,
+}: ProductGridProps) {
+  if (!products) return <EmptyPlaces count={expectedCount} />;
   return (
     <ul className={styles.grid} data-short={products.length < COLUMNS}>
       {products.map((product, index) => (
@@ -37,6 +48,22 @@ export function ProductGrid({ products, isFirstOnPage = false, isWishlist = fals
   );
 }
 
+function EmptyPlaces({ count }: { count: number }) {
+  return (
+    <>
+      <p className="visually-hidden">Loading the designs</p>
+      <ul className={styles.grid} data-short={count < COLUMNS} aria-hidden="true">
+        {Array.from({ length: count }, (_, index) => (
+          <li key={index}>
+            <div className={styles.media} />
+            <div className={`${styles.text} ${styles.empty}`} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 interface CardProps {
   product: Product;
   isPriority: boolean;
@@ -46,6 +73,7 @@ interface CardProps {
 function Card({ product, isPriority, isWishlist }: CardProps) {
   const path = getProductPath(product);
   const isOpening = useViewTransitionState(path);
+  const catalogue = useCatalogue();
 
   return (
     <>
@@ -58,6 +86,7 @@ function Card({ product, isPriority, isWishlist }: CardProps) {
         </h3>
         <p className={styles.colour}>{product.colour}</p>
         <p>{formatPrice(product.price)}</p>
+        {catalogue && isSoldOut(catalogue, product) && <p className={styles.colour}>Sold out</p>}
       </div>
       <div className={styles.wishlist}>
         <WishlistButton product={product} isLeavingGrid={isWishlist} />

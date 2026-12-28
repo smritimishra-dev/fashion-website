@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from '../components/Link';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { QuantityPicker } from '../components/QuantityPicker';
 import { NOT_SAVED, useToast } from '../components/Toast';
 import { formatPrice, getProductPath } from '../data/products';
+import { describeMissing, getShownItems } from '../data/shopCatalogue';
 import { useKeepFocus } from '../hooks/useKeepFocus';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { bag, changeQuantity, priceLines, removeLine } from '../store/bag';
-import type { BagLine } from '../store/bagLine';
+import { bag, changeQuantity, countPieces, priceLines, removeLine } from '../store/bag';
+import { type BagLine, describeSize } from '../store/bagLine';
+import { catalogueStore, useCatalogue } from '../store/useCatalogue';
 import { useSavedValue } from '../store/useSavedValue';
 import { changeSmoothly } from '../utils/changeSmoothly';
 import styles from './BagPage.module.css';
@@ -15,19 +17,40 @@ import { MessagePage } from './MessagePage';
 
 export function BagPage() {
   usePageTitle('Shopping Bag');
-  const savedLines = useSavedValue(bag);
+  const catalogue = useCatalogue();
+  const savedLines = getShownItems(catalogue, useSavedValue(bag));
   const showToast = useToast();
+  useEffect(() => catalogueStore.showLateAnswerAtOnce(), []);
 
-  const lines = priceLines(savedLines);
+  const lines = catalogue ? priceLines(catalogue, savedLines) : [];
+  const missingCount = countPieces(savedLines) - countPieces(lines);
   const total = lines.reduce((sum, line) => sum + line.total, 0);
-  useKeepFocus(lines.length);
+  useKeepFocus(savedLines.length);
 
   function save(newLines: readonly BagLine[]) {
     if (!bag.save(newLines)) showToast(NOT_SAVED);
   }
 
-  if (lines.length === 0) {
+  if (savedLines.length === 0) {
     return <MessagePage title="Your bag is empty" text="Choose a design and a size to add it here." />;
+  }
+  if (!catalogue) {
+    return (
+      <section className={`section ${styles.page}`}>
+        <h1>Shopping Bag</h1>
+        <p className="visually-hidden">Loading your bag</p>
+        <ul className={styles.lines} aria-hidden="true">
+          {savedLines.map((line) => (
+            <li key={`${line.id}/${line.size}`} className={styles.line}>
+              <div className={styles.photo} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
+  if (lines.length === 0) {
+    return <MessagePage title="Shopping Bag" text={describeMissing(missingCount)} />;
   }
   return (
     <section className={`section ${styles.page}`}>
@@ -38,7 +61,7 @@ export function BagPage() {
             <li
               key={`${line.id}/${line.size}`}
               className={styles.line}
-              style={{ viewTransitionName: `bag-${line.id}-${line.size}` }}
+              style={{ viewTransitionName: `bag-${line.id}-${line.size.replace(' ', '-')}` }}
             >
               <div className={styles.photo}>
                 <ProductPhoto product={line.product} isDecorative isPriority />
@@ -48,39 +71,46 @@ export function BagPage() {
                   <Link to={getProductPath(line.product)} className="line-link">{line.product.name}</Link>
                 </h2>
                 <p>
-                  {line.product.colour}, size {line.size}
+                  {line.product.colour}, {describeSize(line.shownSize)}
                 </p>
                 <p>{formatPrice(line.product.price)}</p>
+                {line.isSoldOut && <p className={styles.soldOut}>Sold out. It is not part of the total.</p>}
                 <div className={styles.controls}>
-                  <QuantityPicker
-                    quantity={line.quantity}
-                    label={`Quantity of ${line.product.name}, ${line.product.colour}, size ${line.size}`}
-                    onChange={(quantity) =>
-                      save(changeQuantity(bag.get(), { id: line.id, size: line.size, quantity }))
-                    }
-                  />
+                  {!line.isSoldOut && (
+                    <QuantityPicker
+                      quantity={line.quantity}
+                      label={`Quantity of ${line.product.name}, ${line.product.colour}, ${describeSize(line.shownSize)}`}
+                      onChange={(quantity) =>
+                        save(changeQuantity(bag.get(), { id: line.id, size: line.size, quantity }))
+                      }
+                    />
+                  )}
                   <button
                     type="button"
                     className={styles.remove}
-                    aria-label={`Remove ${line.product.name}, ${line.product.colour}, size ${line.size}`}
+                    aria-label={`Remove ${line.product.name}, ${line.product.colour}, ${describeSize(line.shownSize)}`}
                     onClick={() => changeSmoothly(() => save(removeLine(bag.get(), line)))}
                   >
                     Remove
                   </button>
                 </div>
               </div>
-              <p className={styles.lineTotal}>{formatPrice(line.total)}</p>
+              {!line.isSoldOut && <p className={styles.lineTotal}>{formatPrice(line.total)}</p>}
             </li>
           ))}
+          {missingCount > 0 && <li>{describeMissing(missingCount)}</li>}
         </ul>
-        <OrderSummary total={total} />
+        <OrderSummary total={total} isSoldOut={lines.every((line) => line.isSoldOut)} />
       </div>
     </section>
   );
 }
 
-function OrderSummary({ total }: { total: number }) {
+function OrderSummary({ total, isSoldOut }: { total: number; isSoldOut: boolean }) {
   const [isDemoNoteOpen, setIsDemoNoteOpen] = useState(false);
+  const demoNote = isDemoNoteOpen
+    ? 'Checkout is a demo. Nothing was ordered or paid, and your bag is unchanged.'
+    : 'Demo store: no payment is taken.';
 
   return (
     <div className={styles.summary}>
@@ -94,13 +124,11 @@ function OrderSummary({ total }: { total: number }) {
           <dd>{formatPrice(total)}</dd>
         </div>
       </dl>
-      <button type="button" className="button" onClick={() => setIsDemoNoteOpen(true)}>
+      <button type="button" className="button" disabled={isSoldOut} onClick={() => setIsDemoNoteOpen(true)}>
         Checkout
       </button>
       <p role="status" className={styles.note}>
-        {isDemoNoteOpen
-          ? 'Checkout is a demo. Nothing was ordered or paid, and your bag is unchanged.'
-          : 'Demo store: no payment is taken.'}
+        {isSoldOut ? 'Everything in your bag is sold out.' : demoNote}
       </p>
     </div>
   );

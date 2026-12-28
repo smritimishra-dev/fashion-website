@@ -5,19 +5,21 @@ import { getPathForLegacyUrl } from '../src/data/legacyPaths';
 import {
   COUTURE_TYPES,
   PRODUCTS,
+  type Product,
   formatPrice,
   getCollection,
   getDepartmentProducts,
   getProduct,
   getProductPath,
   getProductsOfType,
+  pickProducts,
   searchProducts,
 } from '../src/data/products';
 
 const PUBLIC_FOLDER = new URL('../public', import.meta.url);
 
 test('the catalogue has 24 products, 4 of them signature pieces', () => {
-  expect(getCollection('signature')).toHaveLength(4);
+  expect(getCollection(PRODUCTS, 'signature')).toHaveLength(4);
   expect(PRODUCTS).toHaveLength(24);
 });
 
@@ -49,7 +51,7 @@ test('no two products show the same photo, even under another file name', () => 
 });
 
 test('New In shows a part of the catalogue', () => {
-  const newIn = getCollection('new-in');
+  const newIn = getCollection(PRODUCTS, 'new-in');
   expect(newIn.length).toBeGreaterThan(0);
   expect(newIn.length).toBeLessThan(PRODUCTS.length);
 });
@@ -57,19 +59,19 @@ test('New In shows a part of the catalogue', () => {
 test('a product without a department belongs to couture', () => {
   const withoutDepartment = PRODUCTS.filter((product) => !product.department);
   expect(withoutDepartment.length).toBeGreaterThan(0);
-  expect(getDepartmentProducts('couture')).toEqual(expect.arrayContaining(withoutDepartment));
+  expect(getDepartmentProducts(PRODUCTS, 'couture')).toEqual(expect.arrayContaining(withoutDepartment));
 });
 
 test('every couture type shows at least one design, and only couture', () => {
   for (const type of COUTURE_TYPES) {
-    const products = getProductsOfType(type);
+    const products = getProductsOfType(PRODUCTS, type);
     expect(products.length, type).toBeGreaterThan(0);
     for (const product of products) expect(product.department ?? 'couture', product.id).toBe('couture');
   }
 });
 
 test('search finds designs by name, colour, fabric, type and department', () => {
-  const findIds = (query: string) => searchProducts(query).map((product) => product.id);
+  const findIds = (query: string) => searchProducts(PRODUCTS, query).map((product) => product.id);
   expect(findIds('sarees')).toEqual(['bridal-sarees', 'designer-saree']);
   expect(findIds('  LAVENDER lehenga ')).toEqual(['floral-lehenga-lavender']);
   expect(findIds('chiffon')).toEqual(['flow-light-blue']);
@@ -78,13 +80,24 @@ test('search finds designs by name, colour, fabric, type and department', () => 
 });
 
 test('search shows nothing for an empty text or a word that no design has', () => {
-  for (const query of ['', '  ', '%', 'necklace', 'red necklace']) expect(searchProducts(query), query).toEqual([]);
+  for (const query of ['', '  ', '%', 'necklace', 'red necklace']) expect(searchProducts(PRODUCTS, query), query).toEqual([]);
 });
 
 test('an unknown id is not guessed', () => {
   for (const id of [null, undefined, '', 'no-such-product', '__proto__']) {
-    expect(getProduct(id)).toBeNull();
+    expect(getProduct(PRODUCTS, id)).toBeNull();
   }
+});
+
+test('Home shows the wanted designs, and others when one is missing', () => {
+  const newIn = getCollection(PRODUCTS, 'new-in');
+  const ids = ['arka-cape', 'golden-tissue-anarkali'];
+  const pickIds = (products: readonly Product[]) => pickProducts(products, ids, 2).map((product) => product.id);
+  expect(pickIds(newIn)).toEqual(ids);
+  const withoutCape = newIn.filter((product) => product.id !== 'arka-cape');
+  expect(pickIds(withoutCape)[0]).toBe('golden-tissue-anarkali');
+  expect(new Set(pickIds(withoutCape)).size).toBe(2);
+  expect(pickIds([])).toEqual([]);
 });
 
 test('prices use the Indian format', () => {
@@ -96,7 +109,11 @@ test('prices use the Indian format', () => {
 test('links of the earlier HTML site lead to the new pages', () => {
   const lehenga = PRODUCTS.find((product) => product.id === 'jacket-lehenga')!;
   expect(getPathForLegacyUrl('/product.html', '?id=jacket-lehenga&price=1')).toBe(getProductPath(lehenga));
-  expect(getPathForLegacyUrl('/product.html', '?id=unknown')).toBe('/explore');
+  // Only the database knows designs that were added later, so the product page decides.
+  expect(getPathForLegacyUrl('/product.html', '?id=added-later')).toBe('/products/added-later');
+  for (const search of ['', '?id=', '?id=../admin', '?id=%3Cb%3E']) {
+    expect(getPathForLegacyUrl('/product.html', search), search).toBe('/explore');
+  }
   expect(getPathForLegacyUrl('/new_in.html', '')).toBe('/new-in');
   expect(getPathForLegacyUrl('/book_now.html', '')).toBe('/book');
   expect(getPathForLegacyUrl('/explore', '')).toBeNull();

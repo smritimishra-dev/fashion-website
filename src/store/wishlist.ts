@@ -1,4 +1,4 @@
-import { getProduct } from '../data/products';
+import { isProductId } from '../data/products';
 import { createSavedValue } from './savedValue';
 
 export interface WishlistItem {
@@ -6,9 +6,10 @@ export interface WishlistItem {
   readonly id: string;
 }
 
+/** Keeps every id that can be one, because the shop may not know all products at this moment. */
 export function parseWishlist(saved: unknown): readonly WishlistItem[] {
   if (!Array.isArray(saved)) return [];
-  const ids = saved.map((item) => getProduct(item?.id)?.id).filter((id) => id !== undefined);
+  const ids = saved.map((item): unknown => item?.id).filter(isProductId);
   return [...new Set(ids)].map((id) => ({ id }));
 }
 

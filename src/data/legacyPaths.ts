@@ -1,4 +1,4 @@
-import { getProduct, getProductPath } from './products';
+import { getProductPath, isProductId } from './products';
 
 // Addresses of the earlier HTML site, so old links and bookmarks keep working.
 const LEGACY_PATHS: Readonly<Record<string, string>> = {
@@ -26,8 +26,9 @@ const LEGACY_PATHS: Readonly<Record<string, string>> = {
 /** The new path for an old address, or null when it is not an old address. */
 export function getPathForLegacyUrl(pathname: string, search: string): string | null {
   if (pathname === '/product.html') {
-    const product = getProduct(new URLSearchParams(search).get('id'));
-    return product ? getProductPath(product) : '/explore';
+    // The product page knows whether there is such a design.
+    const id = new URLSearchParams(search).get('id');
+    return isProductId(id) ? getProductPath({ id }) : '/explore';
   }
   return Object.hasOwn(LEGACY_PATHS, pathname) ? (LEGACY_PATHS[pathname] ?? null) : null;
 }

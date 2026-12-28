@@ -1,4 +1,5 @@
 import { expect, test, vi } from 'vitest';
+import { getBuiltInCatalogue } from '../src/data/shopCatalogue';
 import { changeQuantity, countPieces, parseBag, priceLines, removeLine } from '../src/store/bag';
 import { type BagLine, MAX_QUANTITY } from '../src/store/bagLine';
 import { createSavedValue } from '../src/store/savedValue';
@@ -25,7 +26,7 @@ test('count and prices follow the catalogue', () => {
     { id: 'sharara-salwar', size: 'S', quantity: 1 },
   ];
   expect(countPieces(lines)).toBe(3);
-  expect(priceLines(lines).map((line) => line.total)).toEqual([90000, 7000]);
+  expect(priceLines(getBuiltInCatalogue(true), lines).map((line) => line.total)).toEqual([90000, 7000]);
 });
 
 test('only the chosen size changes or goes away', () => {
@@ -33,15 +34,17 @@ test('only the chosen size changes or goes away', () => {
   expect(removeLine([small, medium], medium)).toEqual([small]);
 });
 
-test('a saved bag keeps known products and repairs sizes and quantities', () => {
+test('a saved bag keeps every possible product and repairs sizes and quantities', () => {
   const saved = [
     { id: 'anarkali-kurti', size: 'M', quantity: 1e9 },
     { id: 'lehenga-choli', size: 'M', quantity: -3 },
-    { id: 'prod-1700000000000', size: 'M', quantity: 1 },
+    { id: 'necklace', size: 'One size', quantity: 1 },
+    { id: '../admin', size: 'M', quantity: 1 },
     { id: 'bridal-sarees', size: 'huge', quantity: '2', price: 1, name: 'Changed name' },
   ];
   expect(parseBag(saved)).toEqual([
     { id: 'anarkali-kurti', size: 'M', quantity: MAX_QUANTITY },
+    { id: 'necklace', size: 'One size', quantity: 1 },
     { id: 'bridal-sarees', size: 'M', quantity: 2 },
   ]);
 });
@@ -50,7 +53,8 @@ test('the wishlist toggles on and off and holds a product once', () => {
   const added = toggleItem([], 'royal-lehenga');
   expect(added).toEqual([{ id: 'royal-lehenga' }]);
   expect(toggleItem(added, 'royal-lehenga')).toEqual([]);
-  expect(parseWishlist([...added, ...added, { id: 'no-such-product' }])).toEqual(added);
+  expect(parseWishlist([...added, ...added, { id: 5 }, { id: 'No Id' }])).toEqual(added);
+  expect(parseWishlist([{ id: 'added-later' }])).toEqual([{ id: 'added-later' }]);
 });
 
 test.each(DAMAGED)('damaged storage reads as empty: %s', (text) => {

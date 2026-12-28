@@ -11,9 +11,9 @@ const WIDE_PHOTOS: Readonly<Record<string, number>> = {
   '/assets/sig-24.jpg': 4 / 3,
 };
 
-/** The frame for a large photo. Its space is there before the photo loads. */
-export function getPhotoSize(product: Product): CSSProperties {
-  const shape = WIDE_PHOTOS[product.image] ?? PORTRAIT;
+/** The frame for a large photo. Its space is there before the photo loads, and also before the product is known. */
+export function getPhotoSize(product?: Product): CSSProperties {
+  const shape = (product && WIDE_PHOTOS[product.image]) ?? PORTRAIT;
   return { aspectRatio: shape, maxWidth: `max(200px, ${MAX_HEIGHT} * ${shape})` };
 }
 

@@ -51,6 +51,11 @@
   color: var(--text-muted);
 }
 
+.text .soldOut {
+  color: inherit;
+  font-weight: 500;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -100,6 +105,14 @@
 
 .summary button {
   width: 100%;
+}
+
+.summary button:disabled {
+  border-color: var(--soft-strong);
+  background: var(--soft-strong);
+  color: var(--black);
+  cursor: default;
+  transform: none;
 }
 
 .total {

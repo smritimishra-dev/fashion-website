@@ -1,5 +1,5 @@
 import { type CSSProperties, useState } from 'react';
-import { formatPrice, getProduct, getProductPath } from '../data/products';
+import { type Product, formatPrice, getProduct, getProductPath } from '../data/products';
 import styles from './ColourShelf.module.css';
 import { Link } from './Link';
 import { ProductPhoto } from './ProductPhoto';
@@ -20,39 +20,42 @@ const SHELF = [
 ] as const;
 
 const FIRST_OPEN = 'floral-lehenga-lavender';
+const SECOND_CHOICE = 'indo-western-ensemble';
 
 interface ColourShelfProps {
+  products: readonly Product[];
   /** The design that the visitor already looks at. */
   exceptId?: string;
 }
 
 /** Designs side by side like fabrics on a shelf. The one in use opens and shows its full photo. */
-export function ColourShelf({ exceptId }: ColourShelfProps) {
-  const items = SHELF.filter((item) => item.id !== exceptId);
-  const [openId, setOpenId] = useState<string>(FIRST_OPEN === exceptId ? 'indo-western-ensemble' : FIRST_OPEN);
+export function ColourShelf({ products, exceptId }: ColourShelfProps) {
+  const items = SHELF.flatMap(({ id, focus }) => {
+    const product = getProduct(products, id);
+    return product && id !== exceptId ? [{ id, focus, product }] : [];
+  });
+  const [openId, setOpenId] = useState<string | undefined>(
+    () => [FIRST_OPEN, SECOND_CHOICE].find((id) => items.some((item) => item.id === id)) ?? items[0]?.id,
+  );
 
   return (
     <ul className={styles.shelf}>
-      {items.map(({ id, focus }) => {
-        const product = getProduct(id);
-        if (!product) return null;
-        return (
-          <li key={id} data-open={id === openId} style={{ '--focus': focus } as CSSProperties}>
-            <Link to={getProductPath(product)} onPointerEnter={() => setOpenId(id)} onFocus={() => setOpenId(id)}>
-              <div className={styles.photo}>
-                <ProductPhoto product={product} isDecorative />
+      {items.map(({ id, focus, product }) => (
+        <li key={id} data-open={id === openId} style={{ '--focus': focus } as CSSProperties}>
+          <Link to={getProductPath(product)} onPointerEnter={() => setOpenId(id)} onFocus={() => setOpenId(id)}>
+            <div className={styles.photo}>
+              <ProductPhoto product={product} isDecorative />
+            </div>
+            <div className={styles.text}>
+              <p className={styles.colour}>{product.colour}</p>
+              <div className={styles.more}>
+                <p>{product.name}</p>
+                <p className={styles.price}>{formatPrice(product.price)}</p>
               </div>
-              <div className={styles.text}>
-                <p className={styles.colour}>{product.colour}</p>
-                <div className={styles.more}>
-                  <p>{product.name}</p>
-                  <p className={styles.price}>{formatPrice(product.price)}</p>
-                </div>
-              </div>
-            </Link>
-          </li>
-        );
-      })}
+            </div>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }

@@ -50,6 +50,11 @@
   text-decoration: none;
 }
 
+/* As high as the name, the colour and the price. */
+.empty {
+  height: calc(14px + 1.25rem + 2lh);
+}
+
 /* The link covers the whole card. */
 .text a::after {
   position: absolute;

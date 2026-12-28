@@ -91,6 +91,11 @@
   text-align: center;
 }
 
+/* Keeps the footer below the first screen as well. */
+.waiting {
+  background: var(--soft);
+}
+
 /* Phones and upright tablets: photo, title, sizes and button from top to bottom. */
 @media (max-width: 860px), (max-width: 1100px) and (orientation: portrait) {
   .page {

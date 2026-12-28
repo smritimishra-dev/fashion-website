@@ -4,24 +4,34 @@ import { PageIntro } from '../components/PageIntro';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { WishlistButton } from '../components/WishlistButton';
 import { getPhotoSize, getPhotoTransition } from '../components/photoSize';
-import { type Product, formatPrice, getCollection, getProductPath } from '../data/products';
+import { type Product, formatPrice, getCollection, getProductPath, getSignatureText } from '../data/products';
+import { isSoldOut } from '../data/shopCatalogue';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useCatalogue } from '../store/useCatalogue';
 import styles from './SignaturePage.module.css';
 
-const SIGNATURE_PRODUCTS = getCollection('signature');
+const WAITING_PLACES = [1, 2];
 
 export function SignaturePage() {
   usePageTitle('Signature');
+  const catalogue = useCatalogue();
+  const products = catalogue && getCollection(catalogue.products, 'signature');
 
   return (
     <section className="section">
-      <PageIntro title="Signature" text="Four pieces that define the house" />
+      <PageIntro title="Signature" text={products ? getSignatureText(products.length) : ''} />
       <ul className={styles.pieces}>
-        {SIGNATURE_PRODUCTS.map((product, index) => (
-          <li key={product.id} data-reveal>
-            <Piece product={product} isPriority={index === 0} />
-          </li>
-        ))}
+        {products
+          ? products.map((product, index) => (
+              <li key={product.id} data-reveal>
+                <Piece product={product} isPriority={index === 0} />
+              </li>
+            ))
+          : WAITING_PLACES.map((place) => (
+              <li key={place}>
+                <div className={styles.photo} style={getPhotoSize()} />
+              </li>
+            ))}
       </ul>
     </section>
   );
@@ -30,6 +40,7 @@ export function SignaturePage() {
 function Piece({ product, isPriority }: { product: Product; isPriority: boolean }) {
   const path = getProductPath(product);
   const isOpening = useViewTransitionState(path);
+  const catalogue = useCatalogue();
 
   return (
     <>
@@ -42,7 +53,10 @@ function Piece({ product, isPriority }: { product: Product; isPriority: boolean 
       </Link>
       <div className={styles.text}>
         <h2>{product.name}</h2>
-        <p className={styles.price}>{formatPrice(product.price)}</p>
+        <p className={styles.price}>
+          {formatPrice(product.price)}
+          {catalogue && isSoldOut(catalogue, product) && ', sold out'}
+        </p>
         <p>{product.description}</p>
         <div className={styles.actions}>
           <Link to={path} className="button" aria-label={`View design: ${product.name}`}>

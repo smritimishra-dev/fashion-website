@@ -1,14 +1,15 @@
 import { useSearchParams } from 'react-router';
 import { PageIntro } from '../components/PageIntro';
 import { ProductGrid } from '../components/ProductGrid';
-import { searchProducts } from '../data/products';
+import { countDesigns, searchProducts } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { useCatalogue } from '../store/useCatalogue';
 import styles from './SearchPage.module.css';
 
 function getMessage(query: string, count: number): string {
   if (!query) return 'For example: red, organza or saree';
   if (count === 0) return `Nothing found for “${query}”. Try a colour, a material or a type such as saree.`;
-  return count === 1 ? '1 design' : `${count} designs`;
+  return countDesigns(count);
 }
 
 /** The words are in the address, so a search can be shared and Back returns to it. */
@@ -16,7 +17,8 @@ export function SearchPage() {
   usePageTitle('Search');
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q') ?? '';
-  const products = searchProducts(query);
+  const catalogue = useCatalogue();
+  const products = catalogue && searchProducts(catalogue.products, query);
 
   return (
     <section className="section">
@@ -36,9 +38,9 @@ export function SearchPage() {
             setSearchParams(text ? { q: text } : {}, { replace: true, preventScrollReset: true });
           }}
         />
-        <p role="status">{getMessage(query.trim(), products.length)}</p>
+        <p role="status">{products && getMessage(query.trim(), products.length)}</p>
       </search>
-      <ProductGrid products={products} isFirstOnPage />
+      <ProductGrid products={products} expectedCount={0} isFirstOnPage />
     </section>
   );
 }

@@ -6,8 +6,10 @@ import { PhotoStage } from '../components/PhotoStage';
 import { WishlistButton } from '../components/WishlistButton';
 import { getPhotoTransition } from '../components/photoSize';
 import { type Product, formatPrice, getProduct, getProductPath } from '../data/products';
+import type { ShopCatalogue } from '../data/shopCatalogue';
 import { usePageTitle } from '../hooks/usePageTitle';
-import { NotFoundPage } from './NotFoundPage';
+import { useCatalogue } from '../store/useCatalogue';
+import { MessagePage } from './MessagePage';
 import styles from './ProductPage.module.css';
 
 /** Only what the catalogue knows about this design. */
@@ -21,12 +23,40 @@ function getDetails({ colour, fabric, occasion }: Product) {
 
 export function ProductPage() {
   // The address gives only the id. Everything shown comes from the catalogue.
-  const product = getProduct(useParams().productId);
+  const { productId } = useParams();
+  const catalogue = useCatalogue();
+  if (!catalogue) return <WaitingPage />;
+
+  const product = getProduct(catalogue.products, productId);
+  if (!product) {
+    return (
+      <MessagePage
+        title="Design not available"
+        text={
+          catalogue.isComplete
+            ? 'This design is not in the shop at the moment, or the link is incomplete.'
+            : 'This design cannot be shown right now. Please try again later.'
+        }
+      />
+    );
+  }
   // The key gives every product its own size and quantity choice.
-  return product ? <ProductDetails key={product.id} product={product} /> : <NotFoundPage />;
+  return <ProductDetails key={product.id} product={product} catalogue={catalogue} />;
 }
 
-function ProductDetails({ product }: { product: Product }) {
+/** Only the surface of the photo, until the shop knows its products. */
+function WaitingPage() {
+  return (
+    <div className={styles.page}>
+      <p className="visually-hidden">Loading the design</p>
+      <div className={styles.first}>
+        <div className={`${styles.photo} ${styles.waiting}`} />
+      </div>
+    </div>
+  );
+}
+
+function ProductDetails({ product, catalogue }: { product: Product; catalogue: ShopCatalogue }) {
   usePageTitle(product.name);
   const isChanging = useViewTransitionState(getProductPath(product));
 
@@ -43,7 +73,7 @@ function ProductDetails({ product }: { product: Product }) {
           </div>
         </div>
         <div className={styles.buy}>
-          <BuyBox product={product} />
+          <BuyBox product={product} catalogue={catalogue} />
         </div>
         <div className={styles.more}>
           <WishlistButton product={product} hasText />
@@ -67,7 +97,7 @@ function ProductDetails({ product }: { product: Product }) {
         <h2 id="colours-title" className={styles.shelfTitle}>
           Try another colour
         </h2>
-        <ColourShelf exceptId={product.id} />
+        <ColourShelf products={catalogue.products} exceptId={product.id} />
       </section>
     </>
   );

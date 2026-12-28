@@ -47,14 +47,31 @@
   position: relative;
   display: grid;
   place-items: center;
+  align-content: center;
   height: 46px;
   border: 1px solid var(--line);
+  line-height: 1.2;
   transition: color var(--time-quick) var(--ease);
 }
 
 .options label:hover span {
   border-color: var(--black);
   background: var(--soft);
+}
+
+/* A size that is sold out says so and cannot be chosen. */
+.options small {
+  font-size: 0.6875rem;
+}
+
+.sizes input:disabled {
+  cursor: default;
+}
+
+.options input:disabled + span {
+  border-color: var(--soft-strong);
+  background: none;
+  color: var(--text-muted);
 }
 
 .options input:checked + span {
@@ -77,4 +94,12 @@
 .add {
   flex: 1;
   padding-inline: 12px;
+}
+
+.add:disabled {
+  border-color: var(--soft-strong);
+  background: var(--soft-strong);
+  color: var(--black);
+  cursor: default;
+  transform: none;
 }

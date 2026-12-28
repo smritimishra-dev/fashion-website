@@ -3,7 +3,9 @@ import { useLocation } from 'react-router';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
 import type { PageLink } from '../data/navigation';
 import { getCouturePath } from '../data/products';
+import { getShownItems } from '../data/shopCatalogue';
 import { bag, countPieces } from '../store/bag';
+import { useCatalogue } from '../store/useCatalogue';
 import { useSavedValue } from '../store/useSavedValue';
 import { wishlist } from '../store/wishlist';
 import { BrandSymbol } from './BrandSymbol';
@@ -103,8 +105,11 @@ export function Header() {
   const { isScrolled, isGoingDown, isNewPage } = useScrollState(pathname);
   const [isOpening] = useState(pathname === '/');
   const currentDepartment = getCurrentDepartment(pathname);
-  const bagCount = countPieces(useSavedValue(bag));
-  const wishlistCount = useSavedValue(wishlist).length;
+  const catalogue = useCatalogue();
+  const bagCount = countPieces(getShownItems(catalogue, useSavedValue(bag)));
+  const wishlistCount = getShownItems(catalogue, useSavedValue(wishlist)).length;
+  // Starts the counts anew with the first products, because that is not a change by the visitor.
+  const countKey = catalogue ? 'shown' : 'waiting';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -174,11 +179,26 @@ export function Header() {
         <Link to="/search" className={styles.tool} aria-label="Search" title="Search" onClick={closeMenu}>
           <Icon name="search" />
         </Link>
-        <CountLink to="/wishlist" label="Wishlist" icon="heart" count={wishlistCount} isWideOnly onClick={closeMenu} />
+        <CountLink
+          key={`wishlist-${countKey}`}
+          to="/wishlist"
+          label="Wishlist"
+          icon="heart"
+          count={wishlistCount}
+          isWideOnly
+          onClick={closeMenu}
+        />
         <Link to="/account" className={`${styles.tool} ${styles.wide}`} aria-label="Account" title="Account">
           <Icon name="user" />
         </Link>
-        <CountLink to="/bag" label="Shopping bag" icon="bag" count={bagCount} onClick={closeMenu} />
+        <CountLink
+          key={`bag-${countKey}`}
+          to="/bag"
+          label="Shopping bag"
+          icon="bag"
+          count={bagCount}
+          onClick={closeMenu}
+        />
       </div>
       <nav id="main-navigation" className={styles.menu} data-open={isMenuOpen} aria-label="Main navigation">
         {MENU_LINKS.map((link) => (
