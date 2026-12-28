@@ -29,19 +29,20 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 
 | Folder or file | Job |
 | :--- | :--- |
-| [`src/data/products.ts`](src/data/products.ts) | The only source of product data: 24 typed designs |
+| [`src/data/products.ts`](src/data/products.ts) | The 24 built-in designs, and the rules for lists, sizes and search |
+| [`src/data/shopDatabase.ts`](src/data/shopDatabase.ts), [`shopCatalogue.ts`](src/data/shopCatalogue.ts) | Read products and availability from the database and check every row |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/data/departments.ts`](src/data/departments.ts) | The three departments: Couture, Jewellery, Accessories |
 | [`src/components/`](src/components/) | Header, footer, product grid, photo viewer and other shared parts |
 | [`src/pages/`](src/pages/) | One component for each page |
 | [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
-| [`src/store/`](src/store/) | Rules of the bag and wishlist, and saving them in the browser |
+| [`src/store/`](src/store/) | Rules of the bag and wishlist, saving them in the browser, and the one source of products for all shop pages |
 | [`src/hooks/`](src/hooks/), [`src/utils/`](src/utils/) | Scroll effects, page titles, keyboard focus and other helpers |
 | [`src/admin/`](src/admin/) | Admin pages: login, products, photos and stock |
-| [`supabase/`](supabase/) | Database tables, access rules and first data for the admin pages |
+| [`supabase/`](supabase/) | Database tables, access rules and first data |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos and video |
-| [`tests/`](tests/) | Tests for the catalogue, the old links, the bag, the wishlist, the forms and the admin pages |
+| [`tests/`](tests/) | Tests for the catalogue, the answers of the database, the old links, the bag, the wishlist, the forms and the admin pages |
 
 ### Run it on your computer
 
@@ -58,6 +59,17 @@ npm run dev
 | `npm run typecheck` | Checks the types |
 | `npm run build` | Checks the types and builds the site into `dist/` |
 
+The database is optional. Without `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`, the shop shows the built-in designs.
+
+### Where the products come from
+
+The shop asks the database for products and for what is sold out. It uses plain `fetch`, so visitors do not download the database library of the admin pages.
+
+* The first page waits up to two seconds. If there is no answer by then, or the request fails, the shop shows its built-in designs.
+* A late answer is used on the next page, so prices do not change while someone reads. Only the bag uses it at once, because its total has to be right.
+* Once the database has answered, a hidden design is gone from every list, the bag and the wishlist. It stays saved in the browser and comes back when the design does.
+* "Sold out" appears only where the database says so. A size that nobody has counted is shown as normal.
+
 ---
 
 ## 2. Pages
@@ -65,8 +77,8 @@ npm run dev
 | Address | What it shows |
 | :--- | :--- |
 | `/` | Film, couture by type, new and signature designs |
-| `/couture` | All 24 designs, also by type, for example `/couture/sarees` |
-| `/jewellery`, `/accessories` | Ready for the first pieces, no products yet |
+| `/couture` | All couture designs, also by type, for example `/couture/sarees` |
+| `/jewellery`, `/accessories` | Pieces in one size. The database has none yet |
 | `/new-in` | New arrivals |
 | `/signature` | Four signature designs |
 | `/search` | Search by name, colour, material, type or department |
@@ -78,8 +90,8 @@ npm run dev
 | `/admin` | Admin pages for products and stock, not linked in the shop |
 
 **In progress:**
-* Connecting the admin pages to the database. The access rules are written but not yet run on a live database. During development the admin pages use invented sample data, which is not part of the build.
-* Showing the products of the database in the shop. Until then the shop reads the built-in catalogue.
+* Real stock numbers. The first stock in the database is marked as sample data, so nothing is shown as sold out because of it.
+* Publishing the version that reads the database. The build needs the two `VITE_SUPABASE_` values for it.
 * The text of the footer pages (About Us, FAQs, Shipping, Privacy and others).
 
 ---

@@ -4,8 +4,9 @@ PostgreSQL on Supabase: products, stock, photos and who may do what.
 
 ## Setting up the live project
 
-Do the steps in this order, and go on only when the check of a step is right. None of this has run on a
-real database yet, so the checks matter.
+Do the steps in this order, and go on only when the check of a step is right.
+
+Steps 1 to 4 are done on the live project, and every line of checks 1 to 3 said `true`.
 
 To run a file: open the SQL Editor in the Supabase dashboard, start a new query, paste the **whole**
 file and press Run. Each file in `checks/` only reads. Checks 1 to 3 show a list with a column `ok`,
@@ -78,6 +79,15 @@ cannot read the `stock` table. They can call `get_availability()`, which answers
 Hidden products are left out completely. The function runs with the rights of its owner and therefore
 passes the access rules of the table. That is safe here because it takes no input, changes nothing and
 returns only these three columns.
+
+## How the shop reads
+
+The shop pages read `products` and call `get_availability()` with the publishable key, as any visitor could.
+They check each row and leave out a broken one. If the availability does not come, nothing counts as sold
+out. If the products do not come, the shop shows its built-in designs, for example while a free project is
+paused.
+
+A change in the admin pages is seen in the shop after a reload.
 
 ## Why nobody can sign up
 
