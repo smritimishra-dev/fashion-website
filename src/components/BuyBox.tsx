@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { ONE_SIZE, type Product, type StockSize, getDepartment, getSizes } from '../data/products';
-import { type ShopCatalogue, chooseSize, isSizeSoldOut } from '../data/shopCatalogue';
+import { type ShopCatalogue, isSizeSoldOut, isSoldOut } from '../data/shopCatalogue';
 import { addLine } from '../store/addLine';
 import { bag } from '../store/bag';
-import { DEFAULT_SIZE, describeSize } from '../store/bagLine';
+import { describeSize } from '../store/bagLine';
 import { useSavedValue } from '../store/useSavedValue';
-import { yourSize } from '../store/yourSize';
+import { getSelectedSize, yourSize } from '../store/yourSize';
 import styles from './BuyBox.module.css';
 import { QuantityPicker } from './QuantityPicker';
 import { SizeFinder } from './SizeFinder';
@@ -17,14 +17,21 @@ interface BuyBoxProps {
   catalogue: ShopCatalogue;
 }
 
+function getButtonText(size: StockSize | null, canBuy: boolean): string {
+  if (!canBuy) return 'Sold out';
+  if (!size) return 'Choose a size';
+  return size === ONE_SIZE ? 'Add to bag' : `Add size ${size} to bag`;
+}
+
 /** Size, quantity and the button. */
 export function BuyBox({ product, catalogue }: BuyBoxProps) {
   const savedSize = useSavedValue(yourSize);
-  // Until the visitor chooses here, the page starts with the saved size.
+  /** Null until the visitor chooses a size here. */
   const [wantedSize, setWantedSize] = useState<StockSize | null>(null);
   const sizes = getSizes(getDepartment(product));
-  const size = chooseSize(catalogue, product, wantedSize ?? savedSize ?? DEFAULT_SIZE);
+  const size = getSelectedSize(catalogue, product, wantedSize, savedSize);
   const isYourSizeSoldOut = savedSize !== null && isSizeSoldOut(catalogue, product, savedSize);
+  const canBuy = !isSoldOut(catalogue, product);
   const [quantity, setQuantity] = useState(1);
   const showToast = useToast();
 
@@ -61,9 +68,9 @@ export function BuyBox({ product, catalogue }: BuyBoxProps) {
         </div>
       )}
       <div className={styles.actions}>
-        {size && <QuantityPicker quantity={quantity} label="Quantity" onChange={setQuantity} />}
+        {canBuy && <QuantityPicker quantity={quantity} label="Quantity" onChange={setQuantity} />}
         <button type="button" className={`button ${styles.add}`} disabled={!size} onClick={addToBag}>
-          {size ? (size === ONE_SIZE ? 'Add to bag' : `Add size ${size} to bag`) : 'Sold out'}
+          {getButtonText(size, canBuy)}
         </button>
       </div>
     </>

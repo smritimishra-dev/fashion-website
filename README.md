@@ -79,7 +79,7 @@ The shop asks the database for products and for what is sold out. It uses plain 
 * **Exact measurements** of bust, waist and hips are compared with the chart. The widest place decides, because a piece can be taken in more easily than let out.
 * **Height and weight** only give a rough idea. Bust, waist and hips are estimated with one formula: they grow with the root of weight divided by height. Its numbers are chosen to suit the sample chart and do not come from measured people. Two people with the same height and weight can need different sizes.
 * Near the middle of two sizes the panel names both. Outside the chart it names none and offers an appointment.
-* A sold out size is never chosen on the product page.
+* A sold out size is never chosen on the product page. When the saved size is sold out in a design, no size is preselected there and the visitor chooses one.
 * Only the chosen size is saved, in the visitor's browser. It is then preselected on every couture page and can be deleted in the panel. Height, weight and measurements are neither saved nor sent.
 
 ---

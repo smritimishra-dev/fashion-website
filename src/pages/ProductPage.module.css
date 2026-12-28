@@ -107,6 +107,11 @@
     padding: 0 var(--page-space);
   }
 
+  /* One more line, when the saved size is sold out. */
+  .page:has(.buy > div > p) {
+    --sizes-and-button: 186px;
+  }
+
   .first {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;

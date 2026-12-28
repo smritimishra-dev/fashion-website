@@ -13,6 +13,7 @@ import {
 import { loadShopCatalogue } from '../src/data/shopDatabase';
 import { countPieces, parseBag, priceLines } from '../src/store/bag';
 import { parseWishlist } from '../src/store/wishlist';
+import { getSelectedSize } from '../src/store/yourSize';
 
 const PHOTOS = 'https://example.test/photos';
 const SAREE = {
@@ -151,6 +152,38 @@ test('a size that is sold out cannot be chosen', () => {
   const none = read([SAREE], allSizes.map((size) => answer('silk-saree', size, false)));
   expect(chooseSize(none, find(none, 'silk-saree'), 'M')).toBeNull();
   expect(isSoldOut(none, find(none, 'silk-saree'))).toBe(true);
+});
+
+test('the product page starts with the saved size, or with M', () => {
+  const catalogue = read([SAREE]);
+  const saree = find(catalogue, 'silk-saree');
+  expect(getSelectedSize(catalogue, saree, null, 'XL')).toBe('XL');
+  expect(getSelectedSize(catalogue, saree, null, null)).toBe('M');
+  expect(getSelectedSize(catalogue, saree, 'S', 'XL')).toBe('S');
+});
+
+test('no size is selected when the saved one is sold out, until the visitor chooses', () => {
+  const catalogue = read([SAREE], [answer('silk-saree', 'M', false)]);
+  const saree = find(catalogue, 'silk-saree');
+  expect(getSelectedSize(catalogue, saree, null, 'M')).toBeNull();
+  expect(isSoldOut(catalogue, saree)).toBe(false);
+  expect(getSelectedSize(catalogue, saree, 'L', 'M')).toBe('L');
+  // Another saved size, or none, works as before.
+  expect(getSelectedSize(catalogue, saree, null, 'XL')).toBe('XL');
+  expect(getSelectedSize(catalogue, saree, null, null)).toBe('S');
+});
+
+test('no size is selected when all are sold out, with or without a saved one', () => {
+  const catalogue = read([SAREE], ['S', 'M', 'L', 'XL', 'XXL'].map((size) => answer('silk-saree', size, false)));
+  const saree = find(catalogue, 'silk-saree');
+  expect(isSoldOut(catalogue, saree)).toBe(true);
+  expect(getSelectedSize(catalogue, saree, null, 'M')).toBeNull();
+  expect(getSelectedSize(catalogue, saree, null, null)).toBeNull();
+});
+
+test('a saved size does not change a piece in one size', () => {
+  const catalogue = read([NECKLACE]);
+  expect(getSelectedSize(catalogue, find(catalogue, 'necklace'), null, 'L')).toBe('One size');
 });
 
 test('jewellery has one size, which can be sold out', () => {
