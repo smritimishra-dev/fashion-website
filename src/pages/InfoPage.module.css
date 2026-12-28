@@ -1,0 +1,43 @@
+.page {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* The heading stands next to its text, and above it on a phone. */
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px clamp(24px, 5vw, 72px);
+}
+
+.part h2 {
+  font-size: var(--text-large);
+  line-height: 1.6;
+}
+
+.text {
+  display: grid;
+  gap: 12px;
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+.text dl {
+  margin-top: 12px;
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 36px;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
