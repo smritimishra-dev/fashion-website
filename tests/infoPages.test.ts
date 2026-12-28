@@ -1,7 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { matchPath } from 'react-router';
 import { describe, expect, test } from 'vitest';
 import { INFO_CONTENT, type InfoContent } from '../src/data/infoPages';
+import { BOOKING_FIELDS } from '../src/forms/booking';
+import { CONTACT_FIELDS } from '../src/forms/contact';
+import { PROFILE_FIELDS } from '../src/forms/profile';
 
 const pages: [string, InfoContent][] = Object.entries(INFO_CONTENT);
 
@@ -38,5 +41,29 @@ describe('footer pages', () => {
       expect(link.path).not.toBe(path);
       expect(shopPaths.some((shopPath) => matchPath(shopPath, link.path))).toBe(true);
     }
+  });
+});
+
+describe('privacy', () => {
+  // A new saved value or form field has to be named on the Privacy page as well.
+  test('names everything the browser keeps', () => {
+    const files = ['src/store', 'src/forms'].flatMap((folder) =>
+      readdirSync(folder).map((name) => readFileSync(`${folder}/${name}`, 'utf8')),
+    );
+    const keys = files.flatMap((file) =>
+      [...file.matchAll(/createSavedValue(?:<[^(]*>)?\('([^']+)'/g)].map(([, key]) => key),
+    );
+    expect(keys.sort()).toEqual([
+      'bookings',
+      'contactMessages',
+      'currentUser',
+      'hof_bag_v1',
+      'hof_size_v1',
+      'hof_wishlist_v1',
+      'users',
+    ]);
+    expect(BOOKING_FIELDS).toEqual(['name', 'email', 'phone', 'service', 'date', 'time', 'notes']);
+    expect(CONTACT_FIELDS).toEqual(['name', 'email', 'subject', 'message']);
+    expect(PROFILE_FIELDS).toEqual(['name', 'email', 'phone']);
   });
 });

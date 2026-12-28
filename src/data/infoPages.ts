@@ -229,11 +229,118 @@ const FAQ: InfoContent = {
   next: [{ path: '/privacy', label: 'Privacy and cookies' }, CONTACT],
 };
 
+// Every sentence here describes the code: src/store/, src/forms/, src/data/shopDatabase.ts, index.html
+// and src/admin/supabaseSource.ts. When one of them saves or loads something else, change the text too.
+const PRIVACY: InfoContent = {
+  intro: 'What this site saves, and where',
+  sections: [
+    {
+      heading: 'In short',
+      paragraphs: [
+        'What you enter in the forms of the shop stays in your browser. It is not sent to us or to anyone else.',
+        'The site sets no cookies of its own. It has no ads, no visitor statistics and no tracking tools.',
+      ],
+    },
+    {
+      heading: 'What your browser keeps',
+      paragraphs: [
+        'These things are saved in the storage of your browser, so they are still there when you come back.',
+        'Until you close the tab, the browser also remembers how far you scrolled and which pages you moved between.',
+      ],
+      details: [
+        { label: 'Bag', value: 'Design, size and quantity' },
+        { label: 'Wishlist', value: 'The designs you marked' },
+        {
+          label: 'Your size',
+          value: 'Only the size you chose in “Find my size”. Height, weight and measurements are not saved.',
+        },
+        { label: 'Profile', value: 'Name, email and phone number. They stay saved after you log out.' },
+        {
+          label: 'Appointment requests',
+          value: 'Name, email, phone number, service, date, time, your notes and when you saved the request',
+        },
+        { label: 'Contact messages', value: 'Name, email, subject, message and when you saved the message' },
+      ],
+    },
+    {
+      heading: 'How to delete it',
+      paragraphs: [
+        'You can empty the bag and the wishlist on their pages, and delete your size in “Find my size”.',
+        'Profiles, requests and messages have no delete button here. To remove them, delete the data of this website in the settings of your browser.',
+        'On a shared computer, the next person can open your saved profile. Please delete the data when you are done.',
+      ],
+    },
+    {
+      heading: 'Other companies',
+      paragraphs: [
+        'Your browser loads parts of this site from other companies. They see your IP address and technical data, such as the type of your browser. They have their own privacy rules.',
+        'The words you search for are part of the page address. They can stay in your browser history, and Vercel sees them when such an address is opened or reloaded.',
+      ],
+      details: [
+        { label: 'Vercel', value: 'Hosts this site.' },
+        { label: 'Google Fonts', value: 'Sends the typeface.' },
+        {
+          label: 'Supabase',
+          value:
+            'Can send the products, what is sold out, and photos. The request contains nothing that you entered.',
+        },
+      ],
+    },
+    {
+      heading: 'Admin pages',
+      paragraphs: [
+        'Only the people who run the shop log in there. Supabase checks their email and password. The login then stays in their browser until they log out.',
+      ],
+    },
+    {
+      heading: 'If this becomes a real store',
+      paragraphs: ['This page describes the demo. A real store needs a full privacy policy before it takes orders.'],
+    },
+  ],
+  next: [CONTACT, { path: '/faq', label: 'Questions and answers' }],
+};
+
+const TERMS: InfoContent = {
+  intro: 'Short and plain, for a demo store',
+  sections: [
+    {
+      heading: 'What you can do here',
+      paragraphs: ['Look around and try everything. You cannot buy anything.'],
+    },
+    {
+      heading: 'No order and no booking',
+      paragraphs: [
+        'A full bag, a click on Checkout or a saved form does not create an order, an appointment or a contract.',
+      ],
+    },
+    {
+      heading: 'Designs, prices and sizes',
+      paragraphs: [
+        'Designs, prices and what is sold out can be wrong, and can change at any time.',
+        'A suggested size is an estimate from a sample size chart. Colours can look different on your screen.',
+      ],
+    },
+    {
+      heading: 'About this text',
+      paragraphs: [
+        'This page explains the demo in plain words. It is not legal advice and not a contract.',
+        'A real store needs proper terms before it opens.',
+      ],
+    },
+  ],
+  next: [
+    { path: '/privacy', label: 'Privacy and cookies' },
+    { path: '/payments', label: 'Fees and payment' },
+  ],
+};
+
 export const INFO_CONTENT: Readonly<Partial<Record<InfoPath, InfoContent>>> = {
   '/about': ABOUT,
   '/sustainability': SUSTAINABILITY,
   '/couture-process': COUTURE_PROCESS,
   '/shipping': SHIPPING,
   '/faq': FAQ,
+  '/privacy': PRIVACY,
   '/payments': PAYMENTS,
+  '/terms': TERMS,
 };
