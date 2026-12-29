@@ -5,6 +5,7 @@ import { INFO_CONTENT, type InfoContent } from '../src/data/infoPages';
 import { FOOTER_GROUPS, INFO_PAGES } from '../src/data/navigation';
 import { BOOKING_FIELDS } from '../src/forms/booking';
 import { CONTACT_FIELDS } from '../src/forms/contact';
+import { parseOwn } from '../src/forms/ownAppointments';
 import { PROFILE_FIELDS } from '../src/forms/profile';
 
 const pages: [string, InfoContent][] = Object.entries(INFO_CONTENT);
@@ -64,6 +65,7 @@ describe('privacy', () => {
       'bookings',
       'contactMessages',
       'currentUser',
+      'hof_appointments_v1',
       'hof_bag_v1',
       'hof_size_v1',
       'hof_wishlist_v1',
@@ -73,6 +75,8 @@ describe('privacy', () => {
     const texts = getTexts(INFO_CONTENT['/privacy']);
     const whatIsSent = texts[texts.indexOf('What is sent') + 1];
     for (const field of BOOKING_FIELDS) expect(whatIsSent?.toLowerCase()).toContain(field);
+    const sent = parseOwn([{ secret: 'a'.repeat(64), service: 'bridal', date: '2026-12-28', time: '17:00' }]);
+    expect(Object.keys(sent[0] ?? {})).toEqual(['secret', 'service', 'date', 'time', 'isArrived']);
     expect(CONTACT_FIELDS).toEqual(['name', 'email', 'subject', 'message']);
     expect(PROFILE_FIELDS).toEqual(['name', 'email', 'phone']);
   });

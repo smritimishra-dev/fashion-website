@@ -37,14 +37,14 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | [`src/data/products.ts`](src/data/products.ts) | The 24 built-in designs, and the rules for lists, sizes and search |
 | [`src/data/shopDatabase.ts`](src/data/shopDatabase.ts), [`shopCatalogue.ts`](src/data/shopCatalogue.ts) | Read products and availability from the database and check every row |
 | [`src/data/offers.ts`](src/data/offers.ts), [`indianTime.ts`](src/data/indianTime.ts) | The one rule for reduced prices, and Indian time for sales and appointments |
-| [`src/data/appointments.ts`](src/data/appointments.ts) | Sends an appointment request and asks which times are taken |
+| [`src/data/appointments.ts`](src/data/appointments.ts) | Sends an appointment request, asks which times are taken, and lets customers follow and change their own requests |
 | [`src/data/sizeFinder.ts`](src/data/sizeFinder.ts), [`units.ts`](src/data/units.ts) | The sample size chart, the rule that suggests a size, and the change between units |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/data/departments.ts`](src/data/departments.ts) | The three departments: Couture, Jewellery, Accessories |
 | [`src/data/infoPages.ts`](src/data/infoPages.ts) | The text of the ten footer pages. They share one layout, `InfoPage.tsx` |
 | [`src/components/`](src/components/) | Header, footer, product grid, photo viewer and other shared parts |
 | [`src/pages/`](src/pages/) | One component for each page |
-| [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
+| [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours, and the list of the appointments that were sent from this browser |
 | [`src/store/`](src/store/) | Rules of the bag and wishlist, saving them and the visitor's size in the browser, and the one source of products for all shop pages |
 | [`src/hooks/`](src/hooks/), [`src/utils/`](src/utils/) | Scroll effects, page titles, keyboard focus and other helpers |
 | [`src/admin/`](src/admin/) | Admin pages: login, products, discounts, photos, stock, the sale and appointments |
@@ -98,9 +98,12 @@ The website needs the database file for discounts first: its request names the n
 
 A visitor asks for a time at `/book`. The request goes to the database and appears at `/admin/appointments`, where the shop confirms, finishes, cancels or deletes it. The number of people who wait for an answer is in the menu of the admin pages. A customer who asks to move or cancel a confirmed appointment counts too: the shop accepts, or keeps the appointment as it was.
 
-* **A request is not a booking.** The site sends no messages, so the shop calls or writes to the person. Only a confirmed appointment takes its time, and the form then offers that time to nobody else.
+* **A request is not a booking.** The customer sees the status under "Your Appointments" at `/account`. The site sends no messages, so the shop can also call or write to the person. Only a confirmed appointment takes its time, and the form then offers that time to nobody else.
 * Days and times are those of the shop in Mumbai, wherever the visitor is. Requests are possible for the next 90 days within the opening hours.
-* The database checks everything again and limits how many requests can come in. Visitors can send a request, but cannot read any. See [`supabase/README.md`](supabase/README.md#appointments).
+* **Changes:** while the shop has not answered, the customer moves or cancels the request at once. A confirmed appointment keeps its time until the shop accepts the change. The customer can take the question back.
+* **No login.** The browser keeps a long random secret for each request, and the database stores only a hash of it. Whoever has the secret can open this one request, so the list exists only in the browser that sent the request.
+* When the answer to sending gets lost, the second try uses the same secret. The database keeps the request once, and the customer can open it.
+* The database checks everything again and limits how many requests can come in. Visitors can send a request, but cannot read those of others. See [`supabase/README.md`](supabase/README.md#customers-and-their-appointments).
 * Without a database the form saves the request only in the visitor's browser, and says so.
 
 ### Find my size
@@ -129,7 +132,7 @@ A visitor asks for a time at `/book`. The request goes to the database and appea
 | `/search` | Search by name, colour, material, type or department |
 | `/products/:productId` | Photo, price, size and details of one design |
 | `/bag`, `/wishlist` | Saved designs, quantities and totals |
-| `/account` | Demo profile, without a password |
+| `/account` | The customer's own appointments with their status, and a demo profile without a password |
 | `/book` | Appointment form that offers only free times within the opening hours |
 | `/contact` | Contact form and sample contact details |
 | `/about`, `/sustainability`, `/couture-process`, `/careers` | What this demo store is, and what it is not |

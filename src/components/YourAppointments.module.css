@@ -1,0 +1,92 @@
+.section {
+  margin-bottom: clamp(48px, 7vw, 80px);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.section > .titleRow {
+  margin-bottom: 12px;
+}
+
+.section > .titleRow h2 {
+  margin: 0;
+}
+
+.appointment {
+  display: grid;
+  gap: 4px;
+  padding: 20px 0;
+  border-top: 1px solid var(--soft-strong);
+}
+
+.appointment h3 {
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: inherit;
+  text-transform: none;
+}
+
+.status {
+  color: var(--text-muted);
+}
+
+.status[data-status='confirmed'],
+.status[data-status='move-asked'],
+.status[data-status='cancel-asked'] {
+  padding: 0 10px;
+  background: var(--soft-strong);
+  color: var(--black);
+}
+
+.status[data-status='confirmed'] {
+  background: var(--black);
+  color: var(--white);
+}
+
+.text {
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+/* A button without a frame. Its text begins where the text above begins. */
+.quiet {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.quiet:hover {
+  text-decoration-color: currentColor;
+}
+
+.quiet[aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.form {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.form .quiet {
+  justify-self: center;
+}

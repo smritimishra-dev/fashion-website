@@ -6,6 +6,8 @@ import { FormField } from '../components/FormField';
 import { Link } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
 import { NOT_SAVED, useToast } from '../components/Toast';
+import { YourAppointments } from '../components/YourAppointments';
+import { appointmentDesk } from '../data/appointmentDesk';
 import {
   PROFILE_FIELDS,
   type Profile,
@@ -46,8 +48,13 @@ export function AccountPage() {
 
   return (
     <section className="section">
-      <PageIntro title="Your Profile" text="A demo profile for this browser" />
+      <PageIntro
+        title="Your Account"
+        text={appointmentDesk ? 'Your appointments and a demo profile, in this browser' : 'A demo profile for this browser'}
+      />
       <div className={`${styles.panel} ${styles.narrow}`}>
+        {/* They belong to the browser, so they are here with and without a profile. */}
+        {appointmentDesk && <YourAppointments desk={appointmentDesk} />}
         {profile ? (
           <ProfileDetails
             profile={profile}
@@ -74,7 +81,8 @@ function ProfileDetails({ profile, onLogOut }: { profile: Profile; onLogOut: () 
       <div className={styles.links}>
         <Link to="/wishlist">Your Wishlist</Link>
         <Link to="/bag">Shopping Bag</Link>
-        <Link to="/book">Book an Appointment</Link>
+        {/* Otherwise the list of appointments above has this link. */}
+        {!appointmentDesk && <Link to="/book">Book an Appointment</Link>}
       </div>
       <button type="button" className={`button ${styles.submit}`} onClick={onLogOut}>
         Log Out

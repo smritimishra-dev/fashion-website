@@ -112,7 +112,7 @@ const COUTURE_PROCESS: InfoContent = {
       heading: 'Ask for an appointment',
       paragraphs: [
         'The appointment form is for exact measurements, alterations or a design of your own. You choose a service, a day and a time.',
-        'A request is not a booking yet. The appointment is confirmed only when the shop gets in touch with you.',
+        'A request is not a booking yet. After you send one, your account page shows when the shop confirms it.',
       ],
       details: OPENING_HOURS.map(({ days, hours }) => ({ label: days, value: hours })),
     },
@@ -213,8 +213,16 @@ const FAQ: InfoContent = {
     {
       heading: 'Is my appointment booked?',
       paragraphs: [
-        'Not yet. The form sends your request to the people who run this demo store. It is confirmed only when they get in touch with you, so please do not travel before that.',
+        'Not yet. The form sends your request to the people who run this demo store. They can call or write to you, but the site itself sends no messages.',
+        'Open your account page in the same browser to see the answer. Please do not travel before it says “Confirmed”.',
         'If the page says “Request saved in this browser”, it could not be sent and nobody has seen it.',
+      ],
+    },
+    {
+      heading: 'Can I change or cancel my appointment?',
+      paragraphs: [
+        'Yes, if the page said “Request sent”. Open your account page in the same browser on the same device.',
+        'While the shop has not answered, your change counts at once. When the appointment is confirmed, you ask for the change, and the old time stays valid until the shop accepts.',
       ],
     },
     {
@@ -226,7 +234,7 @@ const FAQ: InfoContent = {
       paragraphs: [
         'You can empty the bag and the wishlist on their pages, and delete your size in “Find my size”.',
         'For everything else in your browser, delete the data of this website in its settings.',
-        'An appointment request that was sent is not in your browser. The page “Privacy and cookies” says how to have it deleted.',
+        'An appointment request that was sent is also stored at the shop. The page “Privacy and cookies” says how to have it deleted there.',
       ],
     },
   ],
@@ -234,28 +242,36 @@ const FAQ: InfoContent = {
 };
 
 // Every sentence here describes the code: src/store/, src/forms/, src/data/shopDatabase.ts, src/data/appointments.ts,
-// index.html, src/admin/supabaseSource.ts and supabase/migrations/. It has to be true with and without a database. When one of them saves or loads something else, change the text too.
+// index.html, src/admin/supabaseSource.ts and supabase/migrations/. It has to be true with and without a database.
+// The "secret code" is the secret of a request in src/forms/ownAppointments.ts, its "fingerprint" the hash of it.
+// When one of these files saves or loads something else, change the text too.
 const PRIVACY: InfoContent = {
   intro: 'What this site saves, and where',
   sections: [
     {
       heading: 'In short',
       paragraphs: [
-        'An appointment request can be sent to the people who run this demo store. The form says so before you fill it in. Everything else you enter in the forms of the shop stays in your browser.',
+        'An appointment request, and a change to it, can be sent to the people who run this demo store. The form says so before you fill it in. Everything else you enter in the forms of the shop stays in your browser.',
         'The site sets no cookies of its own. It has no ads, no visitor statistics and no tracking tools.',
       ],
     },
     {
       heading: 'When you ask for an appointment',
       paragraphs: [
-        'When the page says “Request sent”, your request is stored in a database at Supabase, a company that keeps the data of this site. Your browser keeps no copy.',
-        'Only the people who run the shop can read it here, after they log in. They need it to answer you by phone or email.',
+        'When the page says “Request sent”, your request is stored in a database at Supabase, a company that keeps the data of this site.',
+        'The people who run the shop can read it after they log in. They need it to answer you by phone or email.',
+        'Your browser makes a secret code for each request and keeps it. With this code, your account page shows the request and lets you change or cancel it. So anybody who uses this browser can do the same. Your name, email, phone number and notes are not shown there.',
         'Other visitors can see that a confirmed time is taken, but not by whom.',
         'The request stays there until the shop deletes it. To have it deleted, send another request with the same email and ask for it in the notes.',
       ],
       details: [
-        { label: 'What is sent', value: 'Name, email, phone number, service, date, time and your notes' },
-        { label: 'What is added', value: 'When you sent it, and if it is new, confirmed, done or cancelled' },
+        { label: 'What is sent', value: 'Name, email, phone number, service, date, time, your notes and the secret code' },
+        {
+          label: 'What is added',
+          value:
+            'When you sent it, if it is new, confirmed, done or cancelled, the change you ask for, how often you changed the time, and if the shop said no',
+        },
+        { label: 'What is not stored there', value: 'The secret code itself. The database has only a fingerprint of it.' },
       ],
     },
     {
@@ -273,6 +289,11 @@ const PRIVACY: InfoContent = {
         },
         { label: 'Profile', value: 'Name, email and phone number. They stay saved after you log out.' },
         {
+          label: 'Appointment requests that were sent',
+          value:
+            'Service, date, time, the secret code and if the request arrived. It is saved just before sending, so it is also there when the connection fails.',
+        },
+        {
           label: 'Appointment requests that were not sent',
           value:
             'Only when the page said “Request saved in this browser”: name, email, phone number, service, date, time, your notes and when you saved it',
@@ -284,8 +305,10 @@ const PRIVACY: InfoContent = {
       heading: 'How to delete it',
       paragraphs: [
         'You can empty the bag and the wishlist on their pages, and delete your size in “Find my size”.',
-        'Profiles, messages and requests in your browser have no delete button here. To remove them, delete the data of this website in the settings of your browser.',
-        'On a shared computer, the next person can open your saved profile. Please delete the data when you are done.',
+        'You can remove an appointment from the list on your account page when it is over, done, cancelled or no longer at the shop.',
+        'Everything else in your browser has no delete button here. To remove it, delete the data of this website in the settings of your browser.',
+        'After that, you can no longer see or change your appointments here. The shop still has them.',
+        'On a shared computer, the next person can open your saved profile and your appointments. Please delete the data when you are done.',
       ],
     },
     {
@@ -300,7 +323,7 @@ const PRIVACY: InfoContent = {
         {
           label: 'Supabase',
           value:
-            'Can send the products, a sale, what is sold out, photos and the times that are taken. It also stores the appointment requests. Nothing else that you enter in the shop goes there.',
+            'Can send the products, a sale, what is sold out, photos and the times that are taken. It also stores the appointment requests and your changes to them. Nothing else that you enter in the shop goes there.',
         },
       ],
     },
@@ -328,7 +351,7 @@ const TERMS: InfoContent = {
     {
       heading: 'No order and no booking',
       paragraphs: [
-        'A full bag, a click on Checkout or a form does not create an order or a contract. An appointment is agreed only when the shop confirms it to you.',
+        'A full bag, a click on Checkout or a form does not create an order or a contract. An appointment is agreed only when the shop confirms it, and a new time only when the shop accepts it.',
       ],
     },
     {

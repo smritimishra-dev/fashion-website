@@ -82,6 +82,12 @@ test('a known secret is answered before any rule can refuse the request', () => 
   }
 });
 
+test('one appointment can be moved as often as the website and the README say', () => {
+  expect(getFunction('public.change_own_appointment')).toContain('own.move_count >= 5');
+  expect(readFileSync('src/components/YourAppointments.tsx', 'utf8')).toContain('changed this appointment five times');
+  expect(readme).toContain('One appointment can be moved five times.');
+});
+
 test('nobody reads the hash, and a customer gets no name, email, phone or notes', () => {
   const columns = /grant select \(([^)]+)\)/.exec(sql)?.[1] ?? '';
   expect(sql.indexOf('revoke select on public.appointments from authenticated;')).toBeGreaterThan(0);

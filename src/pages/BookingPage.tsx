@@ -22,6 +22,7 @@ import {
   formatTime,
   getServiceLabel,
 } from '../forms/booking';
+import { createSender } from '../forms/ownAppointments';
 import { currentProfile } from '../forms/profile';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useTakenTimes } from '../hooks/useTakenTimes';
@@ -41,6 +42,8 @@ const TRAP_FAILURE = 'Your request was not sent, because a hidden field was fill
 export function BookingPage() {
   usePageTitle('Book an Appointment');
   const [finished, setFinished] = useState<BookingValues | null>(null);
+  /** The secret of the request is saved, so the visitor can follow it on the account page. */
+  const [isKept, setIsKept] = useState(false);
 
   return (
     <section className="section">
@@ -52,7 +55,10 @@ export function BookingPage() {
               {...(appointmentDesk
                 ? {
                     title: 'Request sent',
-                    text: 'This is not a booking yet. Your appointment is confirmed only when the shop gets in touch with you.',
+                    text: isKept
+                      ? 'This is not a booking yet. Look at your appointments to see when the shop confirms it.'
+                      : 'This is not a booking yet. Your browser does not allow storage, so you cannot follow the request here. The shop has to call or write to you.',
+                    link: isKept ? { to: '/account', label: 'See Your Appointments' } : undefined,
                   }
                 : {
                     title: 'Request saved in this browser',
@@ -70,7 +76,13 @@ export function BookingPage() {
               onAgain={() => setFinished(null)}
             />
           ) : appointmentDesk ? (
-            <SendingForm desk={appointmentDesk} onSent={setFinished} />
+            <SendingForm
+              desk={appointmentDesk}
+              onSent={(values, isListed) => {
+                setIsKept(isListed);
+                setFinished(values);
+              }}
+            />
           ) : (
             <SavingForm onSaved={setFinished} />
           )}
@@ -84,7 +96,14 @@ export function BookingPage() {
   );
 }
 
-function SendingForm({ desk, onSent }: { desk: AppointmentDesk; onSent: (values: BookingValues) => void }) {
+interface SendingFormProps {
+  desk: AppointmentDesk;
+  onSent: (values: BookingValues, isKept: boolean) => void;
+}
+
+function SendingForm({ desk, onSent }: SendingFormProps) {
+  // One for as long as the form is open: it remembers a request whose answer got lost.
+  const [sendRequest] = useState(() => createSender(desk));
   const [taken, loadTaken] = useTakenTimes(desk);
   const [isSending, setIsSending] = useState(false);
   // The state above arrives too late for two clicks at the same moment.
@@ -101,9 +120,9 @@ function SendingForm({ desk, onSent }: { desk: AppointmentDesk; onSent: (values:
     isRunning.current = true;
     setIsSending(true);
     setFailure('');
-    const answer = await desk.send(values);
+    const { answer, isKept } = await sendRequest(values);
     if (answer === 'sent') {
-      onSent(values);
+      onSent(values, isKept);
       return;
     }
     if (answer === 'time-taken') loadTaken();
