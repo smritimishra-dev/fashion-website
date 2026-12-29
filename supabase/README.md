@@ -1,6 +1,6 @@
 # Database
 
-PostgreSQL on Supabase: products, stock, photos and who may do what.
+PostgreSQL on Supabase: products, stock, photos, appointment requests and who may do what.
 
 ## Setting up the live project
 
@@ -23,11 +23,15 @@ column `ok`, and every line must say `true`.
 | 7 | Log in at `/admin` as the admin | The list shows 24 products, without the words "Sample mode" at the top |
 | 8 | Log in as the other user | The page says "No admin rights" |
 | 9 | Run `migrations/20261229000100_discount_sale_delete.sql`, see [Discounts, the sale and deleting](#discounts-the-sale-and-deleting) | `checks/5_discount_sale_delete.sql`: 14 lines. The Table Editor shows the empty table `sale` |
+| 10 | Run `migrations/20261230000100_appointments.sql`, see [Appointments](#appointments) | `checks/6_appointments.sql`: 10 lines. The Table Editor shows the empty table `appointments` |
 
 After step 9, check 1 no longer fits: it says `false` for the number of tables and rules, and for "logged-in
 users delete products". Check 5 replaces it.
 
-Steps 2, 3 and 9 work only once. `seed.sql` can run again: it adds what is missing and changes nothing else.
+Run check 5 **before** step 10. After step 10 it says `false` for the number of tables and access rules, because it
+counts all of them. Check 6 looks only at the appointments and fits as long as there is no request yet.
+
+Steps 2, 3, 9 and 10 work only once. `seed.sql` can run again: it adds what is missing and changes nothing else.
 
 ### When something is not right
 
@@ -41,11 +45,11 @@ Steps 2, 3 and 9 work only once. `seed.sql` can run again: it adds what is missi
 
 ## Who may do what
 
-| Who | Products | Sale | Stock | Photos | Admins |
-| --- | --- | --- | --- | --- | --- |
-| Visitor | read shown ones | read while it runs | available: yes or no | open by address | nothing |
-| Logged in, no admin | read shown ones | read while it runs | available: yes or no | open by address | nothing |
-| Admin | read all, add, change, delete hidden ones | read, start, change, end | read, change | list, add, replace, remove | see the own row |
+| Who | Products | Sale | Stock | Photos | Appointments | Admins |
+| --- | --- | --- | --- | --- | --- | --- |
+| Visitor | read shown ones | read while it runs | available: yes or no | open by address | send a request, see taken times | nothing |
+| Logged in, no admin | read shown ones | read while it runs | available: yes or no | open by address | send a request, see taken times | nothing |
+| Admin | read all, add, change, delete hidden ones | read, start, change, end | read, change | list, add, replace, remove | read, change the status, delete | see the own row |
 
 Nobody can change the id of a product through the website, because saved bags and links use it. A product
 is hidden first, and only a hidden one can be deleted.
@@ -91,7 +95,47 @@ notify pgrst, 'reload schema';
 commit;
 ```
 
-Afterwards every line of `checks/1_catalogue.sql` says `true` again.
+Afterwards every line of `checks/1_catalogue.sql` says `true` again, if the appointments are undone too.
+
+## Appointments
+
+`migrations/20261230000100_appointments.sql` also runs inside `begin` and `commit` and changes nothing that is
+already there. It adds the table `appointments` with the requests of the form `/book`: name, email, phone, service, day,
+time, notes, a status (new, confirmed, done, cancelled) and when the request was sent.
+
+These are personal data, so visitors cannot read or write the table. They can only call two functions, which run with
+the rights of their owner:
+
+- `send_appointment_request(...)` checks everything again: lengths, the shape of email and phone, a known service,
+  opening hours, and a time that is ahead in India and at most 90 days away. It allows three open requests for one
+  email and 20 requests in one hour. The answer is one word, for example `sent` or `time-taken`, and never contains
+  data. The same request sent twice is kept once.
+- `get_taken_times()` tells which days and times are confirmed, but not for whom.
+
+Only a **confirmed** appointment takes a time, so nobody can block the calendar with requests. The unique index
+`one_confirmed_appointment_per_time` refuses a second one for the same time, also when two admins click at the same
+moment. Admins cannot change the name, email or phone of a request.
+
+Services, lengths and opening hours are also in `src/forms/booking.ts`. When they change there, the database needs a
+new migration. A test compares the two.
+
+A request stays until an admin deletes it. Nothing is deleted automatically, and the website sends no messages.
+
+**Order:** run this file first, and publish the website that uses it afterwards. Without the table the form says that it
+could not reach the shop.
+
+### Removing the appointments
+
+First publish the earlier website again. Then run this. **It deletes all requests for good.**
+
+```sql
+begin;
+drop function public.send_appointment_request(text, text, text, text, date, time, text);
+drop function public.get_taken_times();
+drop table public.appointments;
+notify pgrst, 'reload schema';
+commit;
+```
 
 ## Departments and sizes
 

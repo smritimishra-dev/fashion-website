@@ -1,4 +1,5 @@
 -- Run after 20261229000100_discount_sale_delete.sql, before anything is changed in the admin.
+-- Run it before 20261230000100_appointments.sql, which adds a table and more access rules.
 -- It only reads. Every "ok" must be true.
 select what, found, expected, found = expected as ok
 from (values
