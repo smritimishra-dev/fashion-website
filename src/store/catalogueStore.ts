@@ -5,8 +5,8 @@ import { type ShopCatalogue, getBuiltInCatalogue } from '../data/shopCatalogue';
 export const LONGEST_WAIT_MS = 2000;
 /** With an older answer, the next page asks the database again. */
 export const FRESH_FOR_MS = 60_000;
-/** Coming back sends more than one event, and nobody changes a price twice in this time. */
-export const SHORTEST_PAUSE_MS = 5000;
+/** Coming back sends more than one event. Short, so that a price just saved in the admin pages is seen. */
+export const SHORTEST_PAUSE_MS = 1000;
 /** Right after a page change nobody has read a price yet, so a quick answer can still be shown. */
 export const NOT_READING_YET_MS = 1000;
 /** How often the bag looks whether the sale is over. */
