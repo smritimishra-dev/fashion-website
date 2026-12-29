@@ -1,8 +1,10 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { DEPARTMENT_NAMES, type Department } from '../data/departments';
 import type { StartPhoto } from '../data/departmentStarts';
 import { type Product, countDesigns } from '../data/products';
+import { useOpening } from '../hooks/useOpening';
 import { prefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { BrandOpening } from './BrandOpening';
 import styles from './DepartmentStart.module.css';
 import { MovingPhotos } from './MovingPhotos';
 import { PictureStart } from './PictureStart';
@@ -14,23 +16,28 @@ interface DepartmentStartProps {
   products: readonly Product[];
 }
 
-/** A department that opens with moving photos, and all its designs below them. */
+/** A department that opens with the symbol and moving photos, and all its designs below them. */
 export function DepartmentStart({ department, photos, products }: DepartmentStartProps) {
+  const phase = useOpening();
+  const [hasOpening] = useState(phase !== 'done');
+  const isCovered = phase === 'covered';
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   function showDesigns() {
     const heading = headingRef.current;
-    heading?.closest('section')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    // The next Tab leads to the first design.
+    // The next Tab leads to the first design. First the focus, because it would stop a smooth scroll.
     heading?.focus({ preventScroll: true });
+    heading?.closest('section')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
   return (
     <>
+      <BrandOpening phase={phase} />
       <PictureStart
         title={DEPARTMENT_NAMES[department]}
-        picture={<MovingPhotos photos={photos} />}
-        isOpening={false}
+        picture={<MovingPhotos photos={photos} isCovered={isCovered} />}
+        isCovered={isCovered}
+        isOpening={hasOpening && !isCovered}
       >
         <button type="button" className="button button-light" onClick={showDesigns}>
           Explore the designs

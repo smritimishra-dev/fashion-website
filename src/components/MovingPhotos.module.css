@@ -3,6 +3,11 @@
   isolation: isolate;
   height: 100%;
   background: var(--black);
+  transition: transform 1400ms var(--ease);
+}
+
+.photos[data-covered='true'] {
+  transform: scale(1.12);
 }
 
 /* A little larger than the screen, so a thin border at the edge of a photo stays outside. */
