@@ -26,6 +26,7 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 * A quiet couture look: black, white and off-white, thin capitals, and a clear header over a full-screen film.
 * Accessories opens like Home: the HR symbol draws itself, grows and gives way to full-screen moving photos of the bags. All designs follow below. The photos come from the database. Which ones are used, and the part that stays in view, is a short list per department in [`departmentStarts.ts`](src/data/departmentStarts.ts), so Jewellery can get the same later.
 * The product page shows the whole outfit and the bag button without scrolling, on phones, tablets and computers. A click opens the photo large.
+* A reduced piece shows its old price struck through, the new price and a quiet "20% off". While a sale runs, one slim line under the menu names it and leads to all reduced pieces. See [Discounts and the sale](#discounts-and-the-sale).
 * "Find my size" on the couture pages suggests a size from height and weight or from exact measurements, and shows how every size sits. See [Find my size](#find-my-size).
 * Motion uses only CSS and browser features, such as View Transitions: a photo in the grid grows into the photo of the product page. Visitors who prefer reduced motion see the pages without it.
 
@@ -35,6 +36,7 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | :--- | :--- |
 | [`src/data/products.ts`](src/data/products.ts) | The 24 built-in designs, and the rules for lists, sizes and search |
 | [`src/data/shopDatabase.ts`](src/data/shopDatabase.ts), [`shopCatalogue.ts`](src/data/shopCatalogue.ts) | Read products and availability from the database and check every row |
+| [`src/data/offers.ts`](src/data/offers.ts), [`indianTime.ts`](src/data/indianTime.ts) | The one rule for reduced prices, and the start and end of a sale in Indian time |
 | [`src/data/sizeFinder.ts`](src/data/sizeFinder.ts), [`units.ts`](src/data/units.ts) | The sample size chart, the rule that suggests a size, and the change between units |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/data/departments.ts`](src/data/departments.ts) | The three departments: Couture, Jewellery, Accessories |
@@ -44,11 +46,11 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
 | [`src/store/`](src/store/) | Rules of the bag and wishlist, saving them and the visitor's size in the browser, and the one source of products for all shop pages |
 | [`src/hooks/`](src/hooks/), [`src/utils/`](src/utils/) | Scroll effects, page titles, keyboard focus and other helpers |
-| [`src/admin/`](src/admin/) | Admin pages: login, products, photos and stock |
+| [`src/admin/`](src/admin/) | Admin pages: login, products, discounts, photos, stock and the sale |
 | [`supabase/`](supabase/) | Database tables, access rules and first data |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos and video |
-| [`tests/`](tests/) | Tests for the catalogue, the size rule, the answers of the database, the old links, the bag, the wishlist, the forms, the footer pages and the admin pages |
+| [`tests/`](tests/) | Tests for the catalogue, the price rule, the size rule, the answers of the database, the old links, the bag, the wishlist, the forms, the footer pages and the admin pages |
 
 ### Run it on your computer
 
@@ -71,12 +73,25 @@ The database is optional. Without `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISH
 
 ### Where the products come from
 
-The shop asks the database for products and for what is sold out. It uses plain `fetch`, so visitors do not download the database library of the admin pages.
+The shop asks the database for products, for what is sold out and for a running sale. It uses plain `fetch`, so visitors do not download the database library of the admin pages.
 
 * The first page waits up to two seconds. If there is no answer by then, or the request fails, the shop shows its built-in designs.
-* A late answer is used on the next page, so prices do not change while someone reads. Only the bag uses it at once, because its total has to be right.
+* It asks again in the background when the page changes and the last answer is older than a minute, and when a visitor comes back to the tab.
+* A late answer is used on the next page, so prices do not change while someone reads. Only an answer within a second after the page change is shown at once. The bag uses every answer at once, because its total has to be right.
+* A sale that is over goes with the next page, and in the bag at its time, even if the database does not answer.
 * Once the database has answered, a hidden design is gone from every list, the bag and the wishlist. It stays saved in the browser and comes back when the design does.
 * "Sold out" appears only where the database says so. A size that nobody has counted is shown as normal.
+
+### Discounts and the sale
+
+A product can have its own discount, and one sale at a time can run for all or some departments. Both are whole percents from 1 to 90 and are set in the admin pages.
+
+* The bigger of the two percents counts. They are never added.
+* The new price is rounded to whole rupees, half a rupee up. 20% off ₹6,995 is ₹5,596.
+* The first price stays in the database, so ending a sale brings it back.
+* Shop, bag and admin pages all use `getOffer()` in [`offers.ts`](src/data/offers.ts).
+
+The website needs the database file for discounts first: its request names the new column, and without it the shop shows only its built-in designs. The order of the steps is in [`supabase/README.md`](supabase/README.md).
 
 ### Find my size
 
@@ -100,6 +115,7 @@ The shop asks the database for products and for what is sold out. It uses plain 
 | `/jewellery` | Pieces in one size. There are none yet |
 | `/new-in` | New arrivals |
 | `/signature` | Four signature designs |
+| `/sale` | All reduced pieces. The line under the menu leads here while a sale runs |
 | `/search` | Search by name, colour, material, type or department |
 | `/products/:productId` | Photo, price, size and details of one design |
 | `/bag`, `/wishlist` | Saved designs, quantities and totals |
@@ -109,7 +125,7 @@ The shop asks the database for products and for what is sold out. It uses plain 
 | `/about`, `/sustainability`, `/couture-process`, `/careers` | What this demo store is, and what it is not |
 | `/shipping`, `/faq`, `/stockists` | Help: orders, sizes, the bag and saved data |
 | `/privacy`, `/payments`, `/terms` | What the browser saves, prices and plain terms for the demo |
-| `/admin` | Admin pages for products and stock, not linked in the shop |
+| `/admin` | Admin pages for products, stock and the sale, not linked in the shop |
 
 **In progress:**
 * A real size chart from the shop, for "Find my size".

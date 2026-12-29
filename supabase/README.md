@@ -129,12 +129,13 @@ returns only these three columns.
 
 ## How the shop reads
 
-The shop pages read `products` and call `get_availability()` with the publishable key, as any visitor could.
-They check each row and leave out a broken one. If the availability does not come, nothing counts as sold
-out. If the products do not come, the shop shows its built-in designs, for example while a free project is
-paused.
+The shop pages read `products` and `sale` and call `get_availability()` with the publishable key, as any
+visitor could. They check each row and leave out a broken one. If the availability does not come, nothing
+counts as sold out. If the sale does not come, the normal prices are shown. If the products do not come, the
+shop shows its built-in designs, for example while a free project is paused.
 
-A change in the admin pages is seen in the shop after a reload.
+A change in the admin pages is seen in the shop after a reload. A visitor who is already there sees it when
+they come back to the tab, or at the latest with the next page after a minute.
 
 ## Why nobody can sign up
 
