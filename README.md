@@ -12,7 +12,7 @@ This repository combines the front-end web application with a comprehensive **Da
 
 **Live site:** [house-of-rekha.vercel.app](https://house-of-rekha.vercel.app). It still shows the earlier HTML version; the React version in this branch is not published yet.
 
-It is a demo store. The bag, wishlist, profile, booking and contact forms work, but they save only in the visitor's own browser. No order, payment or message is sent.
+It is a demo store. The bag, wishlist, profile and contact form work, but they save only in the visitor's own browser. No order or payment is taken. Only an appointment request really goes to the shop, see [Appointments](#appointments).
 
 ### Tech stack
 * React 19 and TypeScript in strict mode
@@ -36,7 +36,8 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | :--- | :--- |
 | [`src/data/products.ts`](src/data/products.ts) | The 24 built-in designs, and the rules for lists, sizes and search |
 | [`src/data/shopDatabase.ts`](src/data/shopDatabase.ts), [`shopCatalogue.ts`](src/data/shopCatalogue.ts) | Read products and availability from the database and check every row |
-| [`src/data/offers.ts`](src/data/offers.ts), [`indianTime.ts`](src/data/indianTime.ts) | The one rule for reduced prices, and the start and end of a sale in Indian time |
+| [`src/data/offers.ts`](src/data/offers.ts), [`indianTime.ts`](src/data/indianTime.ts) | The one rule for reduced prices, and Indian time for sales and appointments |
+| [`src/data/appointments.ts`](src/data/appointments.ts) | Sends an appointment request and asks which times are taken |
 | [`src/data/sizeFinder.ts`](src/data/sizeFinder.ts), [`units.ts`](src/data/units.ts) | The sample size chart, the rule that suggests a size, and the change between units |
 | [`src/data/legacyPaths.ts`](src/data/legacyPaths.ts) | Maps addresses of the old site to the new pages |
 | [`src/data/departments.ts`](src/data/departments.ts) | The three departments: Couture, Jewellery, Accessories |
@@ -46,11 +47,11 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 | [`src/forms/`](src/forms/) | Rules of the booking, contact and profile forms, such as opening hours |
 | [`src/store/`](src/store/) | Rules of the bag and wishlist, saving them and the visitor's size in the browser, and the one source of products for all shop pages |
 | [`src/hooks/`](src/hooks/), [`src/utils/`](src/utils/) | Scroll effects, page titles, keyboard focus and other helpers |
-| [`src/admin/`](src/admin/) | Admin pages: login, products, discounts, photos, stock and the sale |
+| [`src/admin/`](src/admin/) | Admin pages: login, products, discounts, photos, stock, the sale and appointments |
 | [`supabase/`](supabase/) | Database tables, access rules and first data |
 | [`src/router.tsx`](src/router.tsx) | List of all page addresses |
 | [`public/`](public/) | Photos and video |
-| [`tests/`](tests/) | Tests for the catalogue, the price rule, the size rule, the answers of the database, the old links, the bag, the wishlist, the forms, the footer pages and the admin pages |
+| [`tests/`](tests/) | Tests for the catalogue, the price rule, the size rule, the answers of the database, the old links, the bag, the wishlist, the forms, appointments in Indian time, the footer pages and the admin pages |
 
 ### Run it on your computer
 
@@ -93,6 +94,15 @@ A product can have its own discount, and one sale at a time can run for all or s
 
 The website needs the database file for discounts first: its request names the new column, and without it the shop shows only its built-in designs. The order of the steps is in [`supabase/README.md`](supabase/README.md).
 
+### Appointments
+
+A visitor asks for a time at `/book`. The request goes to the database and appears at `/admin/appointments`, where the shop confirms, finishes, cancels or deletes it. The number of new requests is in the menu of the admin pages.
+
+* **A request is not a booking.** The site sends no messages, so the shop calls or writes to the person. Only a confirmed appointment takes its time, and the form then offers that time to nobody else.
+* Days and times are those of the shop in Mumbai, wherever the visitor is. Requests are possible for the next 90 days within the opening hours.
+* The database checks everything again and limits how many requests can come in. Visitors can send a request, but cannot read any. See [`supabase/README.md`](supabase/README.md#appointments).
+* Without a database the form saves the request only in the visitor's browser, and says so.
+
 ### Find my size
 
 **The size chart is a sample.** The shop has not given its own chart yet, so the numbers in `src/data/sizeFinder.ts` are invented to be plausible. The panel calls its answer an estimate and offers an appointment for exact measurements.
@@ -120,17 +130,18 @@ The website needs the database file for discounts first: its request names the n
 | `/products/:productId` | Photo, price, size and details of one design |
 | `/bag`, `/wishlist` | Saved designs, quantities and totals |
 | `/account` | Demo profile, without a password |
-| `/book` | Appointment form that offers only times within the opening hours |
+| `/book` | Appointment form that offers only free times within the opening hours |
 | `/contact` | Contact form and sample contact details |
 | `/about`, `/sustainability`, `/couture-process`, `/careers` | What this demo store is, and what it is not |
 | `/shipping`, `/faq`, `/stockists` | Help: orders, sizes, the bag and saved data |
-| `/privacy`, `/payments`, `/terms` | What the browser saves, prices and plain terms for the demo |
-| `/admin` | Admin pages for products, stock and the sale, not linked in the shop |
+| `/privacy`, `/payments`, `/terms` | What is saved and sent, prices and plain terms for the demo |
+| `/admin` | Admin pages for products, stock, the sale and appointments, not linked in the shop |
 
 **In progress:**
 * A real size chart from the shop, for "Find my size".
 * Real stock numbers. The first stock in the database is marked as sample data, so nothing is shown as sold out because of it.
 * Publishing the version that reads the database. The build needs the two `VITE_SUPABASE_` values for it.
+* A real email address of the shop. Until then, somebody who wants a request deleted has to send another one.
 * The footer pages describe the demo store. A real store needs its own privacy policy, terms, and rules for delivery and returns.
 
 ---

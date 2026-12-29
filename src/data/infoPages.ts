@@ -38,20 +38,20 @@ const ABOUT: InfoContent = {
       heading: 'The store',
       paragraphs: [
         'House of Rekha shows how a small couture shop can look and work online. It is a portfolio project, not a running business.',
-        'You can look through the designs, find your size, fill a bag and write an appointment request.',
+        'You can look through the designs, find your size, fill a bag and ask for an appointment.',
       ],
     },
     {
       heading: 'What works',
       paragraphs: [
         'The search, the size panel, the bag, the wishlist and the forms all work. Please try them.',
-        'What you save stays in your own browser.',
+        'What you save stays in your own browser. Only an appointment request can go to the people who run the shop.',
       ],
     },
     {
       heading: 'What is not real',
       paragraphs: [
-        'Nothing is sold here. No order, payment or message is sent.',
+        'Nothing is sold here. No order or payment is taken, and the contact form sends nothing.',
         'The address, the phone number and the email on the Contact page are samples.',
       ],
     },
@@ -112,7 +112,7 @@ const COUTURE_PROCESS: InfoContent = {
       heading: 'Ask for an appointment',
       paragraphs: [
         'The appointment form is for exact measurements, alterations or a design of your own. You choose a service, a day and a time.',
-        'In this demo the request stays in your browser. No appointment is booked.',
+        'A request is not a booking yet. The appointment is confirmed only when the shop gets in touch with you.',
       ],
       details: OPENING_HOURS.map(({ days, hours }) => ({ label: days, value: hours })),
     },
@@ -167,7 +167,7 @@ const PAYMENTS: InfoContent = {
     },
     {
       heading: 'Appointments',
-      paragraphs: ['The appointment form is free to use. It saves your request only in your browser.'],
+      paragraphs: ['Asking for an appointment costs nothing. The form does not ask how you want to pay.'],
     },
   ],
   next: [{ path: '/shipping', label: 'Shipping' }, { path: '/terms', label: 'Terms and conditions' }],
@@ -212,33 +212,50 @@ const FAQ: InfoContent = {
     },
     {
       heading: 'Is my appointment booked?',
-      paragraphs: ['No. The form saves your request in your browser and sends it to nobody. Please do not travel for it.'],
+      paragraphs: [
+        'Not yet. The form sends your request to the people who run this demo store. It is confirmed only when they get in touch with you, so please do not travel before that.',
+        'If the page says “Request saved in this browser”, it could not be sent and nobody has seen it.',
+      ],
     },
     {
       heading: 'Will somebody answer my message?',
-      paragraphs: ['No. The contact form works in the same way. Your message is saved in your browser and is not sent.'],
+      paragraphs: ['No. The contact form saves your message only in your browser. It is not sent.'],
     },
     {
       heading: 'How do I delete what I saved?',
       paragraphs: [
         'You can empty the bag and the wishlist on their pages, and delete your size in “Find my size”.',
-        'For everything else, delete the data of this website in the settings of your browser.',
+        'For everything else in your browser, delete the data of this website in its settings.',
+        'An appointment request that was sent is not in your browser. The page “Privacy and cookies” says how to have it deleted.',
       ],
     },
   ],
   next: [{ path: '/privacy', label: 'Privacy and cookies' }, CONTACT],
 };
 
-// Every sentence here describes the code: src/store/, src/forms/, src/data/shopDatabase.ts, index.html
-// and src/admin/supabaseSource.ts. When one of them saves or loads something else, change the text too.
+// Every sentence here describes the code: src/store/, src/forms/, src/data/shopDatabase.ts, src/data/appointments.ts,
+// index.html, src/admin/supabaseSource.ts and supabase/migrations/. It has to be true with and without a database. When one of them saves or loads something else, change the text too.
 const PRIVACY: InfoContent = {
   intro: 'What this site saves, and where',
   sections: [
     {
       heading: 'In short',
       paragraphs: [
-        'What you enter in the forms of the shop stays in your browser. It is not sent to us or to anyone else.',
+        'An appointment request can be sent to the people who run this demo store. The form says so before you fill it in. Everything else you enter in the forms of the shop stays in your browser.',
         'The site sets no cookies of its own. It has no ads, no visitor statistics and no tracking tools.',
+      ],
+    },
+    {
+      heading: 'When you ask for an appointment',
+      paragraphs: [
+        'When the page says “Request sent”, your request is stored in a database at Supabase, a company that keeps the data of this site. Your browser keeps no copy.',
+        'Only the people who run the shop can read it here, after they log in. They need it to answer you by phone or email.',
+        'Other visitors can see that a confirmed time is taken, but not by whom.',
+        'The request stays there until the shop deletes it. To have it deleted, send another request with the same email and ask for it in the notes.',
+      ],
+      details: [
+        { label: 'What is sent', value: 'Name, email, phone number, service, date, time and your notes' },
+        { label: 'What is added', value: 'When you sent it, and if it is new, confirmed, done or cancelled' },
       ],
     },
     {
@@ -256,8 +273,9 @@ const PRIVACY: InfoContent = {
         },
         { label: 'Profile', value: 'Name, email and phone number. They stay saved after you log out.' },
         {
-          label: 'Appointment requests',
-          value: 'Name, email, phone number, service, date, time, your notes and when you saved the request',
+          label: 'Appointment requests that were not sent',
+          value:
+            'Only when the page said “Request saved in this browser”: name, email, phone number, service, date, time, your notes and when you saved it',
         },
         { label: 'Contact messages', value: 'Name, email, subject, message and when you saved the message' },
       ],
@@ -266,7 +284,7 @@ const PRIVACY: InfoContent = {
       heading: 'How to delete it',
       paragraphs: [
         'You can empty the bag and the wishlist on their pages, and delete your size in “Find my size”.',
-        'Profiles, requests and messages have no delete button here. To remove them, delete the data of this website in the settings of your browser.',
+        'Profiles, messages and requests in your browser have no delete button here. To remove them, delete the data of this website in the settings of your browser.',
         'On a shared computer, the next person can open your saved profile. Please delete the data when you are done.',
       ],
     },
@@ -282,7 +300,7 @@ const PRIVACY: InfoContent = {
         {
           label: 'Supabase',
           value:
-            'Can send the products, what is sold out, and photos. The request contains nothing that you entered.',
+            'Can send the products, a sale, what is sold out, photos and the times that are taken. It also stores the appointment requests. Nothing else that you enter in the shop goes there.',
         },
       ],
     },
@@ -310,7 +328,7 @@ const TERMS: InfoContent = {
     {
       heading: 'No order and no booking',
       paragraphs: [
-        'A full bag, a click on Checkout or a saved form does not create an order, an appointment or a contract.',
+        'A full bag, a click on Checkout or a form does not create an order or a contract. An appointment is agreed only when the shop confirms it to you.',
       ],
     },
     {
@@ -346,7 +364,7 @@ const CAREERS: InfoContent = {
     },
     {
       heading: 'While you are here',
-      paragraphs: ['You can read what this store is, or try the appointment form.'],
+      paragraphs: ['You can read what this store is, or ask for an appointment.'],
     },
   ],
   next: [{ path: '/about', label: 'About us' }, BOOKING],

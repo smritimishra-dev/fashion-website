@@ -10,6 +10,10 @@ interface CheckedFormProps<Field extends string> {
   /** Returns false when the browser could not save. */
   onSave: (values: FormValues<Field>) => boolean;
   submitLabel: string;
+  /** For saving that takes time: until it is over, the form cannot be sent again. */
+  isBusy?: boolean;
+  /** Why the last try did not work, when it was not the storage of the browser. */
+  failure?: string;
   children: (errors: FormErrors<Field>) => ReactNode;
 }
 
@@ -26,14 +30,18 @@ export function CheckedForm<Field extends string>({
   check,
   onSave,
   submitLabel,
+  isBusy = false,
+  failure = '',
   children,
 }: CheckedFormProps<Field>) {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FormErrors<Field>>({});
   const [isSaveFailed, setIsSaveFailed] = useState(false);
+  const hasErrors = Object.keys(errors).length > 0;
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isBusy) return;
     const form = event.currentTarget;
     const values = readValues(form, fields);
     const newErrors = check(values);
@@ -53,7 +61,7 @@ export function CheckedForm<Field extends string>({
 
   // Messages go away while the customer corrects them. New ones appear only on submit.
   function updateErrors() {
-    if (!formRef.current || Object.keys(errors).length === 0) return;
+    if (!formRef.current || !hasErrors) return;
     const newErrors = check(readValues(formRef.current, fields));
     const remaining = fields.filter((field) => errors[field] && newErrors[field]);
     setErrors(Object.fromEntries(remaining.map((field) => [field, newErrors[field]])) as FormErrors<Field>);
@@ -63,11 +71,14 @@ export function CheckedForm<Field extends string>({
     // The browser's own messages are off, because every field shows its own message.
     <form ref={formRef} className={styles.form} noValidate onSubmit={submit} onChange={updateErrors}>
       {children(errors)}
-      <button type="submit" className={`button ${styles.submit}`}>
+      {/* Not "disabled", because then the button would lose the keyboard focus. */}
+      <button type="submit" className={`button ${styles.submit}`} aria-disabled={isBusy}>
         {submitLabel}
       </button>
       <p role="alert" className={styles.error}>
         {isSaveFailed && 'This could not be saved, because your browser does not allow storage.'}
+        {/* The message of a field comes first. This one is from the try before. */}
+        {!hasErrors && failure}
       </p>
     </form>
   );

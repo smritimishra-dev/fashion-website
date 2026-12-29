@@ -70,6 +70,9 @@ describe('privacy', () => {
       'users',
     ]);
     expect(BOOKING_FIELDS).toEqual(['name', 'email', 'phone', 'service', 'date', 'time', 'notes']);
+    const texts = getTexts(INFO_CONTENT['/privacy']);
+    const whatIsSent = texts[texts.indexOf('What is sent') + 1];
+    for (const field of BOOKING_FIELDS) expect(whatIsSent?.toLowerCase()).toContain(field);
     expect(CONTACT_FIELDS).toEqual(['name', 'email', 'subject', 'message']);
     expect(PROFILE_FIELDS).toEqual(['name', 'email', 'phone']);
   });
