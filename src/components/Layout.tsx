@@ -4,6 +4,7 @@ import { getPathForLegacyUrl } from '../data/legacyPaths';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { catalogueStore, useCatalogue } from '../store/useCatalogue';
 import { catchEarlyClicks } from '../utils/catchEarlyClicks';
+import { onReturn } from '../utils/onReturn';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ToastProvider } from './Toast';
@@ -25,19 +26,6 @@ function forgetScrollPositionsOnNewVisit(): void {
 
 forgetScrollPositionsOnNewVisit();
 
-/** From another tab, another window or a locked phone. */
-function askAgainOnReturn(): () => void {
-  const comeBack = () => {
-    if (document.visibilityState === 'visible') catalogueStore.comeBack();
-  };
-  document.addEventListener('visibilitychange', comeBack);
-  window.addEventListener('focus', comeBack);
-  return () => {
-    document.removeEventListener('visibilitychange', comeBack);
-    window.removeEventListener('focus', comeBack);
-  };
-}
-
 export function Layout() {
   const { pathname, search } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
@@ -45,7 +33,7 @@ export function Layout() {
   const isReady = useCatalogue() !== null;
   // Before the new page is painted.
   useLayoutEffect(catalogueStore.openPage, [pathname]);
-  useEffect(askAgainOnReturn, []);
+  useEffect(() => onReturn(catalogueStore.comeBack), []);
   useScrollReveal(mainRef, pathname, isReady);
   useEffect(catchEarlyClicks, []);
 

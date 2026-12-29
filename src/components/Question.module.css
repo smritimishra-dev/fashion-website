@@ -1,0 +1,37 @@
+.question {
+  width: min(480px, calc(100vw - 32px));
+  padding: clamp(24px, 5vw, 36px);
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+}
+
+.question::backdrop {
+  background: rgb(26 23 22 / 40%);
+}
+
+.question h2 {
+  font-size: var(--text-large);
+  overflow-wrap: anywhere;
+}
+
+.question p {
+  margin-top: 12px;
+}
+
+.question div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.yes {
+  background: transparent;
+  color: var(--black);
+}
+
+.yes:hover {
+  background: var(--black);
+  color: var(--white);
+}

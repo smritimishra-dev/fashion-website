@@ -13,6 +13,7 @@ import {
 export const BOOKING_FIELDS = ['name', 'email', 'phone', 'service', 'date', 'time', 'notes'] as const;
 export type BookingField = (typeof BOOKING_FIELDS)[number];
 export type BookingValues = FormValues<BookingField>;
+export type TimeValues = Pick<BookingValues, 'date' | 'time'>;
 
 export const SERVICES = [
   { value: 'consultation', label: 'Fashion Consultation' },
@@ -44,9 +45,13 @@ export function getLastDay(now: Date): string {
   return getIndianDay(new Date(now.getTime() + MAX_DAYS_AHEAD * DAY));
 }
 
-/** The moment an appointment ends. Day and time are always those of the shop in Mumbai. */
+/** The moment an appointment begins. Day and time are always those of the shop in Mumbai. */
+export function getStart(date: string, time: string): number {
+  return readIndianInput(`${date}T${time}`) ?? NaN;
+}
+
 export function getEnd(date: string, time: string): number {
-  return (readIndianInput(`${date}T${time}`) ?? NaN) + HOUR;
+  return getStart(date, time) + HOUR;
 }
 
 /** The times of a day that are still ahead. Empty when the day is over, too far away or not valid. */
@@ -94,21 +99,29 @@ function checkDate(date: string, freeTimes: readonly string[], now: Date): strin
   return freeTimes.length > 0 ? undefined : 'No times are left on this day. Choose another date.';
 }
 
+export function checkTime({ date, time }: TimeValues, now: Date, taken: TakenTimes): FormErrors<'date' | 'time'> {
+  const freeTimes = getTimes(date, now).filter((free) => !taken.has(toTakenTime(date, free)));
+  const dateError = checkDate(date, freeTimes, now);
+  return collectErrors<'date' | 'time'>({
+    date: dateError,
+    // Without a valid date there are no times yet, so one message is enough.
+    time: dateError || freeTimes.includes(time) ? undefined : 'Choose a time.',
+  });
+}
+
 export function checkBooking(
   values: BookingValues,
   now: Date,
   taken: TakenTimes = NOTHING_TAKEN,
 ): FormErrors<BookingField> {
-  const freeTimes = getTimes(values.date, now).filter((time) => !taken.has(toTakenTime(values.date, time)));
-  const dateError = checkDate(values.date, freeTimes, now);
+  const { date, time } = checkTime(values, now, taken);
   return collectErrors<BookingField>({
     name: checkText(values.name, 'Enter your name.') ?? checkLength(values.name, MAX_LENGTHS.name),
     email: checkEmail(values.email) ?? checkLength(values.email, MAX_LENGTHS.email),
     phone: checkPhone(values.phone) ?? checkLength(values.phone, MAX_LENGTHS.phone),
     service: getServiceLabel(values.service) ? undefined : 'Choose a service.',
-    date: dateError,
-    // Without a valid date there are no times yet, so one message is enough.
-    time: dateError || freeTimes.includes(values.time) ? undefined : 'Choose a time.',
+    date,
+    time,
     notes: checkLength(values.notes, MAX_LENGTHS.notes),
   });
 }

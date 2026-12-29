@@ -1,12 +1,14 @@
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { CheckedForm } from '../components/CheckedForm';
+import { DateAndTimeFields } from '../components/DateAndTimeFields';
 import { DetailList } from '../components/DetailList';
 import styles from '../components/Form.module.css';
 import { FormField } from '../components/FormField';
 import { Link } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
 import { SavedNotice } from '../components/SavedNotice';
-import { type AppointmentDesk, type RequestAnswer, connectAppointments } from '../data/appointments';
+import { appointmentDesk } from '../data/appointmentDesk';
+import type { AppointmentDesk, RequestAnswer } from '../data/appointments';
 import { OPENING_HOURS } from '../data/shop';
 import {
   BOOKING_FIELDS,
@@ -18,20 +20,11 @@ import {
   checkBooking,
   formatDate,
   formatTime,
-  getIndianDay,
-  getLastDay,
   getServiceLabel,
-  getTimes,
-  toTakenTime,
 } from '../forms/booking';
 import { currentProfile } from '../forms/profile';
 import { usePageTitle } from '../hooks/usePageTitle';
-
-const url: string | undefined = import.meta.env.VITE_SUPABASE_URL;
-const publishableKey: string | undefined = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-
-/** Null when no database is connected. Then a request can only be saved in the browser. */
-const appointmentDesk = url && publishableKey ? connectAppointments(url, publishableKey) : null;
+import { useTakenTimes } from '../hooks/useTakenTimes';
 
 /** What to do when the request was not accepted. Everything typed is still in the form. */
 const REFUSALS: Readonly<Record<Exclude<RequestAnswer, 'sent'>, string>> = {
@@ -92,18 +85,12 @@ export function BookingPage() {
 }
 
 function SendingForm({ desk, onSent }: { desk: AppointmentDesk; onSent: (values: BookingValues) => void }) {
-  const [taken, setTaken] = useState(NOTHING_TAKEN);
+  const [taken, loadTaken] = useTakenTimes(desk);
   const [isSending, setIsSending] = useState(false);
   // The state above arrives too late for two clicks at the same moment.
   const isRunning = useRef(false);
   const [failure, setFailure] = useState('');
   const trapRef = useRef<HTMLInputElement>(null);
-
-  // Without an answer all times stay open. The database checks the time again anyway.
-  const loadTaken = useCallback(() => {
-    desk.getTakenTimes().then(setTaken, () => undefined);
-  }, [desk]);
-  useEffect(loadTaken, [loadTaken]);
 
   async function send(values: BookingValues): Promise<void> {
     if (isRunning.current) return;
@@ -177,10 +164,7 @@ interface BookingFormProps {
 }
 
 function BookingForm({ taken = NOTHING_TAKEN, children, ...form }: BookingFormProps) {
-  const [date, setDate] = useState('');
   const profile = currentProfile.get();
-  const now = new Date();
-  const times = getTimes(date, now);
 
   return (
     <CheckedForm
@@ -213,37 +197,7 @@ function BookingForm({ taken = NOTHING_TAKEN, children, ...form }: BookingFormPr
               </select>
             )}
           </FormField>
-          <div className={styles.pair}>
-            <FormField name="date" label="Date" error={errors.date}>
-              {(control) => (
-                <input
-                  {...control}
-                  type="date"
-                  min={getIndianDay(now)}
-                  max={getLastDay(now)}
-                  value={date}
-                  onChange={(event) => setDate(event.target.value)}
-                />
-              )}
-            </FormField>
-            <FormField name="time" label="Time in Mumbai" error={errors.time}>
-              {(control) => (
-                // The times depend on the day, so another day starts a new choice.
-                <select {...control} key={date} defaultValue="" disabled={times.length === 0}>
-                  <option value="">{times.length > 0 ? 'Choose a time' : 'Choose a date first'}</option>
-                  {times.map((time) => {
-                    const isTaken = taken.has(toTakenTime(date, time));
-                    return (
-                      <option key={time} value={time} disabled={isTaken}>
-                        {formatTime(time)}
-                        {isTaken && ' (taken)'}
-                      </option>
-                    );
-                  })}
-                </select>
-              )}
-            </FormField>
-          </div>
+          <DateAndTimeFields errors={errors} taken={taken} />
           <FormField name="notes" label="Notes (optional)" error={errors.notes}>
             {(control) => <textarea {...control} rows={4} />}
           </FormField>

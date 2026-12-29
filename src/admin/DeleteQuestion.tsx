@@ -1,4 +1,5 @@
-import { type ReactNode, useId, useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
+import { Question } from '../components/Question';
 import styles from './admin.module.css';
 import { useSubmit } from './useSubmit';
 
@@ -17,7 +18,6 @@ interface DeleteQuestionProps {
 /** The only step in the admin that cannot be undone, so it asks first and says the name. */
 export function DeleteQuestion({ what, label, className, children, onDelete }: DeleteQuestionProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleId = useId();
   const { submit, isSaving, failure } = useSubmit();
 
   return (
@@ -31,22 +31,18 @@ export function DeleteQuestion({ what, label, className, children, onDelete }: D
       >
         {label}
       </button>
-      <dialog ref={dialogRef} className={styles.question} aria-labelledby={titleId}>
-        <h2 id={titleId}>Delete {what} for good?</h2>
+      <Question
+        dialogRef={dialogRef}
+        title={`Delete ${what} for good?`}
+        noLabel="Keep It"
+        yesLabel={isSaving ? 'Deleting…' : 'Delete for Good'}
+        onYes={() => void submit(onDelete)}
+      >
         <p>{children} This cannot be undone.</p>
         <p role="alert" className={styles.failure}>
           {failure}
         </p>
-        <div>
-          {/* First, so it has the focus and Enter does no harm. */}
-          <button type="button" className="button" onClick={() => dialogRef.current?.close()}>
-            Keep It
-          </button>
-          <button type="button" className={`button ${styles.second}`} onClick={() => void submit(onDelete)}>
-            {isSaving ? 'Deleting…' : 'Delete for Good'}
-          </button>
-        </div>
-      </dialog>
+      </Question>
     </>
   );
 }
