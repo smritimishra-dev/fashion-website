@@ -29,6 +29,10 @@
   color: var(--text-muted);
 }
 
+.note a {
+  color: var(--black);
+}
+
 .form,
 .pair {
   display: grid;
