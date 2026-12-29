@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { HomeFilm } from '../components/HomeFilm';
 import { Link } from '../components/Link';
+import { PictureStart } from '../components/PictureStart';
 import { ProductGrid } from '../components/ProductGrid';
 import { ProductPhoto } from '../components/ProductPhoto';
 import {
@@ -46,15 +47,11 @@ export function HomePage() {
 
   return (
     <>
-      <section className={styles.start} aria-labelledby="home-title">
-        <HomeFilm />
-        <div className={styles.message} data-opening={isOpening}>
-          <h1 id="home-title">Dressed for the celebration</h1>
-          <Link to="/couture" className="button button-light">
-            View couture
-          </Link>
-        </div>
-      </section>
+      <PictureStart title="Dressed for the celebration" picture={<HomeFilm />} isOpening={isOpening}>
+        <Link to="/couture" className="button button-light">
+          View couture
+        </Link>
+      </PictureStart>
 
       <nav className={styles.types} aria-label="Couture by type">
         {TYPE_PHOTOS.map(({ type, productId }) => {

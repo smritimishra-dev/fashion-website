@@ -1,0 +1,31 @@
+.picture {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Darker edges keep the white header and title readable on every picture. */
+.picture::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(0 0 0 / 64%), rgb(0 0 0 / 55%) var(--header-height), transparent 280px),
+    linear-gradient(to top, rgb(0 0 0 / 65%), rgb(0 0 0 / 50%) 200px, transparent 360px);
+  content: '';
+  pointer-events: none;
+}
+
+.picture > button {
+  position: absolute;
+  right: calc(var(--page-space) - 12px);
+  bottom: clamp(24px, 4vw, 48px);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--white);
+}

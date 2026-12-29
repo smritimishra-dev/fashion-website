@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCanAutoplay } from '../hooks/useCanAutoplay';
 import styles from './HomeFilm.module.css';
-import { Icon } from './Icon';
+import { MovingPicture } from './MovingPicture';
 
 function useIsPageLoaded(): boolean {
   const [isLoaded, setIsLoaded] = useState(document.readyState === 'complete');
@@ -24,7 +24,6 @@ export function HomeFilm() {
   // Null until the visitor uses the button, or the browser refuses to start the film.
   const [choice, setChoice] = useState<boolean | null>(null);
   const isPlaying = choice ?? canAutoplay;
-  const label = isPlaying ? 'Pause film' : 'Play film';
 
   useEffect(() => {
     const video = videoRef.current;
@@ -41,9 +40,10 @@ export function HomeFilm() {
   }, [isPageLoaded, isPlaying]);
 
   return (
-    <div className={styles.film}>
+    <MovingPicture name="film" isPlaying={isPlaying} onToggle={() => setChoice(!isPlaying)}>
       <video
         ref={videoRef}
+        className={styles.film}
         src="/assets/home-film.mp4"
         poster="/assets/home-film.jpg"
         muted
@@ -52,9 +52,6 @@ export function HomeFilm() {
         preload="none"
         aria-label="Fashion film without sound"
       />
-      <button type="button" aria-label={label} title={label} onClick={() => setChoice(!isPlaying)}>
-        <Icon name={isPlaying ? 'pause' : 'play'} />
-      </button>
-    </div>
+    </MovingPicture>
   );
 }

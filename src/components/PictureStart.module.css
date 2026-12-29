@@ -1,0 +1,29 @@
+/* The picture starts at the top edge, under the clear header. */
+.start {
+  position: relative;
+  height: max(100svh, 480px);
+  margin-top: calc(-1 * var(--header-height));
+  color: var(--white);
+}
+
+.message {
+  position: absolute;
+  bottom: clamp(24px, 4vw, 48px);
+  left: var(--page-space);
+  max-width: calc(100% - 2 * var(--page-space));
+}
+
+.message h1 {
+  margin-bottom: 20px;
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  font-weight: 300;
+}
+
+/* After the symbol: first the title, then the button. */
+.message[data-opening='true'] > * {
+  animation: global(appear) var(--time-slow) var(--ease) 240ms backwards;
+}
+
+.message[data-opening='true'] > :last-child {
+  animation-delay: 420ms;
+}
