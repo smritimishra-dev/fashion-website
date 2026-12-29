@@ -24,6 +24,7 @@ The site began as plain HTML pages and moved to React one page at a time. Links 
 
 ### Design
 * A quiet couture look: black, white and off-white, thin capitals, and a clear header over a full-screen film.
+* Accessories opens like Home: the HR symbol draws itself, grows and gives way to full-screen moving photos of the bags. All designs follow below. The photos come from the database. Which ones are used, and the part that stays in view, is a short list per department in [`departmentStarts.ts`](src/data/departmentStarts.ts), so Jewellery can get the same later.
 * The product page shows the whole outfit and the bag button without scrolling, on phones, tablets and computers. A click opens the photo large.
 * "Find my size" on the couture pages suggests a size from height and weight or from exact measurements, and shows how every size sits. See [Find my size](#find-my-size).
 * Motion uses only CSS and browser features, such as View Transitions: a photo in the grid grows into the photo of the product page. Visitors who prefer reduced motion see the pages without it.
@@ -95,7 +96,8 @@ The shop asks the database for products and for what is sold out. It uses plain 
 | :--- | :--- |
 | `/` | Film, couture by type, new and signature designs |
 | `/couture` | All couture designs, also by type, for example `/couture/sarees` |
-| `/jewellery`, `/accessories` | Pieces in one size. Accessories has eight bags in the database, with sample prices; jewellery has no pieces yet |
+| `/accessories` | Moving photos, then all pieces, in one size. Eight bags are in the database, with sample prices. Without the database there are none, and the page says so |
+| `/jewellery` | Pieces in one size. There are none yet |
 | `/new-in` | New arrivals |
 | `/signature` | Four signature designs |
 | `/search` | Search by name, colour, material, type or department |
