@@ -6,7 +6,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
 import { AdminContext } from './adminContext';
 import { AppointmentsPage } from './appointments/AppointmentsPage';
-import { useNewCount } from './appointments/useNewCount';
+import { useWaitingCount } from './appointments/useWaitingCount';
 import { LoadedContent } from './LoadedContent';
 import { LoginPage } from './LoginPage';
 import { AddProductPage, EditProductPage } from './ProductFormPages';
@@ -22,19 +22,24 @@ export function AdminApp({ source }: { source: AdminSource }) {
   const setSession = useCallback((session: Session | null) => setState({ status: 'ready', value: session }), [setState]);
   const context = useMemo(() => ({ source, showLogin: () => setSession(null) }), [source, setSession]);
   const session = state.status === 'ready' ? state.value : null;
-  const [newCount, setNewCount] = useNewCount(source.appointments, session?.isAdmin ?? false);
+  const [waitingCount, setWaitingCount] = useWaitingCount(source.appointments, session?.isAdmin ?? false);
 
   return (
     <AdminContext value={context}>
       <ToastProvider>
         {source.sample && <p className={styles.banner}>{source.sample.banner}</p>}
-        <AdminHeader source={source} session={session} newCount={newCount} onSignedOut={() => setSession(null)} />
+        <AdminHeader
+          source={source}
+          session={session}
+          waitingCount={waitingCount}
+          onSignedOut={() => setSession(null)}
+        />
         <Main view={session?.email ?? ''}>
           <LoadedContent state={state} onRetry={retry}>
             {(loadedSession) => {
               if (!loadedSession) return <LoginPage onSignedIn={setSession} />;
               if (!loadedSession.isAdmin) return <NotAllowed email={loadedSession.email} />;
-              return <AdminPages onNewCount={setNewCount} />;
+              return <AdminPages onWaitingCount={setWaitingCount} />;
             }}
           </LoadedContent>
         </Main>
@@ -44,7 +49,7 @@ export function AdminApp({ source }: { source: AdminSource }) {
   );
 }
 
-function AdminPages({ onNewCount }: { onNewCount: (count: number) => void }) {
+function AdminPages({ onWaitingCount }: { onWaitingCount: (count: number) => void }) {
   return (
     <Routes>
       <Route index element={<ProductListPage />} />
@@ -52,7 +57,7 @@ function AdminPages({ onNewCount }: { onNewCount: (count: number) => void }) {
       <Route path="products/:productId" element={<EditProductPage />} />
       <Route path="products/:productId/stock" element={<StockPage />} />
       <Route path="sale" element={<SalePage />} />
-      <Route path="appointments" element={<AppointmentsPage onNewCount={onNewCount} />} />
+      <Route path="appointments" element={<AppointmentsPage onWaitingCount={onWaitingCount} />} />
       <Route path="*" element={<UnknownPage />} />
     </Routes>
   );
@@ -61,12 +66,12 @@ function AdminPages({ onNewCount }: { onNewCount: (count: number) => void }) {
 interface AdminHeaderProps {
   source: AdminSource;
   session: Session | null;
-  /** Appointment requests without an answer. */
-  newCount: number;
+  /** Customers who wait for an answer of the shop. */
+  waitingCount: number;
   onSignedOut: () => void;
 }
 
-function AdminHeader({ source, session, newCount, onSignedOut }: AdminHeaderProps) {
+function AdminHeader({ source, session, waitingCount, onSignedOut }: AdminHeaderProps) {
   const showToast = useToast();
 
   async function logOut() {
@@ -94,10 +99,10 @@ function AdminHeader({ source, session, newCount, onSignedOut }: AdminHeaderProp
           </NavLink>
           <NavLink to="/admin/appointments" className="line-link">
             Appointments
-            {newCount > 0 && (
+            {waitingCount > 0 && (
               <>
-                &nbsp;({newCount}
-                <span className="visually-hidden"> new</span>)
+                &nbsp;({waitingCount}
+                <span className="visually-hidden"> to answer</span>)
               </>
             )}
           </NavLink>

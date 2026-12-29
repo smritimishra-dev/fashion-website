@@ -52,7 +52,8 @@
   font-size: 0.9rem;
 }
 
-.status[data-status='new'] {
+.status[data-status='new'],
+.status[data-status='asked'] {
   padding: 0 10px;
   background: var(--black);
   color: var(--white);
@@ -85,6 +86,21 @@
   /* Keeps the line breaks of the visitor. */
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+.move {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 16px;
+  margin: 0;
+}
+
+.move dt {
+  color: var(--text-muted);
+}
+
+.move dd {
+  margin: 0;
 }
 
 .hint {

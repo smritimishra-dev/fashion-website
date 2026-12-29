@@ -10,22 +10,22 @@ import { useLoad } from '../useLoad';
 import { useSubmit } from '../useSubmit';
 import { AppointmentRow } from './AppointmentRow';
 import styles from './appointments.module.css';
-import { FILTERS, type Filter, countNew, countShown, describeDay, getDays, readFilter } from './rules';
+import { FILTERS, type Filter, countWaiting, countShown, describeDay, getDays, readFilter } from './rules';
 import { type Appointment, type AppointmentSource, LONGEST_LIST } from './source';
 
-const FILTER_NAMES: Readonly<Record<Filter, string>> = { new: 'New', upcoming: 'Upcoming', past: 'Past' };
+const FILTER_NAMES: Readonly<Record<Filter, string>> = { waiting: 'To Answer', upcoming: 'Upcoming', past: 'Past' };
 const EMPTY_TEXTS: Readonly<Record<Filter, string>> = {
-  new: 'There are no new requests. Every request has an answer.',
+  waiting: 'Nobody waits for an answer.',
   upcoming: 'Nothing is planned. New requests appear here as soon as they are sent.',
   past: 'Nothing here yet. Appointments move here when they are over, done or cancelled.',
 };
 
 interface AppointmentsPageProps {
-  /** Tells the header how many requests wait for an answer. Has to stay the same function between renders. */
-  onNewCount: (count: number) => void;
+  /** Tells the header how many customers wait for an answer. Has to stay the same function between renders. */
+  onWaitingCount: (count: number) => void;
 }
 
-export function AppointmentsPage({ onNewCount }: AppointmentsPageProps) {
+export function AppointmentsPage({ onWaitingCount }: AppointmentsPageProps) {
   usePageTitle('Appointments');
   const source = useAdmin().source.appointments;
   const load = useCallback(() => source.listAppointments(), [source]);
@@ -36,8 +36,8 @@ export function AppointmentsPage({ onNewCount }: AppointmentsPageProps) {
   const filter = readFilter(searchParams.get('show'));
 
   useEffect(() => {
-    if (state.status === 'ready') onNewCount(countNew(state.value));
-  }, [state, onNewCount]);
+    if (state.status === 'ready') onWaitingCount(countWaiting(state.value));
+  }, [state, onWaitingCount]);
 
   // Also when the last request of all is deleted, so this is not inside of the list.
   useKeepFocus(state.status === 'ready' ? countShown(state.value, filter, new Date()) : 0);
@@ -76,9 +76,10 @@ export function AppointmentsPage({ onNewCount }: AppointmentsPageProps) {
           ) : (
             <>
               <p className={adminStyles.intro}>
-                This site sends no messages. After you confirm or cancel, please call or write to the person.
+                This site sends no messages. Customers see your answer only when they open their account page again, so
+                please also call or write.
               </p>
-              <FilterLinks chosen={filter} newCount={countNew(appointments)} />
+              <FilterLinks chosen={filter} waitingCount={countWaiting(appointments)} />
               <Days
                 appointments={appointments}
                 filter={filter}
@@ -110,13 +111,13 @@ function NoRequests() {
   );
 }
 
-function FilterLinks({ chosen, newCount }: { chosen: Filter; newCount: number }) {
+function FilterLinks({ chosen, waitingCount }: { chosen: Filter; waitingCount: number }) {
   return (
     <nav aria-label="Which appointments" className={adminStyles.filter}>
       {FILTERS.map((filter) => (
         <Link key={filter} to={`?show=${filter}`} aria-current={filter === chosen ? 'page' : undefined}>
           {FILTER_NAMES[filter]}
-          {filter === 'new' && newCount > 0 && ` (${newCount})`}
+          {filter === 'waiting' && waitingCount > 0 && ` (${waitingCount})`}
         </Link>
       ))}
     </nav>

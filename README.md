@@ -96,7 +96,7 @@ The website needs the database file for discounts first: its request names the n
 
 ### Appointments
 
-A visitor asks for a time at `/book`. The request goes to the database and appears at `/admin/appointments`, where the shop confirms, finishes, cancels or deletes it. The number of new requests is in the menu of the admin pages.
+A visitor asks for a time at `/book`. The request goes to the database and appears at `/admin/appointments`, where the shop confirms, finishes, cancels or deletes it. The number of people who wait for an answer is in the menu of the admin pages. A customer who asks to move or cancel a confirmed appointment counts too: the shop accepts, or keeps the appointment as it was.
 
 * **A request is not a booking.** The site sends no messages, so the shop calls or writes to the person. Only a confirmed appointment takes its time, and the form then offers that time to nobody else.
 * Days and times are those of the shop in Mumbai, wherever the visitor is. Requests are possible for the next 90 days within the opening hours.

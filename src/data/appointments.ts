@@ -13,6 +13,26 @@ export interface AppointmentDesk {
   send(values: BookingValues): Promise<RequestAnswer>;
 }
 
+export const APPOINTMENT_STATUSES = ['new', 'confirmed', 'done', 'cancelled'] as const;
+export type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number];
+
+/** What a customer asks for. The confirmed time stays valid until the shop accepts it. */
+export type AskedChange =
+  | { readonly kind: 'move'; readonly date: string; readonly time: string }
+  | { readonly kind: 'cancel' };
+
+/** From a row of the database. Null when nothing is asked, undefined when the row cannot be read. */
+export function readAskedChange(row: Record<string, unknown>): AskedChange | null | undefined {
+  const { asked_change: kind, asked_day: date, asked_time: time } = row;
+  if (kind === null) return null;
+  if (kind === 'cancel') return { kind };
+  // The database writes 14:00:00.
+  if (kind === 'move' && typeof date === 'string' && typeof time === 'string') {
+    return { kind, date, time: time.slice(0, 5) };
+  }
+  return undefined;
+}
+
 const LONGEST_WAIT_MS = 15_000;
 
 /** Leaves out what is not a day and a time. The database refuses a taken time in any case. */

@@ -3,10 +3,10 @@ import { useLocation, useMatch } from 'react-router';
 import type { AppointmentSource } from './source';
 
 /**
- * How many requests wait for an answer, for the header. It counts again on every admin page,
+ * How many customers wait for an answer, for the header. It counts again on every admin page,
  * except on the Appointments page: that one has the whole list and sets the number itself.
  */
-export function useNewCount(source: AppointmentSource, isAdmin: boolean) {
+export function useWaitingCount(source: AppointmentSource, isAdmin: boolean) {
   const [count, setCount] = useState(0);
   const { pathname } = useLocation();
   const isOnPage = useMatch('/admin/appointments') !== null;
@@ -15,8 +15,8 @@ export function useNewCount(source: AppointmentSource, isAdmin: boolean) {
     if (!isAdmin || isOnPage) return;
     let isCurrent = true;
     // Without an answer the last number stays. The other admin pages work without it.
-    source.countNew().then(
-      (newCount) => isCurrent && setCount(newCount),
+    source.countWaiting().then(
+      (waitingCount) => isCurrent && setCount(waitingCount),
       () => undefined,
     );
     return () => {
