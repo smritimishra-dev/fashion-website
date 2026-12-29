@@ -5,6 +5,7 @@ import {
   fromBuiltIn,
   getPossibleDepartments,
 } from '../../data/catalogue';
+import type { Sale } from '../../data/offers';
 import { PRODUCTS, getDepartment, getSizes } from '../../data/products';
 import { makePhotoPath } from '../photos';
 import { type AdminSource, type Session, SourceError } from '../source';
@@ -31,6 +32,7 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
             isSample: true,
           }),
         );
+  let sale: Sale | null = null;
   const photoUrls = new Map<string, string>();
 
   const wait = () => new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -105,6 +107,21 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
       const sizes: readonly string[] = getSizes(find(id).department);
       if (!Object.keys(quantities).every((size) => sizes.includes(size))) throw new SourceError('wrong-sizes');
       change(id, { stock: { quantities, isSample: false } });
+    },
+
+    async getSale() {
+      await checkAdmin();
+      return sale;
+    },
+    async saveSale(newSale) {
+      await checkAdmin();
+      const startsAt = newSale.startsAt ?? Date.now();
+      if (newSale.endsAt !== null && newSale.endsAt <= startsAt) throw new SourceError('unavailable');
+      sale = { ...newSale, startsAt };
+    },
+    async endSale() {
+      await checkAdmin();
+      sale = null;
     },
 
     async uploadPhoto(productId, photo) {

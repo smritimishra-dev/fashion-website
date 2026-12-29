@@ -107,6 +107,57 @@ test('all sizes are saved in one step', async () => {
   ]);
 });
 
+const SALE_ROW = {
+  name: 'Festive Sale',
+  percent: 20,
+  departments: ['couture'],
+  starts_at: '2026-12-31T18:30:00+00:00',
+  ends_at: null,
+};
+const STARTS_AT = Date.parse(SALE_ROW.starts_at);
+
+test('the sale is read with its times, or is not there', async () => {
+  const { source, requests } = connect([200, [SALE_ROW]], [200, []]);
+  expect(await source.getSale()).toEqual({
+    name: 'Festive Sale',
+    percent: 20,
+    departments: ['couture'],
+    startsAt: STARTS_AT,
+    endsAt: null,
+  });
+  expect(await source.getSale()).toBeNull();
+  expect(requests[0]?.path).toContain('/rest/v1/sale?select=');
+});
+
+test('a sale without a start is started by the clock of the database', async () => {
+  const { source, requests } = connect([204, null], [204, null]);
+  const sale = { name: 'Festive Sale', percent: 20, departments: ['couture'] as const, startsAt: null, endsAt: null };
+  await source.saveSale(sale);
+  await source.saveSale({ ...sale, startsAt: STARTS_AT, endsAt: STARTS_AT + 60_000 });
+  expect(requests).toMatchObject([
+    {
+      method: 'POST',
+      path: '/rest/v1/rpc/save_sale',
+      body: {
+        sale_name: 'Festive Sale',
+        sale_percent: 20,
+        sale_departments: ['couture'],
+        sale_starts_at: null,
+        sale_ends_at: null,
+      },
+    },
+    { body: { sale_starts_at: '2026-12-31T18:30:00.000Z', sale_ends_at: '2026-12-31T18:31:00.000Z' } },
+  ]);
+});
+
+test('ending a sale is only done when the sale is really gone', async () => {
+  const good = connect([204, null], [200, []]);
+  await good.source.endSale();
+  expect(good.requests[0]).toMatchObject({ method: 'DELETE', path: '/rest/v1/sale?id=eq.true' });
+  const refused = connect([204, null], [200, [SALE_ROW]]);
+  await expect(refused.source.endSale()).rejects.toEqual(new SourceError('not-allowed'));
+});
+
 test('photos go to their own folder, and a refused photo is not saved', async () => {
   const photo = new File(['x'], 'my photo.png', { type: 'image/png' });
   const good = connect([200, { Id: '1', Key: 'x' }]);

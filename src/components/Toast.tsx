@@ -3,10 +3,13 @@ import { Link } from './Link';
 import styles from './Toast.module.css';
 
 const VISIBLE_MS = 4000;
+/** Longer when there is something to press. */
+const VISIBLE_WITH_ACTION_MS = 10_000;
 
 interface ToastContent {
   text: string;
   link?: { to: string; label: string };
+  action?: { label: string; run: () => void };
 }
 
 type ShowToast = (content: ToastContent) => void;
@@ -23,6 +26,8 @@ export function useToast(): ShowToast {
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastContent | null>(null);
   const [isLeaving, setIsLeaving] = useState(false);
+  /** The pointer or the keyboard is on it, so it does not go away. */
+  const [isInUse, setIsInUse] = useState(false);
   // A new object every time, so the same message twice also starts a new timer.
   const showToast = useCallback((content: ToastContent) => {
     setIsLeaving(false);
@@ -30,10 +35,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setIsLeaving(true), VISIBLE_MS);
+    if (!toast || (toast.action && isInUse)) return;
+    const timer = setTimeout(() => setIsLeaving(true), toast.action ? VISIBLE_WITH_ACTION_MS : VISIBLE_MS);
     return () => clearTimeout(timer);
-  }, [toast]);
+  }, [toast, isInUse]);
+
+  function close() {
+    setToast(null);
+    setIsInUse(false);
+  }
 
   return (
     <ToastContext value={showToast}>
@@ -44,13 +54,28 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <p
             className={styles.toast}
             data-leaving={isLeaving}
-            onAnimationEnd={() => isLeaving && setToast(null)}
+            onAnimationEnd={() => isLeaving && close()}
+            onPointerEnter={() => setIsInUse(true)}
+            onPointerLeave={() => setIsInUse(false)}
+            onFocus={() => setIsInUse(true)}
+            onBlur={() => setIsInUse(false)}
           >
             {toast.text}
             {toast.link && (
-              <Link to={toast.link.to} onClick={() => setToast(null)}>
+              <Link to={toast.link.to} onClick={close}>
                 {toast.link.label}
               </Link>
+            )}
+            {toast.action && (
+              <button
+                type="button"
+                onClick={() => {
+                  toast.action?.run();
+                  close();
+                }}
+              >
+                {toast.action.label}
+              </button>
             )}
           </p>
         )}

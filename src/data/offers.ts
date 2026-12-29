@@ -1,6 +1,6 @@
 // Discounts and the sale. This is the only place that works out a reduced price,
 // so the shop, the bag and the admin pages can never disagree.
-import { DEPARTMENTS, type Department, readDepartment } from './departments';
+import { DEPARTMENTS, DEPARTMENT_NAMES, type Department, readDepartment } from './departments';
 
 /** The database has the same limits and the last word. */
 export const SMALLEST_PERCENT = 1;
@@ -70,6 +70,14 @@ export function getSaleState(sale: Sale, now: number): SaleState {
 
 export function getRunningSale(sale: Sale | null, now: number): Sale | null {
   return sale && getSaleState(sale, now) === 'running' ? sale : null;
+}
+
+/** Follows "20% off": "everything", or for example "Couture and Accessories". */
+export function describeSaleScope(sale: Pick<Sale, 'departments'>): string {
+  const names = DEPARTMENTS.filter((department) => sale.departments.includes(department)).map(
+    (department) => DEPARTMENT_NAMES[department],
+  );
+  return names.length === DEPARTMENTS.length ? 'everything' : names.join(' and ');
 }
 
 /** A row of the "sale" table. */

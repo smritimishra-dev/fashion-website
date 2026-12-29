@@ -1,11 +1,13 @@
 import { type SupabaseClient, createClient } from '@supabase/supabase-js';
 import { type ProductRow, readProductRow, toDetailsRow } from '../data/catalogue';
+import { readSaleRow } from '../data/offers';
 import { makePhotoPath } from './photos';
 import { type AdminSource, type FailureReason, type Session, SourceError } from './source';
 
 const PHOTO_BUCKET = 'product-photos';
 const PRODUCT_COLUMNS =
   'id, name, department, type, price, discount_percent, image, description, colour, fabric, occasion, new_in, signature, hidden, stock (size, quantity, is_sample)';
+const SALE_COLUMNS = 'name, percent, departments, starts_at, ends_at';
 const ONE_YEAR_IN_SECONDS = '31536000';
 
 /** The parts of an answer that say what went wrong. */
@@ -29,6 +31,10 @@ function check(answer: Answer): void {
   if (answer.error) throw new SourceError(getReason(answer));
 }
 
+function toDatabaseTime(time: number | null): string | null {
+  return time === null ? null : new Date(time).toISOString();
+}
+
 /**
  * The database decides what the user may do. These functions only ask,
  * and turn a refusal into words that the pages can show.
@@ -39,6 +45,12 @@ export function createSupabaseSource(client: SupabaseClient): AdminSource {
     const answer = await client.from('admins').select('user_id').eq('user_id', user.id);
     check(answer);
     return { email: user.email ?? '', isAdmin: answer.data?.length === 1 };
+  }
+
+  async function getSale() {
+    const answer = await client.from('sale').select(SALE_COLUMNS);
+    check(answer);
+    return readSaleRow(answer.data?.[0]);
   }
 
   return {
@@ -88,6 +100,24 @@ export function createSupabaseSource(client: SupabaseClient): AdminSource {
     },
     async saveStock(id, quantities) {
       check(await client.rpc('save_stock', { target_product: id, quantities }));
+    },
+
+    getSale,
+    async saveSale(sale) {
+      check(
+        await client.rpc('save_sale', {
+          sale_name: sale.name,
+          sale_percent: sale.percent,
+          sale_departments: sale.departments,
+          sale_starts_at: toDatabaseTime(sale.startsAt),
+          sale_ends_at: toDatabaseTime(sale.endsAt),
+        }),
+      );
+    },
+    async endSale() {
+      check(await client.from('sale').delete().eq('id', true));
+      // A refused delete is not an error for the database, so look whether the sale is really gone.
+      if (await getSale()) throw new SourceError('not-allowed');
     },
 
     async uploadPhoto(productId, photo) {

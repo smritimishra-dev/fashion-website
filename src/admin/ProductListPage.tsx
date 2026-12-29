@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import type { CatalogueProduct } from '../data/catalogue';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department, readDepartment } from '../data/departments';
+import { type Sale, getRunningSale } from '../data/offers';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
 import { useAdmin } from './adminContext';
@@ -14,8 +15,11 @@ import { describeStock } from './wording';
 export function ProductListPage() {
   usePageTitle('Products');
   const { source } = useAdmin();
-  const loadProducts = useCallback(() => source.listProducts(), [source]);
-  const { state, retry } = useLoad(loadProducts);
+  const loadList = useCallback(async () => {
+    const [products, sale] = await Promise.all([source.listProducts(), source.getSale()]);
+    return { products, sale: getRunningSale(sale, Date.now()) };
+  }, [source]);
+  const { state, retry } = useLoad(loadList);
   // In the address, so the choice is still there after going back.
   const [searchParams] = useSearchParams();
   const department = readDepartment(searchParams.get('department'));
@@ -29,7 +33,7 @@ export function ProductListPage() {
         </Link>
       </div>
       <LoadedContent state={state} onRetry={retry}>
-        {(products) =>
+        {({ products, sale }) =>
           products.length === 0 ? (
             <p className={styles.intro}>There are no products yet. Add the first one.</p>
           ) : (
@@ -38,6 +42,7 @@ export function ProductListPage() {
               <DepartmentFilter chosen={department} />
               <ProductRows
                 products={products.filter((product) => !department || product.department === department)}
+                sale={sale}
               />
             </>
           )
@@ -66,18 +71,18 @@ function DepartmentFilter({ chosen }: { chosen: Department | null }) {
   );
 }
 
-function ProductRows({ products }: { products: readonly CatalogueProduct[] }) {
+function ProductRows({ products, sale }: { products: readonly CatalogueProduct[]; sale: Sale | null }) {
   if (products.length === 0) return <p>There are no products in this department yet.</p>;
   return (
     <ul className={styles.list}>
       {products.map((product) => (
-        <ProductRow key={product.id} product={product} />
+        <ProductRow key={product.id} product={product} sale={sale} />
       ))}
     </ul>
   );
 }
 
-function ProductRow({ product }: { product: CatalogueProduct }) {
+function ProductRow({ product, sale }: { product: CatalogueProduct; sale: Sale | null }) {
   const path = `/admin/products/${product.id}`;
   const stock = describeStock(product.stock);
 
@@ -89,7 +94,7 @@ function ProductRow({ product }: { product: CatalogueProduct }) {
           {product.name}
         </Link>
         <p className={styles.muted}>
-          {DEPARTMENT_NAMES[product.department]}, <PriceText product={product} />, {product.colour}
+          {DEPARTMENT_NAMES[product.department]}, <PriceText product={product} sale={sale} />, {product.colour}
         </p>
         {product.hidden && <p className={styles.state}>Hidden in the shop</p>}
       </div>

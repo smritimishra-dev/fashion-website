@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef } from 'react';
-import { Link, Route, Routes, ScrollRestoration, useLocation } from 'react-router';
+import { Link, NavLink, Route, Routes, ScrollRestoration, useLocation } from 'react-router';
 import { BrandSymbol } from '../components/BrandSymbol';
 import { ToastProvider, useToast } from '../components/Toast';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -9,6 +9,7 @@ import { LoadedContent } from './LoadedContent';
 import { LoginPage } from './LoginPage';
 import { AddProductPage, EditProductPage } from './ProductFormPages';
 import { ProductListPage } from './ProductListPage';
+import { SalePage } from './SalePage';
 import type { AdminSource, Session } from './source';
 import { StockPage } from './StockPage';
 import { useLoad } from './useLoad';
@@ -47,6 +48,7 @@ function AdminPages() {
       <Route path="new" element={<AddProductPage />} />
       <Route path="products/:productId" element={<EditProductPage />} />
       <Route path="products/:productId/stock" element={<StockPage />} />
+      <Route path="sale" element={<SalePage />} />
       <Route path="*" element={<UnknownPage />} />
     </Routes>
   );
@@ -76,6 +78,16 @@ function AdminHeader({ source, session, onSignedOut }: AdminHeaderProps) {
         <BrandSymbol isDrawing={false} />
         House of Rekha <span>Admin</span>
       </Link>
+      {session?.isAdmin && (
+        <nav aria-label="Admin pages" className={styles.pages}>
+          <NavLink to="/admin" end className="line-link">
+            Products
+          </NavLink>
+          <NavLink to="/admin/sale" className="line-link">
+            Sale
+          </NavLink>
+        </nav>
+      )}
       {session && (
         <button type="button" className={styles.quietButton} onClick={logOut}>
           Log Out

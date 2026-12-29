@@ -71,6 +71,13 @@ test('visitors read only a sale that is running now, and only admins write', () 
   expect(offersSql).not.toMatch(/^grant (?!select)[^;]* to [^;]*anon/gm);
 });
 
+test('the sale is saved with the names that the database knows', () => {
+  const [, names = ''] = /create function public\.save_sale\(([^)]+)\)/.exec(offersSql) ?? [];
+  const source = readFileSync(new URL('../src/admin/supabaseSource.ts', import.meta.url), 'utf8');
+  const parameters = [...names.matchAll(/(sale_\w+) /g)].map(([, name]) => name);
+  expect(parameters).toEqual([...source.matchAll(/(sale_\w+): /g)].map(([, name]) => name));
+});
+
 test('only a hidden product can be deleted, and its stock goes with it', () => {
   expect(offersSql).toContain('for delete to authenticated\n  using (hidden and (select private.is_admin()));');
   const rule = 'foreign key (product_id, sizing) references public.products (id, sizing)';

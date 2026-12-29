@@ -1,5 +1,11 @@
 // What the admin pages need from the place where the data is kept.
 import type { CatalogueProduct, NewProduct, ProductDetails, Quantities } from '../data/catalogue';
+import type { Sale } from '../data/offers';
+
+export interface NewSale extends Omit<Sale, 'startsAt'> {
+  /** Null to start now. */
+  readonly startsAt: number | null;
+}
 
 export interface Session {
   readonly email: string;
@@ -42,6 +48,12 @@ export interface AdminSource {
   addProduct(product: NewProduct): Promise<void>;
   saveProduct(id: string, details: ProductDetails): Promise<void>;
   saveStock(id: string, quantities: Quantities): Promise<void>;
+
+  /** Also a sale that is planned or over. Null when there is none. */
+  getSale(): Promise<Sale | null>;
+  /** Takes the place of the sale that is there. */
+  saveSale(sale: NewSale): Promise<void>;
+  endSale(): Promise<void>;
 
   /** Keeps the photo and returns the "image" value for the product. */
   uploadPhoto(productId: string, photo: File): Promise<string>;

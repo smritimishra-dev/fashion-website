@@ -44,6 +44,22 @@ html:has(.page) {
   color: var(--text-muted);
 }
 
+/* Between the name and the way out. */
+.pages {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.pages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
 .quietButton {
   min-height: 44px;
   margin-right: -12px; /* The text ends where the page ends. */
@@ -120,6 +136,41 @@ html:has(.page) {
 
 .failure:empty {
   display: none;
+}
+
+/* Sale */
+
+.current {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding: 24px;
+  background: var(--soft);
+}
+
+.current p:focus {
+  outline: none;
+}
+
+.sentence {
+  font-size: var(--text-large);
+  overflow-wrap: anywhere;
+}
+
+.second {
+  background: transparent;
+  color: var(--black);
+}
+
+.second:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.formTitle {
+  margin-bottom: 20px;
+  font-size: var(--text-large);
 }
 
 /* Product list */
@@ -229,6 +280,17 @@ html:has(.page) {
   font-weight: 500;
 }
 
+.result span {
+  display: block;
+  font-weight: 400;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
 .sizes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
@@ -302,6 +364,21 @@ html:has(.page) {
 }
 
 @media (max-width: 600px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+
+  .pages {
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .brand {
     gap: 8px;
     font-size: var(--text-label);

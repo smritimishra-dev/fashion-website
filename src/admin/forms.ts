@@ -1,8 +1,10 @@
 import type { ProductDetails, Quantities } from '../data/catalogue';
-import { type Department, readDepartment } from '../data/departments';
+import { DEPARTMENTS, type Department, readDepartment } from '../data/departments';
+import { readIndianInput } from '../data/indianTime';
 import { LARGEST_PERCENT, SMALLEST_PERCENT, isPercent } from '../data/offers';
 import { type StockSize, readCoutureType } from '../data/products';
 import { type FormErrors, type FormValues, checkEmail, checkText, collectErrors } from '../forms/checks';
+import type { NewSale } from './source';
 
 // Login
 
@@ -135,4 +137,64 @@ export function checkStock(sizes: readonly StockSize[], values: StockValues): Fo
 /** Only for values that passed checkStock. */
 export function readQuantities(sizes: readonly StockSize[], values: StockValues): Quantities {
   return Object.fromEntries(sizes.map((size) => [size, readWholeNumber(values[size] ?? '') ?? 0]));
+}
+
+// Sale
+
+export const SALE_FIELDS = ['name', 'percent', ...DEPARTMENTS, 'startsAt', 'endsAt'] as const;
+export type SaleField = (typeof SALE_FIELDS)[number];
+export type SaleValues = FormValues<SaleField>;
+
+/** The line in the shop has to fit on a phone. The database has the same limit. */
+export const LONGEST_SALE_NAME = 40;
+
+function checkSaleName(name: string): string | undefined {
+  if (!name) return 'Enter a name, like Festive Sale.';
+  return name.length <= LONGEST_SALE_NAME ? undefined : `Use ${LONGEST_SALE_NAME} letters or fewer.`;
+}
+
+/**
+ * "unfinished" says which fields have only a date or only a time. The browser gives those as empty,
+ * and an empty end means a sale without an end.
+ */
+export function checkSale(
+  values: SaleValues,
+  now: number,
+  unfinished: { readonly startsAt: boolean; readonly endsAt: boolean } = { startsAt: false, endsAt: false },
+): FormErrors<SaleField> {
+  const startsAt = readIndianInput(values.startsAt);
+  const endsAt = readIndianInput(values.endsAt);
+  const isStartWrong = unfinished.startsAt || (values.startsAt !== '' && startsAt === null);
+  const isEndWrong = unfinished.endsAt || (values.endsAt !== '' && endsAt === null);
+
+  function checkEnd(): string | undefined {
+    if (isEndWrong) return 'Enter the date and the time, or leave both empty.';
+    if (endsAt === null) return undefined;
+    if (endsAt <= now) return 'This time is over. Choose a later one.';
+    return startsAt !== null && endsAt <= startsAt ? 'The end has to be after the start.' : undefined;
+  }
+
+  return collectErrors<SaleField>({
+    name: checkSaleName(values.name),
+    percent: readPercent(values.percent) === null ? `Enter ${PERCENT_RANGE}.` : undefined,
+    // One message for all departments, at the first one.
+    couture: DEPARTMENTS.some((department) => isTicked(values[department]))
+      ? undefined
+      : 'Choose at least one department.',
+    jewellery: undefined,
+    accessories: undefined,
+    startsAt: isStartWrong ? 'Enter the date and the time, or leave both empty.' : undefined,
+    endsAt: checkEnd(),
+  });
+}
+
+/** Only for values that passed checkSale. */
+export function readSale(values: SaleValues): NewSale {
+  return {
+    name: values.name,
+    percent: readPercent(values.percent) ?? 0,
+    departments: DEPARTMENTS.filter((department) => isTicked(values[department])),
+    startsAt: readIndianInput(values.startsAt),
+    endsAt: readIndianInput(values.endsAt),
+  };
 }

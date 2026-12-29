@@ -1,12 +1,12 @@
-import { type ChangeEvent, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { CheckedForm } from '../components/CheckedForm';
 import { FormField } from '../components/FormField';
 import { useToast } from '../components/Toast';
 import { type CatalogueProduct, getPossibleDepartments } from '../data/catalogue';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department, readDepartment } from '../data/departments';
-import { getOffer } from '../data/offers';
-import { COUTURE_TYPES, COUTURE_TYPE_NAMES, formatPrice } from '../data/products';
+import { type Sale, getRunningSale } from '../data/offers';
+import { COUTURE_TYPES, COUTURE_TYPE_NAMES } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
 import { useAdmin } from './adminContext';
@@ -21,7 +21,9 @@ import {
 } from './forms';
 import { PHOTO_TYPES, checkPhoto } from './photos';
 import { BackLink, ProductGate } from './ProductGate';
+import { useLoad } from './useLoad';
 import { useSubmit } from './useSubmit';
+import { describeNewPrice } from './wording';
 
 export function AddProductPage() {
   usePageTitle('Add product');
@@ -81,15 +83,6 @@ export function EditProductPage() {
       )}
     </ProductGate>
   );
-}
-
-/** Empty while there is nothing useful to say. */
-function describeNewPrice(priceText: string, discountText: string): string {
-  const price = readPrice(priceText);
-  const discount = readPercent(discountText.trim());
-  if (price === null) return '';
-  if (discountText.trim() === '') return 'No discount';
-  return discount === null ? '' : `New price: ${formatPrice(getOffer({ price, discount }, null).price)}`;
 }
 
 interface ProductFormProps {
@@ -227,9 +220,7 @@ function ProductForm({ product, department: firstDepartment, submitLabel, onSave
                 />
               )}
             </FormField>
-            <output htmlFor="price discount" className={styles.result}>
-              {describeNewPrice(priceText, discountText)}
-            </output>
+            <NewPrice department={department} priceText={priceText} discountText={discountText.trim()} />
           </div>
           <FormField name="description" label="Description" error={errors.description}>
             {(control) => <textarea {...control} rows={3} defaultValue={product?.description} />}
@@ -262,5 +253,30 @@ function ProductForm({ product, department: firstDepartment, submitLabel, onSave
         </>
       )}
     </CheckedForm>
+  );
+}
+
+interface NewPriceProps {
+  department: Department | null;
+  priceText: string;
+  discountText: string;
+}
+
+/** What comes out of the price and the discount while they are typed. */
+function NewPrice({ department, priceText, discountText }: NewPriceProps) {
+  const { source } = useAdmin();
+  const loadSale = useCallback(async () => getRunningSale(await source.getSale(), Date.now()), [source]);
+  const { state } = useLoad<Sale | null>(loadSale);
+  const sale = state.status === 'ready' ? state.value : null;
+
+  const price = readPrice(priceText);
+  const discount = readPercent(discountText);
+  const isUseful = price !== null && (discount !== null || discountText === '');
+  const text = isUseful ? describeNewPrice({ price, discount, department: department ?? 'couture' }, sale) : null;
+  return (
+    <output htmlFor="price discount" className={styles.result}>
+      {text?.newPrice}
+      {text?.saleNote && <span className={styles.muted}>{text.saleNote}</span>}
+    </output>
   );
 }

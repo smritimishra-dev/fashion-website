@@ -28,9 +28,19 @@
   }
 }
 
-.toast a {
+.toast a,
+.toast button {
   color: inherit;
+  text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* As high as the message, with more room for a finger. */
+.toast button {
+  margin: -10px;
+  padding: 10px;
+  border: 0;
+  background: none;
 }
 
 /* Above the bar with the bag button on the product page. */

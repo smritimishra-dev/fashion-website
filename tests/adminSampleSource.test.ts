@@ -4,6 +4,7 @@ import { SourceError } from '../src/admin/source';
 import { PRODUCTS } from '../src/data/products';
 
 const COUNT = { S: 1, M: 1, L: 1, XL: 1, XXL: 1 };
+const SALE = { name: 'Festive Sale', percent: 20, departments: ['couture'] as const, startsAt: null, endsAt: null };
 
 async function openAs(email: string, mode: string | null = null) {
   const source = createSampleSource(mode, 0);
@@ -30,6 +31,9 @@ test('without a login or without admin rights nothing can be read or changed', a
       source.addProduct({ ...details, id: 'new-product' }),
       source.saveProduct(id, details),
       source.saveStock(id, COUNT),
+      source.getSale(),
+      source.saveSale(SALE),
+      source.endSale(),
       source.uploadPhoto(id, new File(['x'], 'x.png', { type: 'image/png' })),
     ];
     for (const result of await Promise.allSettled(attempts)) {
@@ -53,6 +57,20 @@ test('an admin adds, hides and counts a product', async () => {
     stock: { quantities: COUNT, isSample: false },
   });
   expect(await source.listProducts()).toHaveLength(PRODUCTS.length + 1);
+});
+
+test('an admin starts, changes and ends the sale', async () => {
+  const source = await openAs('admin@example.com');
+  expect(await source.getSale()).toBeNull();
+  await source.saveSale(SALE);
+  const started = await source.getSale();
+  expect(started).toMatchObject({ name: 'Festive Sale', percent: 20 });
+  expect(Math.abs(Number(started?.startsAt) - Date.now())).toBeLessThan(5000);
+
+  await source.saveSale({ ...started!, percent: 30 });
+  expect(await source.getSale()).toEqual({ ...started, percent: 30 });
+  await source.endSale();
+  expect(await source.getSale()).toBeNull();
 });
 
 test('sizes that do not fit the department are refused', async () => {
