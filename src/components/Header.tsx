@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
 import { hasPictureStart } from '../data/departmentStarts';
 import type { PageLink } from '../data/navigation';
+import { getSaleToAnnounce } from '../data/offers';
 import { getCouturePath } from '../data/products';
 import { getShownItems } from '../data/shopCatalogue';
 import { bag, countPieces } from '../store/bag';
@@ -13,6 +14,7 @@ import { BrandSymbol } from './BrandSymbol';
 import styles from './Header.module.css';
 import { Icon, type IconName } from './Icon';
 import { Link, NavLink } from './Link';
+import { SaleLine } from './SaleLine';
 
 const MENU_LINKS: readonly PageLink[] = [
   { path: '/new-in', label: 'New In' },
@@ -107,6 +109,7 @@ export function Header() {
   const [isOpening] = useState(pathname === '/');
   const currentDepartment = getCurrentDepartment(pathname);
   const catalogue = useCatalogue();
+  const sale = catalogue && getSaleToAnnounce(catalogue.products, catalogue.sale);
   const bagCount = countPieces(getShownItems(catalogue, useSavedValue(bag)));
   const wishlistCount = getShownItems(catalogue, useSavedValue(wishlist)).length;
   // Starts the counts anew with the first products, because that is not a change by the visitor.
@@ -216,6 +219,7 @@ export function Header() {
           </NavLink>
         </div>
       </nav>
+      {sale && <SaleLine sale={sale} onClick={closeMenu} />}
     </header>
   );
 }

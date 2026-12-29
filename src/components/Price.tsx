@@ -14,7 +14,7 @@ export function Price({ product }: { product: Product }) {
         <span className="visually-hidden">Old price </span>
         <s>{formatPrice(reduction.oldPrice)}</s>
       </span>{' '}
-      <span>
+      <span className={styles.newPrice}>
         <span className="visually-hidden">New price </span>
         {formatPrice(price)}
       </span>{' '}

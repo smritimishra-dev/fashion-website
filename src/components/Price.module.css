@@ -14,6 +14,10 @@
   color: var(--text-muted);
 }
 
+.newPrice {
+  color: var(--black);
+}
+
 .price s {
   text-decoration-thickness: 1px;
 }

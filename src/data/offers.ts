@@ -60,6 +60,15 @@ export function getOffer(product: Discountable, sale: Sale | null): Offer {
   return { price, reduction: { oldPrice: product.price, percent, isFromSale: salePercent > ownPercent } };
 }
 
+export function getReducedProducts<Item extends Discountable>(products: readonly Item[], sale: Sale | null): Item[] {
+  return products.filter((product) => getOffer(product, sale).reduction);
+}
+
+/** The sale when the shop has something in it. A line that leads to an empty page helps nobody. */
+export function getSaleToAnnounce(products: readonly Discountable[], sale: Sale | null): Sale | null {
+  return sale && products.some((product) => isInSale(product, sale)) ? sale : null;
+}
+
 export type SaleState = 'planned' | 'running' | 'ended';
 
 /** The first moment of the sale belongs to it, the moment of its end does not. The database counts the same way. */

@@ -1,0 +1,58 @@
+/* The header grows by this line, and everything that is measured from the header follows. */
+:root:has(.line) {
+  --sale-line-height: 40px;
+  --header-height: calc(124px + var(--sale-line-height));
+}
+
+@media (max-width: 860px) {
+  :root:has(.line) {
+    --header-height: calc(108px + var(--sale-line-height));
+  }
+}
+
+/* From edge to edge at the bottom of the header. */
+.line {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1.2em;
+  height: var(--sale-line-height);
+  padding: 0 var(--page-space);
+  background: var(--soft);
+  color: inherit;
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color var(--time-medium) var(--ease);
+}
+
+/* A long name gets shorter, the percent stays. */
+.line span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line span:last-child {
+  flex: none;
+}
+
+.line span:first-child {
+  font-weight: 500;
+}
+
+.line:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.line:focus-visible {
+  outline-offset: -3px;
+}
+
+/* On a full-screen picture the line is as clear as the header. */
+[data-clear='true'] > .line {
+  background: transparent;
+}

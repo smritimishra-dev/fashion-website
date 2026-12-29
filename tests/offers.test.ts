@@ -3,8 +3,10 @@ import {
   LARGEST_PERCENT,
   type Sale,
   getOffer,
+  getReducedProducts,
   getRunningSale,
   getSaleState,
+  getSaleToAnnounce,
   isPercent,
   readSaleRow,
 } from '../src/data/offers';
@@ -64,6 +66,23 @@ describe('the price rule', () => {
       }
     }
   });
+});
+
+test('the sale page has every reduced piece and nothing else', () => {
+  const products = [
+    { id: 'lehenga', price: 45000 },
+    { id: 'bag', price: 4000, department: 'accessories' as const },
+    { id: 'reduced-bag', price: 4000, department: 'accessories' as const, discount: 10 },
+  ];
+  const getIds = (sale: Sale | null) => getReducedProducts(products, sale).map(({ id }) => id);
+  expect(getIds(null)).toEqual(['reduced-bag']);
+  expect(getIds(SALE)).toEqual(['lehenga', 'reduced-bag']);
+});
+
+test('a sale without any product is not announced', () => {
+  expect(getSaleToAnnounce([LEHENGA], SALE)).toBe(SALE);
+  expect(getSaleToAnnounce([{ ...LEHENGA, department: 'jewellery' }], SALE)).toBeNull();
+  expect(getSaleToAnnounce([LEHENGA], null)).toBeNull();
 });
 
 test('only whole numbers from 1 to 90 are a percent', () => {

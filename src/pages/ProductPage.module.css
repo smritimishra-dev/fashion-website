@@ -151,6 +151,7 @@
 
   .price {
     margin: 0;
+    text-align: right;
   }
 
   /* The letters explain the row. Screen readers still hear its name. */
