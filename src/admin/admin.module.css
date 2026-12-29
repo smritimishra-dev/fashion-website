@@ -244,7 +244,7 @@ html:has(.page) {
   text-decoration-color: currentColor;
 }
 
-/* The question before a product is deleted for good. */
+/* The question before something is deleted for good. */
 .question {
   width: min(480px, calc(100vw - 32px));
   padding: clamp(24px, 5vw, 36px);

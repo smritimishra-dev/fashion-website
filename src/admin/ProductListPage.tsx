@@ -216,6 +216,8 @@ interface RemovedActionsProps {
 }
 
 function RemovedActions({ product, onBringBack, onDelete }: RemovedActionsProps) {
+  const hasOwnPhoto = product.image !== null && !product.image.startsWith('/assets/');
+
   return (
     <>
       {product.image ? (
@@ -223,7 +225,9 @@ function RemovedActions({ product, onBringBack, onDelete }: RemovedActionsProps)
       ) : (
         <p className={styles.muted}>Needs a photo first</p>
       )}
-      <DeleteQuestion product={product} onDelete={onDelete} />
+      <DeleteQuestion what={product.name} label="Delete for Good" onDelete={onDelete}>
+        Its stock{hasOwnPhoto && ' and its uploaded photo'} will be deleted too.
+      </DeleteQuestion>
     </>
   );
 }

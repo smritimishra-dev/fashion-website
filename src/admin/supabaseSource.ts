@@ -1,35 +1,16 @@
 import { type SupabaseClient, createClient } from '@supabase/supabase-js';
 import { type ProductRow, readProductRow, toDetailsRow } from '../data/catalogue';
 import { readSaleRow } from '../data/offers';
+import { createSupabaseAppointments } from './appointments/supabaseAppointments';
+import { check, getReason } from './databaseAnswer';
 import { makePhotoPath } from './photos';
-import { type AdminSource, type FailureReason, type Session, SourceError } from './source';
+import { type AdminSource, type Session, SourceError } from './source';
 
 const PHOTO_BUCKET = 'product-photos';
 const PRODUCT_COLUMNS =
   'id, name, department, type, price, discount_percent, image, description, colour, fabric, occasion, new_in, signature, hidden, stock (size, quantity, is_sample)';
 const SALE_COLUMNS = 'name, percent, departments, starts_at, ends_at';
 const ONE_YEAR_IN_SECONDS = '31536000';
-
-/** The parts of an answer that say what went wrong. */
-interface Answer {
-  readonly error: { readonly code?: string | undefined } | null;
-  readonly status?: number | undefined;
-}
-
-function getReason({ error, status }: Answer): FailureReason {
-  // Without a valid login the database answers 401, and 403 when the user has no right.
-  if (status === 401) return 'signed-out';
-  if (error?.code === 'invalid_credentials') return 'wrong-login';
-  if (error?.code === '42501' || status === 403) return 'not-allowed';
-  if (error?.code === '23505') return 'id-taken';
-  // The only foreign key that a user can break is size_fits_department.
-  if (error?.code === '23503') return 'wrong-sizes';
-  return 'unavailable';
-}
-
-function check(answer: Answer): void {
-  if (answer.error) throw new SourceError(getReason(answer));
-}
 
 function toDatabaseTime(time: number | null): string | null {
   return time === null ? null : new Date(time).toISOString();
@@ -146,6 +127,8 @@ export function createSupabaseSource(client: SupabaseClient): AdminSource {
       // A refused delete is not an error for the database, so look whether the sale is really gone.
       if (await getSale()) throw new SourceError('not-allowed');
     },
+
+    appointments: createSupabaseAppointments(client),
 
     async uploadPhoto(productId, photo) {
       const path = makePhotoPath(productId, photo);

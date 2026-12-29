@@ -9,6 +9,7 @@ import type { Sale } from '../../data/offers';
 import { PRODUCTS, getDepartment, getSizes } from '../../data/products';
 import { makePhotoPath } from '../photos';
 import { type AdminSource, type Session, SourceError } from '../source';
+import { createSampleAppointments, makeSampleAppointments } from './sampleAppointments';
 import { makeSampleQuantities } from './sampleStock';
 
 const SAMPLE_PASSWORD = 'sample';
@@ -139,6 +140,8 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
       await checkAdmin();
       sale = null;
     },
+
+    appointments: createSampleAppointments(checkAdmin, mode === 'empty' ? [] : makeSampleAppointments(new Date())),
 
     async uploadPhoto(productId, photo) {
       await checkAdmin();
