@@ -1,4 +1,4 @@
-// The shop is in India, so a sale starts and ends by Indian time, wherever the reader is.
+// The shop is in India, so sales and appointments follow Indian time, wherever the reader is.
 
 const TIME_ZONE = 'Asia/Kolkata';
 /** India has one time zone and no summer time. */

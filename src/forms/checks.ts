@@ -8,6 +8,10 @@ export function checkText(value: string, message: string): string | undefined {
   return value ? undefined : message;
 }
 
+export function checkLength(value: string, longest: number): string | undefined {
+  return value.length <= longest ? undefined : `Use at most ${longest} characters.`;
+}
+
 export function checkEmail(value: string): string | undefined {
   if (!value) return 'Enter your email.';
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? undefined : 'Enter an email like name@example.com.';

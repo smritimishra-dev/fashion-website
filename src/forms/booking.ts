@@ -1,5 +1,14 @@
+import { readIndianInput, toIndianInput } from '../data/indianTime';
 import { createSavedValue } from '../store/savedValue';
-import { type FormErrors, type FormValues, checkEmail, checkPhone, checkText, collectErrors } from './checks';
+import {
+  type FormErrors,
+  type FormValues,
+  checkEmail,
+  checkLength,
+  checkPhone,
+  checkText,
+  collectErrors,
+} from './checks';
 
 export const BOOKING_FIELDS = ['name', 'email', 'phone', 'service', 'date', 'time', 'notes'] as const;
 export type BookingField = (typeof BOOKING_FIELDS)[number];
@@ -13,23 +22,51 @@ export const SERVICES = [
   { value: 'bridal', label: 'Bridal Consultation' },
 ] as const;
 
+// The database checks the same rules again, see supabase/migrations/20261230000100_appointments.sql.
+export const MAX_LENGTHS = { name: 100, email: 254, phone: 30, notes: 1000 } as const;
+export const MAX_DAYS_AHEAD = 90;
+
 // Every appointment takes one hour and ends before closing time.
 const TIMES = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'];
 const SATURDAY = 6;
 const SATURDAY_TIMES = ['10:00', '11:00', '12:00', '14:00', '15:00'];
 
-/** The day in the visitor's own time zone, as a date field needs it: 2026-12-25. */
-export function toDateValue(date: Date): string {
-  const pad = (part: number) => String(part).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+
+/** The day in India at this moment, as a date field needs it: 2026-12-25. */
+export function getIndianDay(moment: Date): string {
+  return toIndianInput(moment.getTime()).slice(0, 10);
 }
 
-/** The times a customer can choose on a day. Empty when the day is over or not valid. */
+/** The last day that can be chosen. */
+export function getLastDay(now: Date): string {
+  return getIndianDay(new Date(now.getTime() + MAX_DAYS_AHEAD * DAY));
+}
+
+/** The moment an appointment ends. Day and time are always those of the shop in Mumbai. */
+export function getEnd(date: string, time: string): number {
+  return (readIndianInput(`${date}T${time}`) ?? NaN) + HOUR;
+}
+
+/** The times of a day that are still ahead. Empty when the day is over, too far away or not valid. */
 export function getTimes(date: string, now: Date): readonly string[] {
-  const day = new Date(`${date}T00:00`);
-  if (Number.isNaN(day.getTime()) || date < toDateValue(now)) return [];
-  const times = day.getDay() === SATURDAY ? SATURDAY_TIMES : TIMES;
-  return times.filter((time) => new Date(`${date}T${time}`) > now);
+  if (date > getLastDay(now)) return [];
+  const isSaturday = new Date(`${date}T00:00Z`).getUTCDay() === SATURDAY;
+  return (isSaturday ? SATURDAY_TIMES : TIMES).filter((time) => {
+    const start = readIndianInput(`${date}T${time}`);
+    return start !== null && start > now.getTime();
+  });
+}
+
+/** The times that are confirmed for somebody. */
+export type TakenTimes = ReadonlySet<string>;
+
+export const NOTHING_TAKEN: TakenTimes = new Set();
+
+/** One entry of TakenTimes, for example "2026-12-28 14:00". */
+export function toTakenTime(date: string, time: string): string {
+  return `${date} ${time}`;
 }
 
 export function formatTime(time: string): string {
@@ -37,7 +74,8 @@ export function formatTime(time: string): string {
 }
 
 export function formatDate(date: string): string {
-  return new Date(`${date}T00:00`).toLocaleDateString('en-IN', {
+  return new Date(`${date}T00:00Z`).toLocaleDateString('en-IN', {
+    timeZone: 'UTC',
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -49,24 +87,29 @@ export function getServiceLabel(value: string): string | undefined {
   return SERVICES.find((service) => service.value === value)?.label;
 }
 
-function checkDate(date: string, now: Date): string | undefined {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return 'Choose a date.';
-  if (date < toDateValue(now)) return 'Choose today or a later date.';
-  return getTimes(date, now).length > 0 ? undefined : 'No times are left on this day. Choose another date.';
+function checkDate(date: string, freeTimes: readonly string[], now: Date): string | undefined {
+  if (readIndianInput(`${date}T00:00`) === null) return 'Choose a date.';
+  if (date < getIndianDay(now)) return 'Choose today or a later date.';
+  if (date > getLastDay(now)) return `Choose a date in the next ${MAX_DAYS_AHEAD} days.`;
+  return freeTimes.length > 0 ? undefined : 'No times are left on this day. Choose another date.';
 }
 
-export function checkBooking(values: BookingValues, now: Date): FormErrors<BookingField> {
-  const dateError = checkDate(values.date, now);
-  const isTimeOpen = getTimes(values.date, now).includes(values.time);
+export function checkBooking(
+  values: BookingValues,
+  now: Date,
+  taken: TakenTimes = NOTHING_TAKEN,
+): FormErrors<BookingField> {
+  const freeTimes = getTimes(values.date, now).filter((time) => !taken.has(toTakenTime(values.date, time)));
+  const dateError = checkDate(values.date, freeTimes, now);
   return collectErrors<BookingField>({
-    name: checkText(values.name, 'Enter your name.'),
-    email: checkEmail(values.email),
-    phone: checkPhone(values.phone),
+    name: checkText(values.name, 'Enter your name.') ?? checkLength(values.name, MAX_LENGTHS.name),
+    email: checkEmail(values.email) ?? checkLength(values.email, MAX_LENGTHS.email),
+    phone: checkPhone(values.phone) ?? checkLength(values.phone, MAX_LENGTHS.phone),
     service: getServiceLabel(values.service) ? undefined : 'Choose a service.',
     date: dateError,
     // Without a valid date there are no times yet, so one message is enough.
-    time: dateError || isTimeOpen ? undefined : 'Choose a time.',
-    notes: undefined,
+    time: dateError || freeTimes.includes(values.time) ? undefined : 'Choose a time.',
+    notes: checkLength(values.notes, MAX_LENGTHS.notes),
   });
 }
 

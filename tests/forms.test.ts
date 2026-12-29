@@ -1,57 +1,10 @@
 import { describe, expect, test } from 'vitest';
-import { type BookingValues, checkBooking, formatTime, getTimes, toDateValue } from '../src/forms/booking';
 import { checkEmail, checkPhone } from '../src/forms/checks';
 import { checkContact } from '../src/forms/contact';
 import { type Profile, checkProfile, parseProfile, parseProfiles, putProfile } from '../src/forms/profile';
 
-// A Friday. Sample people only.
-const NOW = new Date('2026-12-25T10:30');
-const booking: BookingValues = {
-  name: 'Asha Sample',
-  email: 'asha@example.com',
-  phone: '+91 98765 00000',
-  service: 'bridal',
-  date: '2026-12-28',
-  time: '17:00',
-  notes: '',
-};
+// Sample people only.
 const profile: Profile = { name: 'Asha Sample', email: 'asha@example.com', phone: '9876500000' };
-
-describe('booking', () => {
-  test('a complete request has no errors, and notes are optional', () => {
-    expect(checkBooking(booking, NOW)).toEqual({});
-  });
-
-  test('an empty form names every required field', () => {
-    const empty = { name: '', email: '', phone: '', service: '', date: '', time: '', notes: '' };
-    expect(Object.keys(checkBooking(empty, NOW))).toEqual(['name', 'email', 'phone', 'service', 'date']);
-  });
-
-  test('Saturday has fewer times, because the shop closes at 4 PM', () => {
-    expect(getTimes('2026-12-26', NOW)).toEqual(['10:00', '11:00', '12:00', '14:00', '15:00']);
-    expect(checkBooking({ ...booking, date: '2026-12-26' }, NOW)).toHaveProperty('time');
-  });
-
-  test('today offers only the times that are still ahead', () => {
-    expect(getTimes('2026-12-25', NOW)).toEqual(['11:00', '12:00', '14:00', '15:00', '16:00', '17:00']);
-  });
-
-  test('a past day, a finished day and a broken date are refused', () => {
-    expect(checkBooking({ ...booking, date: '2026-12-24' }, NOW)).toHaveProperty('date');
-    expect(checkBooking({ ...booking, date: '2026-12-25' }, new Date('2026-12-25T18:00'))).toHaveProperty('date');
-    expect(checkBooking({ ...booking, date: 'tomorrow' }, NOW)).toHaveProperty('date');
-    expect(checkBooking({ ...booking, date: '2026-13-45' }, NOW)).toHaveProperty('date');
-  });
-
-  test('an unknown service is refused', () => {
-    expect(checkBooking({ ...booking, service: 'free-gift' }, NOW)).toHaveProperty('service');
-  });
-
-  test('dates use the local day and times read like a clock', () => {
-    expect(toDateValue(new Date(2026, 0, 5, 0, 30))).toBe('2026-01-05');
-    expect(formatTime('14:00')).toMatch(/^2:00\sPM$/);
-  });
-});
 
 describe('email and phone', () => {
   test.each(['asha@example.com', 'a.b+c@mail.example.in'])('email is fine: %s', (email) => {

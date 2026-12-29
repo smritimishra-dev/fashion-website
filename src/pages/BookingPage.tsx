@@ -14,9 +14,10 @@ import {
   checkBooking,
   formatDate,
   formatTime,
+  getIndianDay,
+  getLastDay,
   getServiceLabel,
   getTimes,
-  toDateValue,
 } from '../forms/booking';
 import { currentProfile } from '../forms/profile';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -110,13 +111,14 @@ function BookingForm({ onSave }: { onSave: (values: BookingValues) => boolean })
                   <input
                     {...control}
                     type="date"
-                    min={toDateValue(now)}
+                    min={getIndianDay(now)}
+                    max={getLastDay(now)}
                     value={date}
                     onChange={(event) => setDate(event.target.value)}
                   />
                 )}
               </FormField>
-              <FormField name="time" label="Time" error={errors.time}>
+              <FormField name="time" label="Time in Mumbai" error={errors.time}>
                 {(control) => (
                   // The times depend on the day, so another day starts a new choice.
                   <select {...control} key={date} defaultValue="" disabled={times.length === 0}>
