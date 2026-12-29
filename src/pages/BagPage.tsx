@@ -21,7 +21,7 @@ export function BagPage() {
   const catalogue = useCatalogue();
   const savedLines = getShownItems(catalogue, useSavedValue(bag));
   const showToast = useToast();
-  useEffect(() => catalogueStore.showLateAnswerAtOnce(), []);
+  useEffect(() => catalogueStore.showAnswersAtOnce(), []);
 
   const lines = catalogue ? priceLines(catalogue, savedLines) : [];
   const missingCount = countPieces(savedLines) - countPieces(lines);

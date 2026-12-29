@@ -25,13 +25,27 @@ function forgetScrollPositionsOnNewVisit(): void {
 
 forgetScrollPositionsOnNewVisit();
 
+/** From another tab, another window or a locked phone. */
+function askAgainOnReturn(): () => void {
+  const comeBack = () => {
+    if (document.visibilityState === 'visible') catalogueStore.comeBack();
+  };
+  document.addEventListener('visibilitychange', comeBack);
+  window.addEventListener('focus', comeBack);
+  return () => {
+    document.removeEventListener('visibilitychange', comeBack);
+    window.removeEventListener('focus', comeBack);
+  };
+}
+
 export function Layout() {
   const { pathname, search } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
   const isReady = useCatalogue() !== null;
   // Before the new page is painted.
-  useLayoutEffect(catalogueStore.showLateAnswer, [pathname]);
+  useLayoutEffect(catalogueStore.openPage, [pathname]);
+  useEffect(askAgainOnReturn, []);
   useScrollReveal(mainRef, pathname, isReady);
   useEffect(catchEarlyClicks, []);
 
