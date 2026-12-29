@@ -17,6 +17,8 @@ export type FailureReason =
   | 'signed-out'
   | 'not-allowed'
   | 'id-taken'
+  /** Only a removed product can be deleted for good. */
+  | 'not-hidden'
   /** The sizes of the stock and the department do not belong together. */
   | 'wrong-sizes'
   /** No connection, or anything else that went wrong. */
@@ -47,6 +49,10 @@ export interface AdminSource {
   getProduct(id: string): Promise<CatalogueProduct | null>;
   addProduct(product: NewProduct): Promise<void>;
   saveProduct(id: string, details: ProductDetails): Promise<void>;
+  /** Hidden is what the pages call removed: not in the shop, but still here. */
+  setHidden(id: string, hidden: boolean): Promise<void>;
+  /** For good, with its stock and its uploaded photos. Only a hidden product can be deleted. */
+  deleteProduct(id: string): Promise<{ readonly arePhotosDeleted: boolean }>;
   saveStock(id: string, quantities: Quantities): Promise<void>;
 
   /** Also a sale that is planned or over. Null when there is none. */

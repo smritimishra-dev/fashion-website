@@ -53,6 +53,20 @@ export function createSupabaseSource(client: SupabaseClient): AdminSource {
     return readSaleRow(answer.data?.[0]);
   }
 
+  /** Also the earlier photos of the product: they are all in a folder with its id. */
+  async function deletePhotos(productId: string, image: string | null): Promise<boolean> {
+    const bucket = client.storage.from(PHOTO_BUCKET);
+    const { data: files, error } = await bucket.list(productId, { limit: 1000 });
+    if (error) return false;
+    const paths = new Set(files.map((file) => `${productId}/${file.name}`));
+    // The photos of the first catalogue are files of the website and stay.
+    if (image && !image.startsWith('/assets/')) paths.add(image);
+    if (paths.size === 0) return true;
+    // Storage leaves out what it did not delete, without an error.
+    const answer = await bucket.remove([...paths]);
+    return answer.data?.length === paths.size;
+  }
+
   return {
     async getSession() {
       const { data, error } = await client.auth.getSession();
@@ -97,6 +111,19 @@ export function createSupabaseSource(client: SupabaseClient): AdminSource {
       check(answer);
       // A refused update is not an error for the database: it just changes no row.
       if (answer.data?.length !== 1) throw new SourceError('not-allowed');
+    },
+    async setHidden(id, hidden) {
+      const answer = await client.from('products').update({ hidden }).eq('id', id).select('id');
+      check(answer);
+      if (answer.data?.length !== 1) throw new SourceError('not-allowed');
+    },
+    async deleteProduct(id) {
+      // The database deletes nothing when the product is not hidden, and it deletes the stock by itself.
+      const answer = await client.from('products').delete().eq('id', id).select('id, image');
+      check(answer);
+      const [deleted] = answer.data ?? [];
+      if (!deleted) throw new SourceError('not-hidden');
+      return { arePhotosDeleted: await deletePhotos(id, deleted.image as string | null) };
     },
     async saveStock(id, quantities) {
       check(await client.rpc('save_stock', { target_product: id, quantities }));

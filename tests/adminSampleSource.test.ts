@@ -31,6 +31,8 @@ test('without a login or without admin rights nothing can be read or changed', a
       source.addProduct({ ...details, id: 'new-product' }),
       source.saveProduct(id, details),
       source.saveStock(id, COUNT),
+      source.setHidden(id, true),
+      source.deleteProduct(id),
       source.getSale(),
       source.saveSale(SALE),
       source.endSale(),
@@ -57,6 +59,22 @@ test('an admin adds, hides and counts a product', async () => {
     stock: { quantities: COUNT, isSample: false },
   });
   expect(await source.listProducts()).toHaveLength(PRODUCTS.length + 1);
+});
+
+test('only a removed product can be deleted for good', async () => {
+  const source = await openAs('admin@example.com');
+  const { id } = (await source.listProducts())[0]!;
+  await expect(source.deleteProduct(id)).rejects.toEqual(new SourceError('not-hidden'));
+  await source.setHidden(id, true);
+  expect(await source.getProduct(id)).toMatchObject({ hidden: true });
+  await source.setHidden(id, false);
+  await expect(source.deleteProduct(id)).rejects.toEqual(new SourceError('not-hidden'));
+
+  await source.setHidden(id, true);
+  await source.deleteProduct(id);
+  expect(await source.getProduct(id)).toBeNull();
+  expect(await source.listProducts()).toHaveLength(PRODUCTS.length - 1);
+  await expect(source.deleteProduct(id)).rejects.toEqual(new SourceError('not-hidden'));
 });
 
 test('an admin starts, changes and ends the sale', async () => {

@@ -64,7 +64,7 @@ export function EditProductPage() {
   async function save(product: CatalogueProduct, values: ProductValues, photo: File | null) {
     const image = photo ? await source.uploadPhoto(product.id, photo) : product.image;
     await source.saveProduct(product.id, readProductDetails(values, image));
-    showToast({ text: `${values.name} saved.` });
+    showToast({ text: values.shown ? `${values.name} saved.` : `${values.name} saved. It is under Removed, not in the shop.` });
     await navigate('/admin');
   }
 

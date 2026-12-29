@@ -99,6 +99,50 @@ test('an update that changes no row counts as refused', async () => {
   expect(requests[0]?.body).not.toHaveProperty('id');
 });
 
+test('removing changes only "hidden", so an old page cannot overwrite anything else', async () => {
+  const { source, requests } = connect([200, [{ id: 'silk-saree' }]], [200, []]);
+  await source.setHidden('silk-saree', true);
+  expect(requests[0]).toMatchObject({ method: 'PATCH', body: { hidden: true } });
+  expect(Object.keys(requests[0]?.body as object)).toEqual(['hidden']);
+  await expect(source.setHidden('silk-saree', false)).rejects.toEqual(new SourceError('not-allowed'));
+});
+
+test('deleting for good also takes every uploaded photo of the product', async () => {
+  const [now, earlier] = ['silk-saree/0a.webp', 'silk-saree/0b.webp'];
+  const { source, requests } = connect(
+    [200, [{ id: 'silk-saree', image: now }]],
+    [200, [{ name: '0a.webp' }, { name: '0b.webp' }]],
+    [200, [{ name: now }, { name: earlier }]],
+  );
+  expect(await source.deleteProduct('silk-saree')).toEqual({ arePhotosDeleted: true });
+  expect(requests[0]).toMatchObject({ method: 'DELETE' });
+  expect(requests[0]?.path).toContain('id=eq.silk-saree');
+  expect(requests[1]?.body).toMatchObject({ prefix: 'silk-saree' });
+  expect(requests[2]).toMatchObject({ method: 'DELETE', body: { prefixes: [now, earlier] } });
+  expect(requests).toHaveLength(3);
+});
+
+test('a photo of the first catalogue is never deleted', async () => {
+  const { source, requests } = connect([200, [{ id: 'silk-saree', image: '/assets/explore 1.jpg' }]], [200, []]);
+  expect(await source.deleteProduct('silk-saree')).toEqual({ arePhotosDeleted: true });
+  expect(requests.map(({ path }) => path).filter((path) => path.includes('/assets/'))).toEqual([]);
+  expect(requests).toHaveLength(2);
+});
+
+test('when the database deletes nothing, no photo is touched', async () => {
+  const { source, requests } = connect([200, []]);
+  await expect(source.deleteProduct('silk-saree')).rejects.toEqual(new SourceError('not-hidden'));
+  expect(requests).toHaveLength(1);
+});
+
+test('a photo that stays behind is reported, not hidden', async () => {
+  const row = { id: 'silk-saree', image: 'silk-saree/0a.webp' };
+  const refused = connect([200, [row]], [200, [{ name: '0a.webp' }]], [200, []]);
+  expect(await refused.source.deleteProduct('silk-saree')).toEqual({ arePhotosDeleted: false });
+  const noConnection = connect([200, [row]]);
+  expect(await noConnection.source.deleteProduct('silk-saree')).toEqual({ arePhotosDeleted: false });
+});
+
 test('all sizes are saved in one step', async () => {
   const { source, requests } = connect([204, null]);
   await source.saveStock('silk-saree', COUNT);

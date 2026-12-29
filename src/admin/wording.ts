@@ -10,6 +10,7 @@ export const FAILURE_TEXTS: Readonly<Record<FailureReason, string>> = {
   'signed-out': 'You are logged out. Log in again in a new tab, then try again here.',
   'not-allowed': 'This account may not do that. Nothing was changed.',
   'id-taken': 'Another product with this name was added just now. Please save again.',
+  'not-hidden': 'Nothing was deleted: the product is in the shop again, or it is already gone. Reload the page.',
   'wrong-sizes': 'The sizes do not fit the department of this product. Nothing was changed. Reload the page.',
   unavailable: 'The database did not answer. Check the connection and try again.',
 };

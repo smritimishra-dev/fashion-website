@@ -209,7 +209,7 @@ html:has(.page) {
 
 .row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) minmax(150px, auto);
+  grid-template-columns: 56px minmax(0, 1fr) 150px 110px;
   align-items: center;
   gap: 4px 20px;
   padding: 10px 12px;
@@ -218,6 +218,59 @@ html:has(.page) {
 .row:hover,
 .row:focus-within {
   background: var(--soft);
+}
+
+/* The removed ones have two buttons, one above the other. */
+.rowActions {
+  display: grid;
+  justify-items: end;
+}
+
+.rowActions > button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.rowActions > button:hover,
+.rowActions > button:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* The question before a product is deleted for good. */
+.question {
+  width: min(480px, calc(100vw - 32px));
+  padding: clamp(24px, 5vw, 36px);
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+}
+
+.question::backdrop {
+  background: rgb(26 23 22 / 40%);
+}
+
+.question h2 {
+  font-size: var(--text-large);
+  overflow-wrap: anywhere;
+}
+
+.question p {
+  margin-top: 12px;
+}
+
+.question div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .thumbnail {
@@ -241,12 +294,6 @@ html:has(.page) {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
-}
-
-.state {
-  color: var(--black);
-  font-size: 0.9rem;
-  font-weight: 500;
 }
 
 .stock a {
@@ -399,10 +446,20 @@ html:has(.page) {
   }
 
   .thumbnail {
-    grid-row: span 2;
+    grid-row: span 3;
   }
 
-  .stock {
+  .stock,
+  .rowActions {
     grid-column: 2;
+  }
+
+  .rowActions {
+    display: flex;
+    gap: 20px;
+  }
+
+  .rowActions > button {
+    padding: 0;
   }
 }

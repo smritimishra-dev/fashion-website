@@ -102,6 +102,22 @@ export function createSampleSource(mode: string | null = null, delayMs = mode ==
       checkType(details);
       change(id, details);
     },
+    async setHidden(id, hidden) {
+      await checkAdmin();
+      if (!hidden && !find(id).image) throw new SourceError('unavailable');
+      change(id, { hidden });
+    },
+    async deleteProduct(id) {
+      await checkAdmin();
+      if (!products.find((product) => product.id === id)?.hidden) throw new SourceError('not-hidden');
+      products = products.filter((product) => product.id !== id);
+      for (const [path, url] of photoUrls) {
+        if (!path.startsWith(`${id}/`)) continue;
+        URL.revokeObjectURL(url);
+        photoUrls.delete(path);
+      }
+      return { arePhotosDeleted: true };
+    },
     async saveStock(id, quantities) {
       await checkAdmin();
       const sizes: readonly string[] = getSizes(find(id).department);
