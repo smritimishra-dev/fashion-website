@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department } from '../data/departments';
+import { hasPictureStart } from '../data/departmentStarts';
 import type { PageLink } from '../data/navigation';
 import { getCouturePath } from '../data/products';
 import { getShownItems } from '../data/shopCatalogue';
@@ -142,8 +143,8 @@ export function Header() {
     <header
       ref={headerRef}
       className={styles.header}
-      // On Home the header starts as white text on the film.
-      data-clear={pathname === '/' && !isScrolled && !isMenuOpen}
+      // White text on the picture, until the visitor scrolls.
+      data-clear={hasPictureStart(pathname, catalogue?.products ?? null) && !isScrolled && !isMenuOpen}
       data-away={isGoingDown && !isMenuOpen}
       data-new-page={isNewPage && !isMenuOpen}
     >

@@ -129,7 +129,7 @@
   color: var(--white);
 }
 
-/* A quiet grey that keeps white text readable on every picture of the film. */
+/* A quiet grey that keeps white text readable on every picture. */
 .header[data-clear='true'] .departments a[aria-current] {
   background: rgb(84 78 74 / 85%);
 }

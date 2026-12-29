@@ -1,7 +1,9 @@
+import { DepartmentStart } from '../components/DepartmentStart';
 import { Link } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
 import { ProductGrid } from '../components/ProductGrid';
 import { DEPARTMENT_NAMES, type Department } from '../data/departments';
+import { getStartPhotos } from '../data/departmentStarts';
 import { countDesigns, getDepartmentProducts } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useCatalogue } from '../store/useCatalogue';
@@ -37,6 +39,10 @@ export function DepartmentPage({ department }: { department: Department }) {
         </Link>
       </section>
     );
+  }
+  const photos = getStartPhotos(products, department);
+  if (photos.length > 0) {
+    return <DepartmentStart key={department} department={department} photos={photos} products={products} />;
   }
   return (
     <section className="section">

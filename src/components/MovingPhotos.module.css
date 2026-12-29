@@ -1,0 +1,49 @@
+.photos {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  background: var(--black);
+}
+
+/* A little larger than the screen, so a thin border at the edge of a photo stays outside. */
+.photo {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  max-width: none;
+  height: 106%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+/* The new photo appears on top, the one before stays below it until then. */
+.photo[data-turn='shown'] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 1200ms var(--ease);
+}
+
+.photo[data-turn='leaving'] {
+  opacity: 1;
+}
+
+.photo[data-loading='true'] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo[data-turn='shown'],
+  .photo[data-turn='leaving'] {
+    animation: come-closer 12s linear infinite alternate;
+  }
+
+  .photos[data-playing='false'] .photo {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes come-closer {
+  to {
+    transform: scale(1.1);
+  }
+}

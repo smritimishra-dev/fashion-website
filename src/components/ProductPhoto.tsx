@@ -3,7 +3,7 @@ import type { Product } from '../data/products';
 import styles from './ProductPhoto.module.css';
 
 /** Hides only a photo that is really still loading, so one from the cache is there at once. */
-function markWhileLoading(image: HTMLImageElement | null) {
+export function markWhileLoading(image: HTMLImageElement | null) {
   if (image && !image.complete) image.dataset.loading = 'true';
 }
 

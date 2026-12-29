@@ -1,0 +1,25 @@
+.heading {
+  margin-bottom: clamp(28px, 4vw, 48px);
+  text-align: center;
+}
+
+.heading h2 {
+  font-size: var(--text-page);
+}
+
+.heading h2:focus {
+  outline: none;
+}
+
+.heading p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--text-large);
+}
+
+/* Without motion the header stays in its place, so the designs stop below it. */
+@media (prefers-reduced-motion: reduce) {
+  .designs {
+    scroll-margin-top: var(--header-height);
+  }
+}
