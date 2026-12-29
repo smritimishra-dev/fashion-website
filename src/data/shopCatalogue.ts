@@ -1,5 +1,6 @@
 // What the shop pages show: the products and what is sold out. Nothing from the database is used unchecked.
 import { readDepartment } from './departments';
+import { type Sale, isPercent, readSaleRow } from './offers';
 import {
   PRODUCTS,
   type Product,
@@ -14,13 +15,15 @@ export interface ShopCatalogue {
   readonly products: readonly Product[];
   /** Counted, and no piece left. Everything else is shown as normal. */
   readonly soldOut: ReadonlySet<string>;
+  /** The sale that was running when the database answered. */
+  readonly sale: Sale | null;
   /** False when the database gave no answer. Then a product that is missing here can still exist. */
   readonly isComplete: boolean;
 }
 
 /** When no database is connected, there is nothing else that could be missing. */
 export function getBuiltInCatalogue(isComplete: boolean): ShopCatalogue {
-  return { products: PRODUCTS, soldOut: new Set(), isComplete };
+  return { products: PRODUCTS, soldOut: new Set(), sale: null, isComplete };
 }
 
 // Reading the answers of the database
@@ -61,6 +64,8 @@ function readProduct(row: Row, photoFolder: string): Product | null {
     id,
     name,
     price,
+    // A discount that makes no sense is left out, and the product keeps its normal price.
+    ...(isPercent(row.discount_percent) && { discount: row.discount_percent }),
     image,
     description,
     colour,
@@ -78,7 +83,12 @@ function getSizeKey(productId: string, size: string): string {
 }
 
 /** Leaves out broken rows. Fails when no row can be used, because then the answer itself is wrong. */
-export function readShopCatalogue(productRows: unknown, sizeRows: unknown, photoFolder: string): ShopCatalogue {
+export function readShopCatalogue(
+  productRows: unknown,
+  sizeRows: unknown,
+  saleRows: unknown,
+  photoFolder: string,
+): ShopCatalogue {
   const rows = readRows(productRows);
   const products = rows.flatMap((row) => readProduct(row, photoFolder) ?? []);
   if (rows.length > 0 && products.length === 0) throw new Error('The database sent no usable product');
@@ -88,6 +98,7 @@ export function readShopCatalogue(productRows: unknown, sizeRows: unknown, photo
   return {
     products,
     soldOut: new Set(soldOutRows.map((row) => getSizeKey(String(row.product_id), String(row.size)))),
+    sale: readSaleRow(readRows(saleRows)[0]),
     isComplete: true,
   };
 }

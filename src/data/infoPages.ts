@@ -162,7 +162,7 @@ const PAYMENTS: InfoContent = {
       heading: 'Prices',
       paragraphs: [
         'Prices are shown in Indian rupees. They belong to the demo and are not an offer to sell.',
-        'The total in your bag is the price of each piece times the quantity. Nothing is added, and sold out pieces are not counted.',
+        'The total in your bag is the price of each piece times the quantity. A reduced piece counts with its new price. Nothing is added, and sold out pieces are not counted.',
       ],
     },
     {

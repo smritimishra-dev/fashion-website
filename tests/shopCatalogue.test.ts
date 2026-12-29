@@ -32,7 +32,15 @@ const SAREE = {
 };
 const NECKLACE = { ...SAREE, id: 'necklace', department: 'jewellery', type: null, price: 2500 };
 
-const read = (rows: unknown, sizes: unknown = []) => readShopCatalogue(rows, sizes, PHOTOS);
+const read = (rows: unknown, sizes: unknown = [], sales: unknown = []) =>
+  readShopCatalogue(rows, sizes, sales, PHOTOS);
+const SALE = {
+  name: 'Festive Sale',
+  percent: 20,
+  departments: ['couture'],
+  starts_at: '2026-12-01T00:00:00+00:00',
+  ends_at: null,
+};
 const answer = (product_id: string, size: string, is_available: unknown) => ({ product_id, size, is_available });
 
 function find(catalogue: ShopCatalogue, id: string): Product {
@@ -121,6 +129,35 @@ test('the bag uses the price of the database', () => {
   const lines = parseBag([{ id: product!.id, size: 'M', quantity: 2, price: 1 }]);
   const changed = read([{ ...SAREE, id: product!.id, price: 12345 }]);
   expect(priceLines(changed, lines)[0]).toMatchObject({ total: 24690, product: { price: 12345 } });
+});
+
+test('a discount of the database is used, and a broken one leaves the normal price', () => {
+  expect(read([{ ...SAREE, discount_percent: 20 }]).products[0]).toMatchObject({ price: 45000, discount: 20 });
+  for (const discount_percent of [null, 0, 91, 12.5, '20', undefined]) {
+    const [product] = read([{ ...SAREE, discount_percent }]).products;
+    expect(product, String(discount_percent)).toMatchObject({ id: 'silk-saree', price: 45000 });
+    expect(product, String(discount_percent)).not.toHaveProperty('discount');
+  }
+});
+
+test('the sale of the database is used, and a broken one leaves the normal prices', () => {
+  expect(read([SAREE], [], [SALE]).sale).toMatchObject({ name: 'Festive Sale', percent: 20 });
+  for (const sales of [[], [null], [{ ...SALE, percent: 200 }], [{}]]) {
+    expect(read([SAREE], [], sales)).toMatchObject({ sale: null, products: [{ price: 45000 }] });
+  }
+});
+
+test('the bag adds up the reduced prices, and each piece is rounded by itself', () => {
+  const rows = [{ ...SAREE, price: 995, discount_percent: 10 }, { ...SAREE, id: 'gown', price: 10000 }, NECKLACE];
+  const lines = parseBag([
+    { id: 'silk-saree', size: 'M', quantity: 3 },
+    { id: 'gown', size: 'M', quantity: 2 },
+    { id: 'necklace', size: 'One size', quantity: 1 },
+  ]);
+  const totals = (sales: unknown) => priceLines(read(rows, [], sales), lines).map((line) => line.total);
+  expect(totals([])).toEqual([896 * 3, 20000, 2500]);
+  // The sale is bigger than the 10% of the first one, and jewellery is not part of it.
+  expect(totals([SALE])).toEqual([796 * 3, 16000, 2500]);
 });
 
 test('without an answer nothing is taken out of the bag or the wishlist', () => {
@@ -218,16 +255,17 @@ test('a saved size that no longer fits the product is shown as one that does', (
   expect(priced.map((line) => line.size)).toEqual(['L', 'One size']);
 });
 
-test('the request uses only the publishable key and needs no stock answer', async () => {
+test('the request uses only the publishable key and needs no answer about the stock or the sale', async () => {
   const requests: [address: string, headers: unknown][] = [];
   vi.stubGlobal('fetch', async (address: string, init: RequestInit) => {
     requests.push([address, init.headers]);
-    return address.includes('get_availability') ? new Response('', { status: 500 }) : Response.json([SAREE]);
+    return address.includes('products?') ? Response.json([SAREE]) : new Response('', { status: 500 });
   });
   const catalogue = await loadShopCatalogue('https://example.test', 'sb_publishable_invented');
   expect(catalogue).toMatchObject({ products: [{ id: 'silk-saree' }], isComplete: true });
   expect(catalogue.soldOut.size).toBe(0);
-  expect(requests).toHaveLength(2);
+  expect(catalogue.sale).toBeNull();
+  expect(requests).toHaveLength(3);
   for (const [, headers] of requests) expect(headers).toEqual({ apikey: 'sb_publishable_invented' });
 });
 

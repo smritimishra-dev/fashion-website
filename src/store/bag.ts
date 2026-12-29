@@ -1,3 +1,4 @@
+import { getOffer } from '../data/offers';
 import {
   ONE_SIZE,
   type Product,
@@ -61,14 +62,15 @@ function fitSize(product: Product, size: StockSize): StockSize {
   return sizes.includes(DEFAULT_SIZE) ? DEFAULT_SIZE : ONE_SIZE;
 }
 
-/** The lines whose product is in the shop, with its present price. */
+/** The lines whose product is in the shop, with its present price, reduced or not. */
 export function priceLines(catalogue: ShopCatalogue, lines: readonly BagLine[]): PricedBagLine[] {
   return lines.flatMap((line) => {
     const product = getProduct(catalogue.products, line.id);
     if (!product) return [];
     const shownSize = fitSize(product, line.size);
     const isSoldOut = isSizeSoldOut(catalogue, product, shownSize);
-    return [{ ...line, product, shownSize, isSoldOut, total: isSoldOut ? 0 : product.price * line.quantity }];
+    const { price } = getOffer(product, catalogue.sale);
+    return [{ ...line, product, shownSize, isSoldOut, total: isSoldOut ? 0 : price * line.quantity }];
   });
 }
 

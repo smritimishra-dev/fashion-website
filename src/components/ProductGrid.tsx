@@ -1,8 +1,9 @@
 import { useViewTransitionState } from 'react-router';
-import { type Product, formatPrice, getProductPath } from '../data/products';
+import { type Product, getProductPath } from '../data/products';
 import { isSoldOut } from '../data/shopCatalogue';
 import { useCatalogue } from '../store/useCatalogue';
 import { Link } from './Link';
+import { Price } from './Price';
 import styles from './ProductGrid.module.css';
 import { ProductPhoto } from './ProductPhoto';
 import { WishlistButton } from './WishlistButton';
@@ -85,7 +86,9 @@ function Card({ product, isPriority, isWishlist }: CardProps) {
           <Link to={path}>{product.name}</Link>
         </h3>
         <p className={styles.colour}>{product.colour}</p>
-        <p>{formatPrice(product.price)}</p>
+        <p>
+          <Price product={product} />
+        </p>
         {catalogue && isSoldOut(catalogue, product) && <p className={styles.colour}>Sold out</p>}
       </div>
       <div className={styles.wishlist}>

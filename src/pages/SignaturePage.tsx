@@ -1,10 +1,11 @@
 import { useViewTransitionState } from 'react-router';
 import { Link } from '../components/Link';
 import { PageIntro } from '../components/PageIntro';
+import { Price } from '../components/Price';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { WishlistButton } from '../components/WishlistButton';
 import { getPhotoSize, getPhotoTransition } from '../components/photoSize';
-import { type Product, formatPrice, getCollection, getProductPath, getSignatureText } from '../data/products';
+import { type Product, getCollection, getProductPath, getSignatureText } from '../data/products';
 import { isSoldOut } from '../data/shopCatalogue';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useCatalogue } from '../store/useCatalogue';
@@ -54,7 +55,7 @@ function Piece({ product, isPriority }: { product: Product; isPriority: boolean 
       <div className={styles.text}>
         <h2>{product.name}</h2>
         <p className={styles.price}>
-          {formatPrice(product.price)}
+          <Price product={product} />
           {catalogue && isSoldOut(catalogue, product) && ', sold out'}
         </p>
         <p>{product.description}</p>

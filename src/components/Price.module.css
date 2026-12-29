@@ -1,0 +1,23 @@
+.price {
+  position: relative; /* The words for screen readers stay here. */
+  word-spacing: 0.35em;
+}
+
+/* Each part stays in one piece when there is not enough room for all three. */
+.price > span {
+  white-space: nowrap;
+  word-spacing: 0;
+}
+
+.price s,
+.percent {
+  color: var(--text-muted);
+}
+
+.price s {
+  text-decoration-thickness: 1px;
+}
+
+.percent {
+  font-size: 0.9rem;
+}

@@ -3,9 +3,10 @@ import { BuyBox } from '../components/BuyBox';
 import { ColourShelf } from '../components/ColourShelf';
 import { Link } from '../components/Link';
 import { PhotoStage } from '../components/PhotoStage';
+import { Price } from '../components/Price';
 import { WishlistButton } from '../components/WishlistButton';
 import { getPhotoTransition } from '../components/photoSize';
-import { type Product, formatPrice, getProduct, getProductPath } from '../data/products';
+import { type Product, getProduct, getProductPath } from '../data/products';
 import type { ShopCatalogue } from '../data/shopCatalogue';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useCatalogue } from '../store/useCatalogue';
@@ -66,7 +67,9 @@ function ProductDetails({ product, catalogue }: { product: Product; catalogue: S
         <div className={styles.first}>
           <div className={styles.title}>
             <h1>{product.name}</h1>
-            <p className={styles.price}>{formatPrice(product.price)}</p>
+            <p className={styles.price}>
+              <Price product={product} />
+            </p>
           </div>
           <div className={styles.photo}>
             <PhotoStage product={product} transition={isChanging ? getPhotoTransition(product) : undefined} />

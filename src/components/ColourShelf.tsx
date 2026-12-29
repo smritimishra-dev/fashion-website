@@ -1,7 +1,8 @@
 import { type CSSProperties, useState } from 'react';
-import { type Product, formatPrice, getProduct, getProductPath } from '../data/products';
+import { type Product, getProduct, getProductPath } from '../data/products';
 import styles from './ColourShelf.module.css';
 import { Link } from './Link';
+import { Price } from './Price';
 import { ProductPhoto } from './ProductPhoto';
 
 /** From light to dark along the colour circle. "focus" is where the garment is in the photo, from the left. */
@@ -50,7 +51,9 @@ export function ColourShelf({ products, exceptId }: ColourShelfProps) {
               <p className={styles.colour}>{product.colour}</p>
               <div className={styles.more}>
                 <p>{product.name}</p>
-                <p className={styles.price}>{formatPrice(product.price)}</p>
+                <p className={styles.price}>
+                  <Price product={product} />
+                </p>
               </div>
             </div>
           </Link>

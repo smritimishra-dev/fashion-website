@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from '../components/Link';
+import { Price } from '../components/Price';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { QuantityPicker } from '../components/QuantityPicker';
 import { NOT_SAVED, useToast } from '../components/Toast';
@@ -73,7 +74,9 @@ export function BagPage() {
                 <p>
                   {line.product.colour}, {describeSize(line.shownSize)}
                 </p>
-                <p>{formatPrice(line.product.price)}</p>
+                <p>
+                  <Price product={line.product} />
+                </p>
                 {line.isSoldOut && <p className={styles.soldOut}>Sold out. It is not part of the total.</p>}
                 <div className={styles.controls}>
                   {!line.isSoldOut && (

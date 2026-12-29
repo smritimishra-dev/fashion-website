@@ -38,8 +38,10 @@ export interface Product {
   /** Used in links and in saved bags. Never change it. */
   readonly id: string;
   readonly name: string;
-  /** Whole rupees. */
+  /** Whole rupees, without any discount. What a customer pays comes from getOffer in offers.ts. */
   readonly price: number;
+  /** The product's own discount in percent. */
+  readonly discount?: number;
   /** One photo belongs to one product. */
   readonly image: string;
   readonly description: string;

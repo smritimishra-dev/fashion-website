@@ -3,7 +3,12 @@ import { PRODUCTS } from '../src/data/products';
 import type { ShopCatalogue } from '../src/data/shopCatalogue';
 import { LONGEST_WAIT_MS, createCatalogueStore } from '../src/store/catalogueStore';
 
-const FROM_DATABASE: ShopCatalogue = { products: PRODUCTS.slice(0, 1), soldOut: new Set(), isComplete: true };
+const FROM_DATABASE: ShopCatalogue = {
+  products: PRODUCTS.slice(0, 1),
+  soldOut: new Set(),
+  sale: null,
+  isComplete: true,
+};
 
 beforeEach(() => {
   vi.useFakeTimers();
