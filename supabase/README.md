@@ -9,8 +9,8 @@ Do the steps in this order, and go on only when the check of a step is right.
 Steps 1 to 4 are done on the live project, and every line of checks 1 to 3 said `true`.
 
 To run a file: open the SQL Editor in the Supabase dashboard, start a new query, paste the **whole**
-file and press Run. Each file in `checks/` only reads. Checks 1 to 3 show a list with a column `ok`,
-and every line must say `true`.
+file and press Run. Each file in `checks/` only reads. All of them except check 4 show a list with a
+column `ok`, and every line must say `true`.
 
 | Step | Do | Then check |
 | --- | --- | --- |
@@ -22,8 +22,12 @@ and every line must say `true`.
 | 6 | Add the admin, see [Add an admin](#add-an-admin) | `checks/4_users.sql`: `can_log_in` is true for both, `is_admin` only for the admin |
 | 7 | Log in at `/admin` as the admin | The list shows 24 products, without the words "Sample mode" at the top |
 | 8 | Log in as the other user | The page says "No admin rights" |
+| 9 | Run `migrations/20261229000100_discount_sale_delete.sql`, see [Discounts, the sale and deleting](#discounts-the-sale-and-deleting) | `checks/5_discount_sale_delete.sql`: 14 lines. The Table Editor shows the empty table `sale` |
 
-Steps 2 and 3 work only once. `seed.sql` can run again: it adds what is missing and changes nothing else.
+After step 9, check 1 no longer fits: it says `false` for the number of tables and rules, and for "logged-in
+users delete products". Check 5 replaces it.
+
+Steps 2, 3 and 9 work only once. `seed.sql` can run again: it adds what is missing and changes nothing else.
 
 ### When something is not right
 
@@ -37,14 +41,57 @@ Steps 2 and 3 work only once. `seed.sql` can run again: it adds what is missing 
 
 ## Who may do what
 
-| Who | Products | Stock | Photos | Admins |
-| --- | --- | --- | --- | --- |
-| Visitor | read shown ones | available: yes or no | open by address | nothing |
-| Logged in, no admin | read shown ones | available: yes or no | open by address | nothing |
-| Admin | read all, add, change | read, change | list, add, replace, remove | see the own row |
+| Who | Products | Sale | Stock | Photos | Admins |
+| --- | --- | --- | --- | --- | --- |
+| Visitor | read shown ones | read while it runs | available: yes or no | open by address | nothing |
+| Logged in, no admin | read shown ones | read while it runs | available: yes or no | open by address | nothing |
+| Admin | read all, add, change, delete hidden ones | read, start, change, end | read, change | list, add, replace, remove | see the own row |
 
-Nobody can delete a product or change its id through the website. Saved bags and links use the id,
-so a product is hidden instead.
+Nobody can change the id of a product through the website, because saved bags and links use it. A product
+is hidden first, and only a hidden one can be deleted.
+
+## Discounts, the sale and deleting
+
+`migrations/20261229000100_discount_sale_delete.sql` runs inside `begin` and `commit`, so an error leaves nothing
+behind. It changes no existing row. It adds:
+
+- `products.discount_percent`: 1 to 90, or empty for no discount. The `price` always stays the normal price.
+- the table `sale` with at most one row: name, percent, departments, start and an optional end. Visitors can read
+  it only while it runs, so nobody learns about a planned sale. Ending a sale deletes the row.
+- `save_sale(...)`, which starts or changes the sale in one step. Without a start it begins now, by the clock of
+  the database.
+- the right for admins to delete a product, only while it is hidden. For a product that is still shown the database
+  deletes nothing.
+- `on delete cascade` for `size_fits_department`, so the stock of a deleted product goes with it. The rule itself
+  is the same as before.
+
+The database stores the percents and never works out a reduced price. That rule is in one place,
+`src/data/offers.ts`: the bigger of the two percents counts, and the result is rounded to whole rupees.
+
+**Order:** run this file first, and publish the website that uses it afterwards. The earlier website works with the
+changed database, but the new one cannot read the products from the old database and would show its built-in
+designs.
+
+### Undoing it
+
+First publish the earlier website again. Then run this. It removes the sale and all discounts, and the normal prices
+stay. A product that was deleted for good does not come back.
+
+```sql
+begin;
+drop function public.save_sale(text, integer, text[], timestamptz, timestamptz);
+drop table public.sale;
+drop policy "Admins delete hidden products" on public.products;
+revoke delete on public.products from authenticated;
+alter table public.stock
+  drop constraint size_fits_department,
+  add constraint size_fits_department foreign key (product_id, sizing) references public.products (id, sizing);
+alter table public.products drop column discount_percent;
+notify pgrst, 'reload schema';
+commit;
+```
+
+Afterwards every line of `checks/1_catalogue.sql` says `true` again.
 
 ## Departments and sizes
 

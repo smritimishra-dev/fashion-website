@@ -1,4 +1,5 @@
 -- Run after 20261225000100_catalogue.sql. It only reads. Every "ok" must be true.
+-- After 20261229000100_discount_sale_delete.sql use check 5 instead.
 select what, found, expected, found = expected as ok
 from (values
   ('tables with row level security',
