@@ -126,6 +126,7 @@ const ROW = {
   department: 'couture' as const,
   type: 'sarees' as const,
   price: 45000,
+  discount_percent: 20,
   image: null,
   description: 'Red silk',
   colour: 'Red',
@@ -139,7 +140,7 @@ const STOCK_ROWS = SIZES.map((size, index) => ({ size, quantity: index, is_sampl
 
 test('a row becomes a product and the same row again', () => {
   const product = readProductRow({ ...ROW, stock: STOCK_ROWS });
-  expect(product).toMatchObject({ occasion: '', newIn: true, hidden: true });
+  expect(product).toMatchObject({ discount: 20, occasion: '', newIn: true, hidden: true });
   expect(product.stock).toEqual({ quantities: { S: 0, M: 1, L: 2, XL: 3, XXL: 4 }, isSample: false });
   expect({ id: product.id, ...toDetailsRow(product) }).toEqual(ROW);
 });
@@ -152,7 +153,9 @@ test('an incomplete count is not shown as sold out', () => {
 test('admins may write every column that the app sends', () => {
   const columns = Object.keys(toDetailsRow(readProductRow({ ...ROW, stock: [] }))).sort();
   const readGrant = (command: string) =>
-    new RegExp(`grant ${command}\\s+\\(([^)]+)\\)\\s+on public\\.products`).exec(catalogueSql)?.[1]?.split(', ').sort();
+    [catalogueSql, offersSql]
+      .flatMap((sql) => new RegExp(`grant ${command}\\s+\\(([^)]+)\\)\\s+on public\\.products`).exec(sql)?.[1]?.split(', ') ?? [])
+      .sort();
   expect(readGrant('update')).toEqual(columns);
   expect(readGrant('insert')).toEqual([...columns, 'id'].sort());
 });

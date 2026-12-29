@@ -5,7 +5,7 @@ import { type AdminSource, type FailureReason, type Session, SourceError } from 
 
 const PHOTO_BUCKET = 'product-photos';
 const PRODUCT_COLUMNS =
-  'id, name, department, type, price, image, description, colour, fabric, occasion, new_in, signature, hidden, stock (size, quantity, is_sample)';
+  'id, name, department, type, price, discount_percent, image, description, colour, fabric, occasion, new_in, signature, hidden, stock (size, quantity, is_sample)';
 const ONE_YEAR_IN_SECONDS = '31536000';
 
 /** The parts of an answer that say what went wrong. */

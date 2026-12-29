@@ -207,7 +207,27 @@ html:has(.page) {
   text-underline-offset: 4px;
 }
 
+.newPrice {
+  color: var(--black);
+  font-weight: 500;
+}
+
 /* Forms */
+
+/* A field, and next to it what comes out of it. */
+.withResult {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* On the line of the text in the field, also when a message appears below it. */
+.result {
+  align-self: start;
+  margin-top: calc(1lh + 6px);
+  padding: 10px 0;
+  font-weight: 500;
+}
 
 .sizes {
   display: grid;

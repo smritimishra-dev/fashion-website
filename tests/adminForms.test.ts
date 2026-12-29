@@ -5,6 +5,7 @@ import {
   checkProduct,
   checkStock,
   makeProductId,
+  readPrice,
   readProductDetails,
   readQuantities,
   readWholeNumber,
@@ -19,6 +20,7 @@ const VALUES: ProductValues = {
   photo: '',
   name: 'Silk Saree',
   price: '₹45,000',
+  discount: '',
   description: 'Red silk',
   colour: 'Red',
   fabric: '',
@@ -67,6 +69,23 @@ test('ticked boxes and typed prices become product details', () => {
     hidden: false,
   });
   expect(readProductDetails({ ...VALUES, shown: '' }, null).hidden).toBe(true);
+});
+
+test('a discount is optional, and a whole number from 1 to 90', () => {
+  const type = (discount: string) => ({ ...VALUES, discount });
+  expect(readProductDetails(type(''), null).discount).toBeNull();
+  for (const [text, discount] of [['1', 1], ['20', 20], ['20%', 20], ['20 %', 20], ['90', 90]] as const) {
+    expect(checkProduct(type(text), WITH_PHOTO), text).toEqual({});
+    expect(readProductDetails(type(text), null).discount).toBe(discount);
+  }
+  for (const text of ['0', '91', '100', '12.5', '-5', 'half', '%', '20%%']) {
+    expect(Object.keys(checkProduct(type(text), WITH_PHOTO)), text).toEqual(['discount']);
+  }
+});
+
+test('a price stays within what the shop can use', () => {
+  expect(readPrice('10000000')).toBe(10_000_000);
+  for (const text of ['0', '10000001', '', 'free']) expect(readPrice(text), text).toBeNull();
 });
 
 test('a new id is safe in a link and never taken', () => {

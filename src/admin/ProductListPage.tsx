@@ -2,11 +2,11 @@ import { useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import type { CatalogueProduct } from '../data/catalogue';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department, readDepartment } from '../data/departments';
-import { formatPrice } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
 import { useAdmin } from './adminContext';
 import { LoadedContent } from './LoadedContent';
+import { PriceText } from './PriceText';
 import { ProductThumbnail } from './ProductThumbnail';
 import { useLoad } from './useLoad';
 import { describeStock } from './wording';
@@ -89,7 +89,7 @@ function ProductRow({ product }: { product: CatalogueProduct }) {
           {product.name}
         </Link>
         <p className={styles.muted}>
-          {DEPARTMENT_NAMES[product.department]}, {formatPrice(product.price)}, {product.colour}
+          {DEPARTMENT_NAMES[product.department]}, <PriceText product={product} />, {product.colour}
         </p>
         {product.hidden && <p className={styles.state}>Hidden in the shop</p>}
       </div>

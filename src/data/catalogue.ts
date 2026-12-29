@@ -23,8 +23,10 @@ export interface ProductDetails {
   readonly department: Department;
   /** Only for couture, and null when it is not known. */
   readonly type: CoutureType | null;
-  /** Whole rupees. */
+  /** Whole rupees, without any discount. */
   readonly price: number;
+  /** In percent. Null when the product has no discount of its own. */
+  readonly discount: number | null;
   /** Only a hidden product can be without a photo. */
   readonly image: string | null;
   readonly description: string;
@@ -61,6 +63,7 @@ export interface ProductDetailsRow {
   readonly department: Department;
   readonly type: CoutureType | null;
   readonly price: number;
+  readonly discount_percent: number | null;
   readonly image: string | null;
   readonly description: string;
   readonly colour: string;
@@ -83,6 +86,7 @@ export function toDetailsRow(details: ProductDetails): ProductDetailsRow {
     department: details.department,
     type: details.type,
     price: details.price,
+    discount_percent: details.discount,
     image: details.image,
     description: details.description,
     colour: details.colour,
@@ -112,6 +116,7 @@ export function readProductRow(row: ProductRow): CatalogueProduct {
     department: row.department,
     type: row.type,
     price: row.price,
+    discount: row.discount_percent,
     image: row.image,
     description: row.description,
     colour: row.colour,
@@ -132,6 +137,7 @@ export function fromBuiltIn(product: Product, stock: Stock | null): CataloguePro
     department: getDepartment(product),
     type: product.type ?? null,
     price: product.price,
+    discount: null,
     image: product.image,
     description: product.description,
     colour: product.colour,

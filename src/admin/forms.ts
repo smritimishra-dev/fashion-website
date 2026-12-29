@@ -1,5 +1,6 @@
 import type { ProductDetails, Quantities } from '../data/catalogue';
 import { type Department, readDepartment } from '../data/departments';
+import { LARGEST_PERCENT, SMALLEST_PERCENT, isPercent } from '../data/offers';
 import { type StockSize, readCoutureType } from '../data/products';
 import { type FormErrors, type FormValues, checkEmail, checkText, collectErrors } from '../forms/checks';
 
@@ -23,6 +24,7 @@ export const PRODUCT_FIELDS = [
   'photo',
   'name',
   'price',
+  'discount',
   'description',
   'colour',
   'fabric',
@@ -43,10 +45,19 @@ export function readWholeNumber(text: string): number | null {
   return /^\d+$/.test(digits) ? Number(digits) : null;
 }
 
-function checkPrice(text: string): string | undefined {
+/** Null when it is not a price that a product can have. */
+export function readPrice(text: string): number | null {
   const price = readWholeNumber(text);
-  return price !== null && price > 0 && price <= MAX_PRICE ? undefined : 'Enter whole rupees, like 45000.';
+  return price !== null && price > 0 && price <= MAX_PRICE ? price : null;
 }
+
+/** Understands 20 and 20%. Null when it is not a whole number from 1 to 90. */
+export function readPercent(text: string): number | null {
+  const percent = readWholeNumber(text.replace(/%$/, ''));
+  return isPercent(percent) ? percent : null;
+}
+
+const PERCENT_RANGE = `a whole number from ${SMALLEST_PERCENT} to ${LARGEST_PERCENT}`;
 
 /** An unticked checkbox sends nothing. */
 function isTicked(value: string): boolean {
@@ -64,7 +75,11 @@ export function checkProduct(
     type: undefined,
     photo: photo.problem ?? missingPhoto,
     name: checkText(values.name, 'Enter the name.'),
-    price: checkPrice(values.price),
+    price: readPrice(values.price) === null ? 'Enter whole rupees, like 45000.' : undefined,
+    discount:
+      values.discount && readPercent(values.discount) === null
+        ? `Enter ${PERCENT_RANGE}, or leave it empty.`
+        : undefined,
     description: checkText(values.description, 'Enter a description.'),
     colour: checkText(values.colour, 'Enter the main colour.'),
     fabric: undefined,
@@ -81,7 +96,8 @@ export function readProductDetails(values: ProductValues, image: string | null):
     name: values.name,
     department: values.department as Department,
     type: values.department === 'couture' ? readCoutureType(values.type) : null,
-    price: readWholeNumber(values.price) ?? 0,
+    price: readPrice(values.price) ?? 0,
+    discount: readPercent(values.discount),
     image,
     description: values.description,
     colour: values.colour,

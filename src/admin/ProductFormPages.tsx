@@ -5,11 +5,20 @@ import { FormField } from '../components/FormField';
 import { useToast } from '../components/Toast';
 import { type CatalogueProduct, getPossibleDepartments } from '../data/catalogue';
 import { DEPARTMENTS, DEPARTMENT_NAMES, type Department, readDepartment } from '../data/departments';
-import { COUTURE_TYPES, COUTURE_TYPE_NAMES } from '../data/products';
+import { getOffer } from '../data/offers';
+import { COUTURE_TYPES, COUTURE_TYPE_NAMES, formatPrice } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
 import styles from './admin.module.css';
 import { useAdmin } from './adminContext';
-import { PRODUCT_FIELDS, type ProductValues, checkProduct, makeProductId, readProductDetails } from './forms';
+import {
+  PRODUCT_FIELDS,
+  type ProductValues,
+  checkProduct,
+  makeProductId,
+  readPercent,
+  readPrice,
+  readProductDetails,
+} from './forms';
 import { PHOTO_TYPES, checkPhoto } from './photos';
 import { BackLink, ProductGate } from './ProductGate';
 import { useSubmit } from './useSubmit';
@@ -74,6 +83,15 @@ export function EditProductPage() {
   );
 }
 
+/** Empty while there is nothing useful to say. */
+function describeNewPrice(priceText: string, discountText: string): string {
+  const price = readPrice(priceText);
+  const discount = readPercent(discountText.trim());
+  if (price === null) return '';
+  if (discountText.trim() === '') return 'No discount';
+  return discount === null ? '' : `New price: ${formatPrice(getOffer({ price, discount }, null).price)}`;
+}
+
 interface ProductFormProps {
   /** Empty fields when there is no product yet. */
   product?: CatalogueProduct;
@@ -87,6 +105,8 @@ function ProductForm({ product, department: firstDepartment, submitLabel, onSave
   const { source } = useAdmin();
   const { submit, isSaving, failure } = useSubmit();
   const [department, setDepartment] = useState(firstDepartment);
+  const [priceText, setPriceText] = useState(String(product?.price ?? ''));
+  const [discountText, setDiscountText] = useState(String(product?.discount ?? ''));
   const [preview, setPreview] = useState<string | null>(null);
   // A ref, because the form checks the fields before React shows the new photo.
   const photoRef = useRef<File | null>(null);
@@ -184,9 +204,33 @@ function ProductForm({ product, department: firstDepartment, submitLabel, onSave
           </FormField>
           <FormField name="price" label="Price in rupees" error={errors.price}>
             {(control) => (
-              <input {...control} type="text" inputMode="numeric" autoComplete="off" defaultValue={product?.price} />
+              <input
+                {...control}
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={priceText}
+                onChange={(event) => setPriceText(event.target.value)}
+              />
             )}
           </FormField>
+          <div className={styles.withResult}>
+            <FormField name="discount" label="Discount in percent (optional)" error={errors.discount}>
+              {(control) => (
+                <input
+                  {...control}
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={discountText}
+                  onChange={(event) => setDiscountText(event.target.value)}
+                />
+              )}
+            </FormField>
+            <output htmlFor="price discount" className={styles.result}>
+              {describeNewPrice(priceText, discountText)}
+            </output>
+          </div>
           <FormField name="description" label="Description" error={errors.description}>
             {(control) => <textarea {...control} rows={3} defaultValue={product?.description} />}
           </FormField>
