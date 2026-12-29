@@ -24,14 +24,16 @@ column `ok`, and every line must say `true`.
 | 8 | Log in as the other user | The page says "No admin rights" |
 | 9 | Run `migrations/20261229000100_discount_sale_delete.sql`, see [Discounts, the sale and deleting](#discounts-the-sale-and-deleting) | `checks/5_discount_sale_delete.sql`: 14 lines. The Table Editor shows the empty table `sale` |
 | 10 | Run `migrations/20261230000100_appointments.sql`, see [Appointments](#appointments) | `checks/6_appointments.sql`: 10 lines. The Table Editor shows the empty table `appointments` |
+| 11 | Run `migrations/20261231000100_customer_appointments.sql`, see [Customers and their appointments](#customers-and-their-appointments) | `checks/7_customer_appointments.sql`: 13 lines. The requests in the table `appointments` are the same as before |
 
 After step 9, check 1 no longer fits: it says `false` for the number of tables and rules, and for "logged-in
 users delete products". Check 5 replaces it.
 
 Run check 5 **before** step 10. After step 10 it says `false` for the number of tables and access rules, because it
 counts all of them. Check 6 looks only at the appointments and fits as long as there is no request yet.
+Step 11 replaces a function that check 6 names, so check 6 stops with an error after it. Check 7 fits at any time.
 
-Steps 2, 3, 9 and 10 work only once. `seed.sql` can run again: it adds what is missing and changes nothing else.
+Steps 2, 3, 9, 10 and 11 work only once. `seed.sql` can run again: it adds what is missing and changes nothing else.
 
 ### When something is not right
 
@@ -47,9 +49,9 @@ Steps 2, 3, 9 and 10 work only once. `seed.sql` can run again: it adds what is m
 
 | Who | Products | Sale | Stock | Photos | Appointments | Admins |
 | --- | --- | --- | --- | --- | --- | --- |
-| Visitor | read shown ones | read while it runs | available: yes or no | open by address | send a request, see taken times | nothing |
-| Logged in, no admin | read shown ones | read while it runs | available: yes or no | open by address | send a request, see taken times | nothing |
-| Admin | read all, add, change, delete hidden ones | read, start, change, end | read, change | list, add, replace, remove | read, change the status, delete | see the own row |
+| Visitor | read shown ones | read while it runs | available: yes or no | open by address | send a request, see taken times, see and change one with its secret | nothing |
+| Logged in, no admin | read shown ones | read while it runs | available: yes or no | open by address | the same as a visitor | nothing |
+| Admin | read all, add, change, delete hidden ones | read, start, change, end | read, change | list, add, replace, remove | read, change the status, answer a customer, delete | see the own row |
 
 Nobody can change the id of a product through the website, because saved bags and links use it. A product
 is hidden first, and only a hidden one can be deleted.
@@ -116,7 +118,8 @@ Only a **confirmed** appointment takes a time, so nobody can block the calendar 
 `one_confirmed_appointment_per_time` refuses a second one for the same time, also when two admins click at the same
 moment. Admins cannot change the name, email or phone of a request.
 
-Services, lengths and opening hours are also in `src/forms/booking.ts`. When they change there, the database needs a
+Services, lengths and opening hours are also in `src/forms/booking.ts`. Since step 11, `private.is_open_time()` has the
+opening hours for new and for moved requests. When they change there, the database needs a
 new migration. A test compares the two.
 
 A request stays until an admin deletes it. Nothing is deleted automatically, and the website sends no messages.
@@ -126,13 +129,70 @@ could not reach the shop.
 
 ### Removing the appointments
 
-First publish the earlier website again. Then run this. **It deletes all requests for good.**
+First [undo step 11](#undoing-the-part-for-customers), if it was done. Publish the website from before the appointments
+again. Then run this. **It deletes all requests for good.**
 
 ```sql
 begin;
 drop function public.send_appointment_request(text, text, text, text, date, time, text);
 drop function public.get_taken_times();
 drop table public.appointments;
+notify pgrst, 'reload schema';
+commit;
+```
+
+## Customers and their appointments
+
+`migrations/20261231000100_customer_appointments.sql` lets a customer see the status of a request and ask to move or
+cancel it, without a login. It runs inside `begin` and `commit`. Requests that are already there stay as they are.
+
+**The secret.** The browser makes 256 random bits for every request, keeps them and sends them along. The table stores only
+a `sha256` hash, and admins cannot read even that. Whoever has the secret can open exactly this one request. Nobody
+can search by email, phone or id. A wrong secret gives the same answer as a deleted request. Requests from before this
+step have no secret, so no customer can open them.
+
+- `send_appointment_request(...)` takes the secret as an eighth value. Without it the function works as before, so the
+  earlier website keeps running. The same secret sent twice is kept once and answers `sent` again, whatever happened to
+  the request in between. So a lost answer never leaves a customer with a secret that does not work.
+- `get_own_appointments(secrets)` answers with service, day, time, status and what was asked for. It leaves out name,
+  email, phone and notes.
+- `change_own_appointment(secret, change, day, time)`: a request without an answer is moved or cancelled at once. For a
+  confirmed one it only saves what the customer asks for, and the confirmed time stays valid. The customer can take it
+  back. A new time follows the same rules as a new request. One appointment can be moved five times. Cancelling
+  has no limit.
+- `answer_asked_change(...)` is for admins only. It accepts or refuses exactly what the admin saw. When the new time is
+  confirmed for somebody else, nothing changes.
+
+A new status, for example when an admin cancels, also settles an open request of the customer. A trigger does that.
+
+**Order:** run this file first, and publish the website that uses it afterwards. The new website needs the new columns
+and functions.
+
+### Undoing the part for customers
+
+First publish the earlier website again. Then run this. The appointments stay, but customers can no longer open them, and
+requests to move or cancel that are still open are lost. At the marked line, paste the part "Sending a
+request" of `migrations/20261230000100_appointments.sql`, from `create function` to the `grant` after it. Without it
+the form cannot send.
+
+```sql
+begin;
+drop function public.answer_asked_change(uuid, boolean, text, date, time);
+drop function public.change_own_appointment(text, text, date, time);
+drop function public.get_own_appointments(text[]);
+drop function public.send_appointment_request(text, text, text, text, date, time, text, text);
+drop function private.is_open_time(date, time);
+drop trigger appointments_settle_asked_change on public.appointments;
+drop function private.settle_asked_change();
+alter table public.appointments
+  drop column secret_hash,
+  drop column asked_change,
+  drop column asked_day,
+  drop column asked_time,
+  drop column was_refused,
+  drop column move_count;
+grant select on public.appointments to authenticated;
+-- Paste the part "Sending a request" here.
 notify pgrst, 'reload schema';
 commit;
 ```

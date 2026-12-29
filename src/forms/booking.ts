@@ -22,7 +22,7 @@ export const SERVICES = [
   { value: 'bridal', label: 'Bridal Consultation' },
 ] as const;
 
-// The database checks the same rules again, see supabase/migrations/20261230000100_appointments.sql.
+// The database checks the same rules again, see the two files about appointments in supabase/migrations/.
 export const MAX_LENGTHS = { name: 100, email: 254, phone: 30, notes: 1000 } as const;
 export const MAX_DAYS_AHEAD = 90;
 

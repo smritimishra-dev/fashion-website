@@ -1,4 +1,5 @@
--- Run after 20261230000100_appointments.sql, before the first request. It only reads. Every "ok" must be true.
+-- Run after 20261230000100_appointments.sql, before the first request.
+-- Run it before 20261231000100_customer_appointments.sql, which replaces a function. It only reads. Every "ok" must be true.
 select what, found, expected, found = expected as ok
 from (values
   ('appointments have row level security',
