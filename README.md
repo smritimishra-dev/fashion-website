@@ -95,7 +95,7 @@ The shop asks the database for products and for what is sold out. It uses plain 
 | :--- | :--- |
 | `/` | Film, couture by type, new and signature designs |
 | `/couture` | All couture designs, also by type, for example `/couture/sarees` |
-| `/jewellery`, `/accessories` | Pieces in one size. Accessories has its first bags in the database, with draft names and prices; jewellery has none yet |
+| `/jewellery`, `/accessories` | Pieces in one size. Accessories has eight bags in the database, with sample prices; jewellery has no pieces yet |
 | `/new-in` | New arrivals |
 | `/signature` | Four signature designs |
 | `/search` | Search by name, colour, material, type or department |
